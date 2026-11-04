@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathsCity Gift Shop Interactive Prototype Studio — Revanth Tanneeru</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --card: #ffffff;
+      --yellow: #f8f0c6;
+      --ink: #1a1a24;
+      --ink-soft: #4a4a58;
+      --accent: #c8553d;
+      --green: #2f7d4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+    header {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border: 2px solid var(--bg);
+      background: transparent;
+      color: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+    .wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1.4rem 1.8rem;
+    }
+    .panel { display: none; }
+    .panel.active {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .panel.active { grid-template-columns: 1fr; }
+    }
+    .controls {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 1.2rem;
+    }
+    .controls h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+    }
+    .controls p {
+      margin: 0 0 0.85rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.42;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin: 0.75rem 0 0.25rem;
+      text-transform: uppercase;
+    }
+    label span { color: var(--accent); }
+    input[type="range"], select {
+      width: 100%;
+      padding: 0.35rem;
+      font-family: ui-monospace, monospace;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.55rem 0.8rem;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn--acc { background: var(--accent); color: #fff; }
+    .btn--green { background: var(--green); color: #fff; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 1150px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+    .canvas-box {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .box-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .badge {
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 0.15rem 0.5rem;
+      font-size: 0.68rem;
+    }
+    canvas {
+      width: 100%;
+      max-width: 470px;
+      height: 410px;
+      background: #14141c;
+      border: 1.5px solid var(--ink);
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active { cursor: grabbing; }
+    svg {
+      width: 100%;
+      max-width: 470px;
+      height: 410px;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      touch-action: none;
+    }
+    .draggable-handle { cursor: grab; }
+    .legend {
+      margin-top: 0.65rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .math-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      line-height: 1.48;
+    }
+    @media print {
+      header, .controls, .no-print { display: none !important; }
+      .wrap { padding: 0; margin: 0; max-width: none; }
+      .panel.active, .stage-grid { display: block; }
+      .canvas-box { border: none; box-shadow: none; padding: 0; }
+      svg { border: none; max-width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>[ MathsCity Gift Shop Prototype Studio · Revanth Tanneeru ]</h1>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('sundial', this)">01 · Pop-Up Sundial Card</button>
+      <button class="tab-btn" onclick="switchTab('lamp', this)">02 · Nimbus + Escher Lamp</button>
+      <button class="tab-btn" onclick="switchTab('gumball', this)">03 · Sweet Jar Zine #1 Lab</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- ==================== TAB 1: POP-UP SUNDIAL CARD ==================== -->
+    <section id="tab-sundial" class="panel active">
+      <div class="controls">
+        <h2>01 · Pop-Up Sundial Card</h2>
+        <p>A fold-flat greeting card that opens into a working horizontal sundial.<br/>
+        &bull; The two semicircular card wings form the dial; the <strong>V-fold gnomon rises automatically</strong> as the card opens.<br/>
+        &bull; Open flat, the gnomon stands at the true latitude angle <strong>φ</strong>, aligned with the card's north&ndash;south spine.<br/>
+        &bull; Hour lines follow <strong>tan θ = sin φ &middot; tan H</strong>, so the dial is calibrated for the selected city.<br/>
+        &bull; Closed, the V-fold collapses flat between the halves: the gnomon and every printed part stay <strong>inside the semicircle</strong>.<br/>
+        &bull; The folding view makes the near leaf translucent so the gnomon remains visible while the card closes.</p>
+
+        <label>City Calibration <span id="sun-city-lbl">Leeds 53.8°N</span></label>
+        <select id="sun-preset" onchange="applyPreset()">
+          <option value="53.80|Leeds (MathsCity)">Leeds — MathsCity (53.8° N)</option>
+          <option value="51.51|London (MathsWorld)">London — MathsWorld (51.5° N)</option>
+          <option value="52.20|Cambridge">Cambridge (52.2° N)</option>
+          <option value="55.95|Edinburgh">Edinburgh (55.9° N)</option>
+        </select>
+
+        <label>Card Open Angle (0° Closed ↔ 180° Flat) <span id="open-val">180° (Open Flat)</span></label>
+        <input type="range" id="sun-open" min="0" max="180" step="1" value="180" oninput="updateSundial()" />
+
+        <label>Solar Time (Sun Position) <span id="time-val">14:30</span></label>
+        <input type="range" id="sun-time" min="6" max="18" step="0.1" value="14.5" oninput="updateSundial()" />
+
+        <label>Latitude (φ°) <span id="lat-val">53.8° N</span></label>
+        <input type="range" id="sun-lat" min="25" max="65" step="0.1" value="53.8" oninput="updateSundial()" />
+
+        <div class="btn-row">
+          <button class="btn btn--green" onclick="toggleSundialAnim()" id="sun-anim-btn">▶ Animate Fold &amp; Pop-Up</button>
+          <button class="btn" onclick="resetSunView()">⟲ Reset 3D View</button>
+          <button class="btn btn--acc" onclick="downloadSVG('sundial-svg', 'popup-sundial-card.svg')">⬇ SVG Template</button>
+          <button class="btn" onclick="window.print()">🖨 Print</button>
+        </div>
+
+        <div class="math-box" id="sundial-math"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="canvas-box no-print">
+          <div class="box-head">
+            <span>3D POP-UP SIMULATOR (X-RAY VIEW WHEN FOLDING)</span>
+            <span class="badge">DRAG TO ORBIT · SLIDE FOLD</span>
+          </div>
+          <canvas id="sundial-3d" width="470" height="410"></canvas>
+          <div class="legend">
+            Open and close the card to see the V-fold gnomon rise to latitude φ and fold flat inside the semicircle.
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div class="box-head">
+            <span>PRINTABLE DIE-CUT TEMPLATE (DIAL + V-FOLD GNOMON)</span>
+            <span class="badge">FITS 100% INSIDE CARD</span>
+          </div>
+          <svg id="sundial-svg" viewBox="0 0 470 410" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <strong>Part A:</strong> Circular Dial (folds along red line) &middot; <strong>Part B:</strong> Pop-Up Gnomon (glues inside green footprint)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NIMBUS + ESCHER LAMP ==================== -->
+    <section id="tab-lamp" class="panel">
+      <div class="controls">
+        <h2>02 · 20-Tile Nimbus + Escher Lampshade</h2>
+        <p>Combines the <strong>20-piece C3-symmetric <em>Nimbus</em> lampshade</strong> with your <strong>Escher / Heesch Dodecahedron Tessellation Tool</strong>.<br/>
+        &bull; <strong>Outer Cut Outline:</strong> 20 identical 3-lobed <em>Nimbus</em> tiles cover 100% of the dodecahedron; their 60 hooked volutes interlock into <strong>12 raised five-petal spiral flowers</strong>.<br/>
+        &bull; <strong>Full-Surface Tessellation:</strong> 60 identical <strong>dinosaurs</strong> cover the whole dodecahedron edge-to-edge with no gaps &mdash; 5 pinwheel around every flower (tails curling into its spiral) and their feet interlock with the dinosaurs in the next pentagon.<br/>
+        &bull; The pattern has the same symmetry as the lamp, so <strong>all 20 pieces get the identical print</strong>: one template, and the dinosaurs flow across every seam once assembled.<br/>
+        &bull; Drag the <strong style="color:#d35400">orange</strong> &amp; <strong style="color:#2471a3">blue</strong> dots on the right to sculpt the creature, or switch to <em>Sculpt Nimbus Arm</em> to bend the tile's outer curves.</p>
+
+        <label>Pattern Layout</label>
+        <select id="lamp-layout" onchange="updateLamp()">
+          <option value="tess">Full-surface tessellation — 60 creatures edge-to-edge</option>
+          <option value="arm">Arm motifs — 3 small creatures per tile (original)</option>
+        </select>
+
+        <label>Creature Preset (from Your Dodecahedron Tool)</label>
+        <div class="btn-row" style="margin-bottom:0.45rem;">
+          <button class="btn btn--acc" onclick="loadEscherPreset('dino')" id="preset-dino">🦕 Dinosaur</button>
+          <button class="btn" onclick="loadEscherPreset('fish')" id="preset-fish">🐟 Fish</button>
+          <button class="btn" onclick="loadEscherPreset('bird')" id="preset-bird">🕊 Bird</button>
+          <button class="btn" onclick="loadEscherPreset('hug')" id="preset-hug">🫂 Hugging Pair</button>
+          <button class="btn" onclick="loadEscherPreset('bat')" id="preset-bat">🦇 Bat</button>
+          <button class="btn" onclick="randomizeEscherTile()">🎲 Random</button>
+        </div>
+
+        <label>SVG Editor Handle Mode</label>
+        <select id="lamp-edit-mode" onchange="updateLamp()">
+          <option value="escher">Sculpt Escher Creature (Orange/Blue/Black/Green Dots)</option>
+          <option value="nimbus">Sculpt Nimbus Arm &amp; Volute Lobe (Blue/Red Dots)</option>
+        </select>
+
+        <label>Perforation Style &amp; Internal LED</label>
+        <div class="btn-row" style="margin-bottom:0.45rem;">
+          <button class="btn btn--green" onclick="toggleLampLit()" id="lamp-lit-btn">💡 LED Bulb: ON (Glowing)</button>
+          <button class="btn" onclick="toggleEscherPerfMode()" id="lamp-perf-btn">✂ Cutout: Pin-Prick Outlines</button>
+        </div>
+
+        <label>Volute Lobe Scale <span id="plen-val">75%</span></label>
+        <input type="range" id="lamp-plen" min="35" max="100" step="1" value="75" oninput="updateLamp()" />
+
+        <label>Arm Arch / Seam Sweep <span id="scallop-val">42%</span></label>
+        <input type="range" id="lamp-scallop" min="0" max="65" step="1" value="42" oninput="updateLamp()" />
+
+        <label>3D Flower Relief Height <span id="plift-val">35°</span></label>
+        <input type="range" id="lamp-plift" min="10" max="65" step="1" value="35" oninput="updateLamp()" />
+
+        <label>Explode Tiles <span id="explode-val">1.00x (Assembled)</span></label>
+        <input type="range" id="lamp-explode" min="1.0" max="1.65" step="0.02" value="1.0" oninput="updateLamp()" />
+
+        <div id="escher-warn" style="color:#c0392b;font-weight:700;font-size:0.78rem;min-height:1.2em;margin:0.2rem 0;"></div>
+
+        <div class="btn-row">
+          <button class="btn btn--green" onclick="toggleLampSpin()" id="lamp-anim-btn">▶ Spin 3D Lamp</button>
+          <button class="btn" onclick="resetLampTile()">↺ Reset All</button>
+          <button class="btn" onclick="togglePentagonBorders()" id="lamp-border-btn">◎ Show Pentagon Borders</button>
+          <button class="btn" onclick="toggleLayerMap()" id="lamp-layers-btn">◧ Show Layer Overlaps</button>
+          <button class="btn btn--acc" onclick="getLampLayout() === 'tess' ? downloadLampPiece() : downloadSVG('lamp-svg', 'nimbus-escher-lamp-tile.svg')">⬇ Laser-Ready Piece SVG (mm)</button>
+        </div>
+
+        <label>Lamp Diameter (sets real piece size)</label>
+        <select id="lamp-size" onchange="drawLampSVG()">
+          <option value="160">160 mm</option>
+          <option value="200" selected>200 mm</option>
+          <option value="250">250 mm</option>
+          <option value="300">300 mm</option>
+        </select>
+
+        <div class="math-box" id="lamp-plan"></div>
+
+        <div class="math-box">
+          <strong>How Your Tool &amp; the Nimbus Tile Lock Together:</strong><br/>
+          &bull; <strong>20</strong> identical C3 triskelion tiles sit at the 20 dodecahedron vertices.<br/>
+          &bull; <strong>60</strong> rounded volute lobes interlock at the <strong>12</strong> pentagon centres to form <strong>12 raised five-petal spiral flowers</strong>.<br/>
+          &bull; The dodecahedron has exactly <strong>60</strong> rotations, so <strong>60</strong> copies of one creature tile the whole shell: 12 faces &times; 5 = 60 = 20 tiles &times; 3.<br/>
+          &bull; Orange curve (<code>centre &rarr; corner</code>) rotates by <code>72°</code>; Blue curve (<code>corner &rarr; edge midpoint</code>) rotates <code>180°</code> around the midpoint. Those two moves generate every rotation of the lamp, which is why every piece carries the same print.<br/>
+          &bull; A full tessellation leaves no background, so you can't cut every creature out as a hole. The light comes through the <strong>shared outlines</strong> (pin-pricks or bridged slots), or through <strong>printed translucent paper</strong>.
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="canvas-box no-print">
+          <div class="box-head">
+            <span>3D LAMP: 12 SPIRAL FLOWERS + 60 TESSELLATING CREATURES</span>
+            <span class="badge">DRAG TO ORBIT 3D</span>
+          </div>
+          <canvas id="lamp-3d" width="470" height="410"></canvas>
+          <div class="legend">
+            Drag to orbit. Five hooked volutes form a raised spiral flower at every pentagon centre. The creature print runs uninterrupted across all 20 pieces.
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div class="box-head">
+            <span>ONE IDENTICAL NIMBUS TILE + LIVE ESCHER TESSELLATION EDITOR</span>
+            <span class="badge">DRAG DOTS TO SCULPT</span>
+          </div>
+          <svg id="lamp-svg" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            Solid black = outer Nimbus cut line (with 3 volute petals &amp; 3 locking slots). Inner pattern = the creature print/perforation for this piece. Print 20 copies; the pattern meets itself at every seam.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUMBALL / GUMMY WORM ZINE #1 ==================== -->
+    <section id="tab-gumball" class="panel">
+      <div class="controls">
+        <h2>03 · Sweet Jar Zine #1 Lab</h2>
+        <p><strong>Stable Packing Simulator:</strong> Click inside the jar or press <strong>+ Drop 15 Sweets</strong>. Uses position-based relaxation with sleep damping so the sweets settle into a rock-solid static pile with zero jitter.</p>
+
+        <label>Container Shape</label>
+        <select id="jar-shape" onchange="resetAndFillJar()">
+          <option value="cylinder">Cylindrical Jar (Gummy Worms / Balls)</option>
+          <option value="sphere">Spherical Globe (Gumball Machine)</option>
+        </select>
+
+        <label>Counted Around Rim (C) <span id="jar-c-val">18 sweets</span></label>
+        <input type="range" id="jar-c" min="10" max="30" step="1" value="18" oninput="onJarSliderChange()" />
+
+        <label>Counted Up Side (H) <span id="jar-h-val">14 sweets</span></label>
+        <input type="range" id="jar-h" min="6" max="24" step="1" value="14" oninput="updateGumballZine()" />
+
+        <label>Packing Density (η) <span id="jar-pack-val">64%</span></label>
+        <input type="range" id="jar-pack" min="52" max="74" step="1" value="64" oninput="updateGumballZine()" />
+
+        <label>Zine Page View</label>
+        <select id="jar-zine-view" onchange="updateGumballZine()">
+          <option value="cover">Front cover</option>
+          <option value="s23">Pages 2–3 · Count it · Unroll it</option>
+          <option value="s45">Pages 4–5 · Gaps · The cheat-code</option>
+          <option value="s67">Pages 6–7 · Other jars · Your jar</option>
+          <option value="back">Back cover</option>
+          <option value="sheet">A4 print sheet (fold &amp; one cut)</option>
+        </select>
+
+        <div class="btn-row">
+          <button class="btn btn--green" onclick="dropBatchSweets(15)">🍬 + Drop 15 Sweets</button>
+          <button class="btn" onclick="resetAndFillJar()">↺ Reset Jar</button>
+          <button class="btn btn--acc" onclick="downloadZineSheet()">⬇ A4 Print Sheet SVG</button>
+        </div>
+
+        <div class="math-box" id="gumball-math"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="canvas-box no-print">
+          <div class="box-head">
+            <span>ROCK-SOLID SWEET PACKING (CLICK TO DROP SWEETS)</span>
+            <span class="badge">ZERO JITTER SOLVER</span>
+          </div>
+          <canvas id="gumball-canvas" width="470" height="410"></canvas>
+          <div class="legend">
+            Click inside the jar to drop individual sweets &middot; Bottom ruler shows <code>D = C / π + 1</code> sweets across (the +1 is the half-sweet gap at each wall).
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div class="box-head">
+            <span>ZINE #1 · 8-PAGE A6 POCKET ZINE (1 FOR £3.50 · 2 FOR £6 · 3 FOR £8)</span>
+            <span class="badge">LIVE PAGES</span>
+          </div>
+          <svg id="gumball-svg" viewBox="-6 -6 309 222" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            Pages 3, 5 and 7 update live as you slide <strong>C</strong>, <strong>H</strong> and <strong>η</strong>. Two-colour riso (black + fluoro pink) on one A4 sheet: fold on the dashed lines, make the single red cut, then fold into a booklet.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ==================== SHARED UTILITIES ====================
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function downloadSVG(svgId, filename) {
+      const svgEl = document.getElementById(svgId);
+      const clone = svgEl.cloneNode(true);
+      clone.querySelectorAll('.draggable-handle').forEach(el => el.remove());
+      const serializer = new XMLSerializer();
+      const source = serializer.serializeToString(clone);
+      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function projectPoint3D(x, y, z, cam, w, h, scale, yOffset = 15) {
+      const cosY = Math.cos(cam.rotY), sinY = Math.sin(cam.rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosX = Math.cos(cam.rotX), sinX = Math.sin(cam.rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const fov = 560 / (560 + z2 + 120);
+      return {
+        x: w / 2 + x1 * scale * fov,
+        y: h / 2 + yOffset - y2 * scale * fov,
+        z: z2
+      };
+    }
+
+    // ==================== 1. POP-UP SUNDIAL CARD ====================
+    /*
+      PRODUCT PRINCIPLE
+      ---------------------------------------------------------------
+      • Two semicircular card wings meet on a central valley crease.
+      • A V-fold gnomon is glued across the crease on two triangular
+        base flaps. Opening the card pulls the gnomon upright; closing
+        the card folds it flat along the spine.
+      • Open flat, the gnomon's sloping edge sits at the true latitude
+        angle φ, so its shadow crosses the printed hour lines.
+      • Hour lines use tan θ = sin φ · tan H for the selected city.
+      • In the closed card, the gnomon and all printed material stay
+        inside the semicircular outline.
+
+      VIEW
+      ---------------------------------------------------------------
+      • The camera looks down the north–south hinge so the gnomon is
+        unobstructed at every fold angle.
+      • The near leaf becomes translucent while folding, revealing the
+        gnomon tucked inside the closing card.
+    */
+    let sunCam = { rotX: 0.52, rotY: -0.22, dragging: false, lastX: 0, lastY: 0 };
+    let sunAnimating = false;
+    let sunAnimT = 0;
+
+    const sunCanvas = document.getElementById('sundial-3d');
+    const sunCtx = sunCanvas.getContext('2d');
+
+    sunCanvas.addEventListener('pointerdown', e => {
+      sunCam.dragging = true;
+      sunCam.lastX = e.clientX;
+      sunCam.lastY = e.clientY;
+      sunCanvas.setPointerCapture(e.pointerId);
+    });
+    sunCanvas.addEventListener('pointermove', e => {
+      if (!sunCam.dragging) return;
+      sunCam.rotY += (e.clientX - sunCam.lastX) * 0.01;
+      sunCam.rotX = Math.max(0.08, Math.min(1.45, sunCam.rotX + (e.clientY - sunCam.lastY) * 0.01));
+      sunCam.lastX = e.clientX;
+      sunCam.lastY = e.clientY;
+      drawSundial3D();
+    });
+    sunCanvas.addEventListener('pointerup', () => { sunCam.dragging = false; });
+
+    function applyPreset() {
+      const sel = document.getElementById('sun-preset');
+      const m = sel.value.match(/-?\d+(?:\.\d+)?/);
+      if (!m) return;
+      document.getElementById('sun-lat').value = m[0];
+      const opt = sel.options[sel.selectedIndex];
+      document.getElementById('sun-city-lbl').textContent = opt ? opt.text.split('—')[0].trim() : m[0] + '° N';
+      updateSundial();
+    }
+
+    function resetSunView() {
+      sunCam.rotX = 0.52;
+      sunCam.rotY = -0.22;
+      drawSundial3D();
+    }
+
+    function toggleSundialAnim() {
+      sunAnimating = !sunAnimating;
+      document.getElementById('sun-anim-btn').textContent = sunAnimating ? '⏸ Pause Animation' : '▶ Animate Fold & Pop-Up';
+      if (sunAnimating) requestAnimationFrame(stepSundialAnim);
+    }
+
+    function stepSundialAnim() {
+      if (!sunAnimating) return;
+      sunAnimT += 0.022;
+      const raw = 0.5 + 0.62 * Math.sin(sunAnimT);
+      const clamped = Math.max(0, Math.min(1, raw));
+      const openDeg = Math.round(clamped * 180);
+      document.getElementById('sun-open').value = openDeg;
+      if (clamped >= 0.96) {
+        const hr = 12 + 4.5 * Math.sin(sunAnimT * 2.5);
+        document.getElementById('sun-time').value = hr.toFixed(2);
+      }
+      updateSundial();
+      requestAnimationFrame(stepSundialAnim);
+    }
+
+    function formatTime(decHr) {
+      const hrs = Math.floor(decHr);
+      const mins = Math.round((decHr - hrs) * 60);
+      return `${String(hrs).padStart(2, '0')}:${String(mins === 60 ? 59 : mins).padStart(2, '0')}`;
+    }
+
+    function updateSundial() {
+      const lat = parseFloat(document.getElementById('sun-lat').value);
+      const openDeg = parseFloat(document.getElementById('sun-open').value);
+      const solarTime = parseFloat(document.getElementById('sun-time').value);
+
+      document.getElementById('lat-val').textContent = lat.toFixed(1) + '° N';
+      document.getElementById('open-val').textContent =
+        openDeg + '° ' + (openDeg >= 175 ? '(Open Flat — Gnomon Popped Up!)' : openDeg <= 12 ? '(Closed Semicircle — Gnomon Flat Inside!)' : '(Folding...)');
+      document.getElementById('time-val').textContent = formatTime(solarTime);
+
+      drawSundial3D();
+      drawSundialSVG();
+    }
+
+    function drawSundial3D() {
+      const lat = parseFloat(document.getElementById('sun-lat').value);
+      const openDeg = parseFloat(document.getElementById('sun-open').value);
+      const solarTime = parseFloat(document.getElementById('sun-time').value);
+
+      const w = sunCanvas.width, h = sunCanvas.height;
+      sunCtx.clearRect(0, 0, w, h);
+      sunCtx.fillStyle = '#14141c';
+      sunCtx.fillRect(0, 0, w, h);
+
+      const R = 1.38;
+      const sc = 122;
+      const yOff = 52;
+      const halfOpenRad = ((openDeg / 2) * Math.PI) / 180; // 90° when flat, 0° when closed
+      const wingLift = Math.PI / 2 - halfOpenRad;         // 0° when flat, 90° (vertical upward) when closed
+      const popRatio = Math.sin(halfOpenRad);             // 1.0 when open 180°, 0.0 when closed 0°!
+      const sinPhi = Math.sin((lat * Math.PI) / 180);
+
+      function renderWing(side, isFrontWing) {
+        // The wing nearest the camera is always X-Ray translucent, especially when
+        // the card is almost flat (130-180°) so the gnomon can never be occluded.
+        let alpha = isFrontWing ? 0.28 : 0.97;
+        if (isFrontWing && openDeg > 150) alpha = 0.16;
+        else if (isFrontWing && openDeg > 130) alpha = 0.22;
+
+        sunCtx.beginPath();
+        const steps = 36;
+        for (let i = 0; i <= steps; i++) {
+          const a = -Math.PI / 2 + (i / steps) * Math.PI;
+          const radX = Math.cos(a) * R;
+          const radZ = Math.sin(a) * R;
+          const wx = side * radX * Math.cos(wingLift);
+          const wy = radX * Math.sin(wingLift);
+          const wz = radZ;
+          const p = projectPoint3D(wx, wy, wz, sunCam, w, h, sc, yOff);
+          if (i === 0) sunCtx.moveTo(p.x, p.y);
+          else sunCtx.lineTo(p.x, p.y);
+        }
+        sunCtx.closePath();
+        sunCtx.fillStyle = side === -1
+          ? `rgba(248, 240, 198, ${alpha})`
+          : `rgba(236, 224, 168, ${alpha})`;
+        sunCtx.fill();
+        sunCtx.strokeStyle = '#1a1a24';
+        sunCtx.lineWidth = 2.2;
+        sunCtx.stroke();
+
+        // Draw hour lines on this wing
+        for (let hr = -6; hr <= 6; hr++) {
+          if ((side === -1 && hr > 0) || (side === 1 && hr < 0)) continue;
+          const H_rad = (hr * 15 * Math.PI) / 180;
+          const theta = Math.abs(hr) === 6 ? (hr > 0 ? Math.PI / 2 : -Math.PI / 2) : Math.atan(sinPhi * Math.tan(H_rad));
+          const absT = Math.abs(theta);
+          const lx = Math.sin(absT) * R * 0.88;
+          const lz = -Math.cos(absT) * R * 0.88;
+          const wx = side * lx * Math.cos(wingLift);
+          const wy = lx * Math.sin(wingLift);
+          const pOrigin = projectPoint3D(0, 0, 0.35, sunCam, w, h, sc, yOff);
+          const pEnd = projectPoint3D(wx, wy, lz, sunCam, w, h, sc, yOff);
+
+          sunCtx.beginPath();
+          sunCtx.moveTo(pOrigin.x, pOrigin.y);
+          sunCtx.lineTo(pEnd.x, pEnd.y);
+          sunCtx.strokeStyle = hr === 0 ? '#c8553d' : `rgba(26,26,36,${0.45 * alpha})`;
+          sunCtx.lineWidth = hr === 0 ? 2 : 1.1;
+          sunCtx.stroke();
+        }
+      }
+
+      function renderPopUpGnomon() {
+        // The Gnomon is anchored at zSouth = +0.35 (near card centre) and extends North toward z = -0.35.
+        // When open flat (popRatio = 1):
+        //   The gnomon stands tall at height `hFull = 0.72 * tan(phi)` (capped at 0.78), casting the shadow.
+        // As the card closes (popRatio -> 0):
+        //   The V-fold hinge folds the gnomon's top peak forward & DOWN toward the central spine (`yPeak = hFull * popRatio -> 0`),
+        //   so at 0° closed, the entire gnomon lies flat along the central crease INSIDE the semicircle!
+        const zSouth = 0.35;
+        const gBase = 0.70;
+        // TRUE latitude style: the ridge rises at exactly φ, so the shadow
+        // falls on the correct hour line. No cosmetic height cap.
+        const hFull = gBase * Math.tan((lat * Math.PI) / 180);
+        const slantHyp = Math.hypot(gBase, hFull);
+
+        // As `popRatio` goes from 1 (open) to 0 (closed), the gnomon's elevation angle goes from `phi` down to `8°` (flat along the spine inside the card!)
+        const currentElevAngle = ((lat * Math.PI) / 180) * popRatio + 0.06 * (1 - popRatio);
+        const yPeak = slantHyp * Math.sin(currentElevAngle);
+        const zPeak = zSouth - slantHyp * Math.cos(currentElevAngle); // always inside [-0.68, +0.35], well inside R = 1.38!
+        const zNorthBase = zSouth - gBase;
+
+        // Left & Right V-base tabs glued to the inside of the Left & Right wings
+        const tabSpread = 0.24;
+        const tabX = tabSpread * Math.cos(wingLift);
+        const tabY = tabSpread * Math.sin(wingLift);
+
+        // 1. Cast Shadow on the open dial
+        const H_sun = ((solarTime - 12) * 15 * Math.PI) / 180;
+        const shadowTheta = Math.atan(sinPhi * Math.tan(H_sun));
+        if (openDeg > 95) {
+          const sSide = shadowTheta >= 0 ? 1 : -1;
+          const sAbs = Math.abs(shadowTheta);
+          const sx = Math.sin(sAbs) * R * 0.85 * popRatio;
+          const sz = -Math.cos(sAbs) * R * 0.85 * popRatio;
+          const pSouth = projectPoint3D(0, 0, zSouth, sunCam, w, h, sc, yOff);
+          const pNorth = projectPoint3D(0, 0, zNorthBase, sunCam, w, h, sc, yOff);
+          const pShTip = projectPoint3D(sSide * sx * Math.cos(wingLift), sx * Math.sin(wingLift), sz, sunCam, w, h, sc, yOff);
+
+          sunCtx.beginPath();
+          sunCtx.moveTo(pSouth.x, pSouth.y);
+          sunCtx.lineTo(pShTip.x, pShTip.y);
+          sunCtx.lineTo(pNorth.x, pNorth.y);
+          sunCtx.closePath();
+          sunCtx.fillStyle = 'rgba(26, 26, 36, 0.30)';
+          sunCtx.fill();
+
+          sunCtx.beginPath();
+          sunCtx.moveTo(pSouth.x, pSouth.y);
+          sunCtx.lineTo(pShTip.x, pShTip.y);
+          sunCtx.strokeStyle = '#c8553d';
+          sunCtx.lineWidth = 2.8;
+          sunCtx.stroke();
+        }
+
+        // 2. Project the 3D V-Fold Gnomon (Left Wing, Right Wing, and Sloping Shadow Ridge)
+        const pSouth = projectPoint3D(0, 0, zSouth, sunCam, w, h, sc, yOff);
+        const pPeak = projectPoint3D(0, yPeak, zPeak, sunCam, w, h, sc, yOff);
+        const pSpineNorth = projectPoint3D(0, 0, zNorthBase, sunCam, w, h, sc, yOff);
+        const pLeftTab = projectPoint3D(-tabX, tabY, zNorthBase, sunCam, w, h, sc, yOff);
+        const pRightTab = projectPoint3D(tabX, tabY, zNorthBase, sunCam, w, h, sc, yOff);
+
+        // Left Gnomon V-Wall
+        sunCtx.beginPath();
+        sunCtx.moveTo(pSouth.x, pSouth.y);
+        sunCtx.lineTo(pLeftTab.x, pLeftTab.y);
+        sunCtx.lineTo(pPeak.x, pPeak.y);
+        sunCtx.closePath();
+        sunCtx.fillStyle = '#c8553d';
+        sunCtx.fill();
+        sunCtx.strokeStyle = '#1a1a24';
+        sunCtx.lineWidth = 1.8;
+        sunCtx.stroke();
+
+        // Right Gnomon V-Wall
+        sunCtx.beginPath();
+        sunCtx.moveTo(pSouth.x, pSouth.y);
+        sunCtx.lineTo(pRightTab.x, pRightTab.y);
+        sunCtx.lineTo(pPeak.x, pPeak.y);
+        sunCtx.closePath();
+        sunCtx.fillStyle = '#e27865';
+        sunCtx.fill();
+        sunCtx.strokeStyle = '#1a1a24';
+        sunCtx.lineWidth = 1.8;
+        sunCtx.stroke();
+
+        // Glowing White/Yellow Ridge Line along the Gnomon Hypotenuse so it's unmistakable!
+        sunCtx.beginPath();
+        sunCtx.moveTo(pSouth.x, pSouth.y);
+        sunCtx.lineTo(pPeak.x, pPeak.y);
+        sunCtx.strokeStyle = '#ffbe3b';
+        sunCtx.lineWidth = 3.2;
+        sunCtx.stroke();
+
+        // Peak marker dot + permanent label so the gnomon is never mistaken for a seam
+        sunCtx.beginPath();
+        sunCtx.arc(pPeak.x, pPeak.y, 4.5, 0, Math.PI * 2);
+        sunCtx.fillStyle = '#ffbe3b';
+        sunCtx.fill();
+        sunCtx.strokeStyle = '#1a1a24';
+        sunCtx.lineWidth = 1.5;
+        sunCtx.stroke();
+
+        // Leader line + label
+        const lx = pPeak.x + 18, ly = pPeak.y - 22;
+        sunCtx.beginPath();
+        sunCtx.moveTo(pPeak.x + 4, pPeak.y - 4);
+        sunCtx.lineTo(lx, ly + 4);
+        sunCtx.strokeStyle = 'rgba(255, 190, 59, 0.85)';
+        sunCtx.lineWidth = 1.2;
+        sunCtx.stroke();
+        sunCtx.fillStyle = '#ffbe3b';
+        sunCtx.font = 'bold 11px ui-monospace, monospace';
+        sunCtx.fillText('GNOMON', lx + 2, ly + 4);
+        sunCtx.font = '9px ui-monospace, monospace';
+        sunCtx.fillStyle = '#f8f0c6';
+        sunCtx.fillText(`style ${lat.toFixed(1)}°`, lx + 2, ly + 16);
+      }
+
+      // Draw order (guaranteed visibility at every fold angle):
+      //   1. the FAR leaf (opaque),
+      //   2. the NEAR leaf (X-ray translucent until the card is almost flat),
+      //   3. the GNOMON last, always on top.
+      // projectPoint3D returns smaller z for points closer to the camera.
+      const pL = projectPoint3D(-0.5 * Math.cos(wingLift), 0.5 * Math.sin(wingLift), 0, sunCam, w, h, sc, yOff);
+      const pR = projectPoint3D(0.5 * Math.cos(wingLift), 0.5 * Math.sin(wingLift), 0, sunCam, w, h, sc, yOff);
+
+      if (pL.z <= pR.z) {
+        renderWing(1, false);   // far leaf
+        renderWing(-1, true);   // near leaf (translucent)
+      } else {
+        renderWing(-1, false);
+        renderWing(1, true);
+      }
+      renderPopUpGnomon();
+
+      sunCtx.fillStyle = '#f8f0c6';
+      sunCtx.font = 'bold 11px ui-monospace, monospace';
+      sunCtx.fillText(
+        openDeg <= 15
+          ? `CLOSED SEMICIRCLE (${openDeg}°) — GNOMON FOLDED FLAT INSIDE SPINE!`
+          : openDeg >= 175
+            ? `OPEN FLAT (180°) — GNOMON POPPED UP TO φ = ${lat.toFixed(1)}° N!`
+            : `UNFOLDING (${openDeg}°) — X-RAY VIEW OF GNOMON RISING INSIDE CARD`,
+        14, 22
+      );
+      sunCtx.fillStyle = '#87c597';
+      const camElev = Math.round((sunCam.rotX * 180) / Math.PI);
+      const camAz = Math.round((sunCam.rotY * 180) / Math.PI);
+      sunCtx.fillText(`SOLAR TIME: ${formatTime(solarTime)}  |  CAM elev ${camElev}° / azim ${camAz}°  |  DRAG TO ORBIT`, 14, 39);
+
+      // Closed-card enclosure check (tip distance from the hinge when the card is shut)
+      const gBaseChk = 0.70;
+      const hFullChk = gBaseChk * Math.tan((lat * Math.PI) / 180);
+      const slantChk = Math.hypot(gBaseChk, hFullChk);
+      const closedTipR = Math.hypot(slantChk * Math.sin(0.06), 0.35 - slantChk * Math.cos(0.06));
+      sunCtx.fillStyle = closedTipR < R ? '#87c597' : '#ff7b6b';
+      sunCtx.fillText(
+        `CLOSED CHECK: gnomon tip ${closedTipR.toFixed(2)} < card radius ${R.toFixed(2)} — ${closedTipR < R ? '100% INSIDE, NOTHING STICKS OUT' : 'OUTSIDE!'}`,
+        14, 56
+      );
+    }
+
+    function drawSundialSVG() {
+      const lat = parseFloat(document.getElementById('sun-lat').value);
+      const solarTime = parseFloat(document.getElementById('sun-time').value);
+      const sinPhi = Math.sin((lat * Math.PI) / 180);
+
+      const cx = 148, cy = 210, R = 130;
+      let svg = `<rect width="470" height="410" fill="#ffffff"/>`;
+
+      svg += `<text x="148" y="30" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#1a1a24">PART A: INSIDE OF CIRCULAR CARD</text>`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f8f0c6" fill-opacity="0.38" stroke="#1a1a24" stroke-width="2"/>`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${R * 0.84}" fill="none" stroke="#1a1a24" stroke-width="1"/>`;
+
+      // Central 180° Valley Fold Line
+      svg += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="#c8553d" stroke-width="2" stroke-dasharray="6,4"/>`;
+
+      // V-Fold Gnomon Glue Footprint inside the circle
+      svg += `<polygon points="${cx},${cy + 32} ${cx - 24},${cy - 32} ${cx},${cy - 22} ${cx + 24},${cy - 32}" fill="#e8f4eb" stroke="#2f7d4f" stroke-width="1.4" stroke-dasharray="3,2"/>`;
+
+      // Hour lines
+      let mathList = [];
+      for (let h = -6; h <= 6; h++) {
+        const H_rad = (h * 15 * Math.PI) / 180;
+        const theta_rad = Math.abs(h) === 6 ? (h > 0 ? Math.PI / 2 : -Math.PI / 2) : Math.atan(sinPhi * Math.tan(H_rad));
+        const theta_deg = (theta_rad * 180) / Math.PI;
+        if (h > 0 && h <= 5) mathList.push(`${12 + h}h:${theta_deg.toFixed(1)}°`);
+
+        const ang = -Math.PI / 2 + theta_rad;
+        const x1 = cx + Math.cos(ang) * (R * 0.28);
+        const y1 = cy + Math.sin(ang) * (R * 0.28);
+        const x2 = cx + Math.cos(ang) * (R * 0.84);
+        const y2 = cy + Math.sin(ang) * (R * 0.84);
+        const lx = cx + Math.cos(ang) * (R * 0.92);
+        const ly = cy + Math.sin(ang) * (R * 0.92);
+
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1a24" stroke-width="${h === 0 ? 2 : 1.1}"/>`;
+        const lbl = h === 0 ? 'XII' : (h < 0 ? 12 + h : h);
+        svg += `<text x="${lx}" y="${ly + 3.5}" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="bold" fill="#1a1a24">${lbl}</text>`;
+      }
+
+      // Live shadow ray
+      const H_sun = ((solarTime - 12) * 15 * Math.PI) / 180;
+      const shTheta = Math.atan(sinPhi * Math.tan(H_sun));
+      const shAng = -Math.PI / 2 + shTheta;
+      svg += `<line x1="${cx}" y1="${cy + 32}" x2="${cx + Math.cos(shAng) * (R * 0.82)}" y2="${cy + Math.sin(shAng) * (R * 0.82)}" stroke="#c8553d" stroke-width="2.8" stroke-linecap="round"/>`;
+
+      // PART B: V-FOLD POP-UP GNOMON (with forward-angled V-hinge so it folds down flat when card closes!)
+      const gx = 372, gy = 235;
+      // Scale the drawn gnomon so its angle stays exactly φ and it still fits
+      // the printable sheet at high latitudes.
+      const tanPhi = Math.tan((lat * Math.PI) / 180);
+      const gBase = Math.min(64, 84 / tanPhi);
+      const slantW = gBase * tanPhi;
+      const tabW = 18;
+
+      svg += `
+        <text x="372" y="30" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#1a1a24">PART B: V-FOLD POP-UP GNOMON</text>
+        <text x="372" y="45" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#4a4a58">Angled V-base makes it pop up &amp; fold down!</text>
+
+        <polygon points="${gx},${gy + 32} ${gx},${gy - gBase + 10} ${gx - slantW},${gy - gBase}" fill="#fbeae6" stroke="#1a1a24" stroke-width="1.8"/>
+        <polygon points="${gx},${gy + 32} ${gx},${gy - gBase + 10} ${gx + slantW},${gy - gBase}" fill="#fbeae6" stroke="#1a1a24" stroke-width="1.8"/>
+
+        <polygon points="${gx},${gy + 32} ${gx - slantW},${gy - gBase} ${gx - slantW - tabW},${gy - gBase + 12} ${gx - 8},${gy + 32}" fill="#e8f4eb" stroke="#1a1a24" stroke-width="1.4"/>
+        <polygon points="${gx},${gy + 32} ${gx + slantW},${gy - gBase} ${gx + slantW + tabW},${gy - gBase + 12} ${gx + 8},${gy + 32}" fill="#e8f4eb" stroke="#1a1a24" stroke-width="1.4"/>
+
+        <line x1="${gx}" y1="${gy + 32}" x2="${gx}" y2="${gy - gBase + 10}" stroke="#2f7d4f" stroke-width="2.5" stroke-dasharray="5,3"/>
+        <line x1="${gx}" y1="${gy + 32}" x2="${gx - slantW}" y2="${gy - gBase}" stroke="#c8553d" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="${gx}" y1="${gy + 32}" x2="${gx + slantW}" y2="${gy - gBase}" stroke="#c8553d" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+        <rect x="292" y="285" width="164" height="100" fill="#f8f0c6" stroke="#1a1a24" stroke-width="1.5"/>
+        <text x="300" y="303" font-family="monospace" font-size="8.8" font-weight="bold" fill="#1a1a24">HOW THE V-FOLD POPS UP:</text>
+        <text x="300" y="320" font-family="monospace" font-size="8" fill="#4a4a58">&bull; Green glue tabs meet at a slight</text>
+        <text x="300" y="332" font-family="monospace" font-size="8" fill="#4a4a58">  V-angle across the card fold.</text>
+        <text x="300" y="347" font-family="monospace" font-size="8" fill="#4a4a58">&bull; Closing folds Gnomon DOWN flat</text>
+        <text x="300" y="359" font-family="monospace" font-size="8" fill="#4a4a58">  along the spine (0% sticks out).</text>
+        <text x="300" y="371" font-family="monospace" font-size="8" fill="#c8553d">&bull; Opening pulls Gnomon UP to φ°!</text>
+      `;
+
+      document.getElementById('sundial-svg').innerHTML = svg;
+      document.getElementById('sundial-math').innerHTML =
+        `<strong>True Hour Line Angles (φ = ${lat.toFixed(1)}°):</strong><br/>` +
+        mathList.join(' &middot; ');
+    }
+
+    // ==================== 2. 20-TILE BOOMERANG-FANG LAMP ====================
+    /*
+      GEOMETRY = DUAL OF THE DODECAHEDRON
+      ---------------------------------------------------------------
+      • 12 dodecahedron faces          ↔ 12 five-petal rosette centres
+      • 20 dodecahedron vertices       ↔ 20 boomerang tiles
+      • 30 dodecahedron edges          ↔ 30 shared seams
+      • 3 fangs per tile               ↔ 60 fangs total
+
+      Each paper piece is a three-armed boomerang spanning the THREE
+      pentagons around one dodecahedron vertex. Its three arm ends sit at
+      the centres of those pentagons. Each shared seam scallops inward on
+      both sides, narrowing the arms and leaving a lens-shaped aperture
+      between neighbouring tiles. Each arm ends in a fang with one radial
+      slit; the fang is the petal, not a separate overlay.
+
+      Five fangs from five neighbouring tiles meet at every pentagon
+      centre. Alternating fangs sit high/low, so the five petals weave
+      over and under each other into one five-fold rosette.
+
+      The shared seams run CENTRE → CENTRE and cross pentagon borders at
+      their midpoints. There is no cut along a pentagon border; the dashed
+      pentagons in the net are reference lines only.
+
+      EULER CHECK: V − E + F = 20 − 30 + 12 = 2
+    */
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const INV_PHI = 1 / PHI;
+    const dVertsRaw = [
+      [-1,-1,-1],[-1,-1,1],[-1,1,-1],[-1,1,1],[1,-1,-1],[1,-1,1],[1,1,-1],[1,1,1],
+      [0,-INV_PHI,-PHI],[0,-INV_PHI,PHI],[0,INV_PHI,-PHI],[0,INV_PHI,PHI],
+      [-INV_PHI,-PHI,0],[-INV_PHI,PHI,0],[INV_PHI,-PHI,0],[INV_PHI,PHI,0],
+      [-PHI,0,-INV_PHI],[-PHI,0,INV_PHI],[PHI,0,-INV_PHI],[PHI,0,INV_PHI]
+    ];
+    const dFaces = [
+      [0, 8, 10, 2, 16], [0, 16, 17, 1, 12], [0, 12, 14, 4, 8], [1, 9, 11, 3, 17],
+      [1, 12, 14, 5, 9], [2, 10, 6, 15, 13], [2, 13, 3, 17, 16], [3, 13, 15, 7, 11],
+      [4, 14, 5, 19, 18], [4, 18, 6, 10, 8], [5, 9, 11, 7, 19], [6, 18, 19, 7, 15]
+    ];
+
+    // ---- Small 3D vector helpers ----
+    const v3add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+    const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const v3mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+    const v3dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const v3cross = (a, b) => [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+    const v3len = a => Math.hypot(a[0], a[1], a[2]);
+    const v3unit = a => {
+      const l = v3len(a) || 1;
+      return [a[0] / l, a[1] / l, a[2] / l];
+    };
+
+    // Unit direction of every dodecahedron vertex = centre of every tile
+    const dVertsUnit = dVertsRaw.map(v3unit);
+
+    // Unit direction of every pentagon centre = the 12 rosette centres
+    const dFaceCentres = dFaces.map(f => {
+      let c = [0, 0, 0];
+      f.forEach(i => { c = v3add(c, dVertsRaw[i]); });
+      return v3unit(v3mul(c, 1 / f.length));
+    });
+
+    // The 20 tiles: for each dodecahedron vertex, the 3 pentagons meeting there
+    const lampTiles = [];
+    for (let v = 0; v < dVertsRaw.length; v++) {
+      const faces = [];
+      dFaces.forEach((f, fi) => { if (f.includes(v)) faces.push(fi); });
+      const vd = dVertsUnit[v];
+
+      // Order the 3 centres consistently around the vertex normal
+      let ref = Math.abs(vd[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+      const ax = v3unit(v3cross(vd, ref));
+      const ay = v3cross(vd, ax);
+      faces.sort((a, b) =>
+        Math.atan2(v3dot(dFaceCentres[a], ay), v3dot(dFaceCentres[a], ax)) -
+        Math.atan2(v3dot(dFaceCentres[b], ay), v3dot(dFaceCentres[b], ax))
+      );
+      lampTiles.push({ v, dir: vd, faces });
+    }
+
+    // ---- Seam curves: shared by the two tiles on either side ----
+    const baseV3 = [0, 0, 0];
+    function v3rotate(p, axis, ang) {
+      const c = Math.cos(ang), s = Math.sin(ang), k = axis;
+      const kxp = v3cross(k, p);
+      const kdp = v3dot(k, p);
+      return [
+        p[0] * c + kxp[0] * s + k[0] * kdp * (1 - c),
+        p[1] * c + kxp[1] * s + k[1] * kdp * (1 - c),
+        p[2] * c + kxp[2] * s + k[2] * kdp * (1 - c)
+      ];
+    }
+    function v3slerp(a, b, t) {
+      let d = Math.max(-1, Math.min(1, v3dot(a, b)));
+      const om = Math.acos(d);
+      if (om < 1e-6) return a.slice();
+      const so = Math.sin(om);
+      const ka = Math.sin((1 - t) * om) / so;
+      const kb = Math.sin(t * om) / so;
+      return [a[0] * ka + b[0] * kb, a[1] * ka + b[1] * kb, a[2] * ka + b[2] * kb];
+    }
+
+    // Returns points from face min(i,j) to face max(i,j). Both tiles on
+    // either side reuse this exact curve, so the seams always match.
+    function getSeam(i, j, bow, steps = 28) {
+      const a = Math.min(i, j), b = Math.max(i, j);
+      const A = dFaceCentres[a], B = dFaceCentres[b];
+      const axis = v3unit(v3cross(A, B));
+      const pts = [];
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        let p = v3slerp(A, B, t);
+        // gentle bow + a subtle S so the seam reads as a hand-cut spiral,
+        // while staying pinned to both pentagon centres and crossing the
+        // pentagon border near its midpoint
+        const bend = bow * Math.sin(Math.PI * t) +
+                     bow * 0.34 * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t);
+        p = v3rotate(p, axis, bend);
+        pts.push(v3unit(p));
+      }
+      return pts;
+    }
+
+    // ---- Lamp state / camera ----
+    let lampState = { bow: 0.16, curl: 75, relief: 35, explode: 1, scallop: 42 };
+    let lampCam = { rotX: 0.34, rotY: 0.58, dragging: false, lastX: 0, lastY: 0 };
+    let lampSpinning = false;
+    let activeTileDrag = null;
+    let lampDragMeta = null;
+    let showPentagonBorders = false;
+    let lampLit = true;
+    let escherPerfMode = 'dots'; // 'dots' | 'stencil' | 'print'
+    let activeEscherPreset = 'dino';
+
+    const LAMP_R = 1.13;
+    const LAMP_SLOT_R = 0.785; // gnomonic radius of the 3 pentagon-centre slots
+
+    const lampCanvas = document.getElementById('lamp-3d');
+    const lampCtx = lampCanvas.getContext('2d');
+    const lampSvg = document.getElementById('lamp-svg');
+
+    lampTiles.forEach((t, i) => { t.idx = i; });
+
+    // ==================== ESCHER / HEESCH PENTAGON TESSELLATION ENGINE ====================
+    // Ported directly from assets/dodecahedron_net_designer.html:
+    //   • Curve A (F → V0) rotates by 72° around the pentagon centre F
+    //   • Curve B (V0 → E) rotates by 180° around the pentagon edge midpoint E
+    //   • Eye & gill/fin detail curves sit inside the creature
+    //   • Mapped with exact C3 symmetry onto all 3 arms of every Nimbus tile (60 creatures total)
+    const ESCHER_D = Math.PI / 180;
+    const escherVt = k => [Math.cos((90 + 72 * k) * ESCHER_D), Math.sin((90 + 72 * k) * ESCHER_D)];
+    const escherRot = (p, c, a) => {
+      const ca = Math.cos(a), sa = Math.sin(a), x = p[0] - c[0], y = p[1] - c[1];
+      return [c[0] + ca * x - sa * y, c[1] + sa * x + ca * y];
+    };
+    const ESCHER_F = [0, 0];
+    const ESCHER_V0 = escherVt(0);
+    const ESCHER_V1 = escherVt(1);
+    const ESCHER_E = [(ESCHER_V0[0] + ESCHER_V1[0]) / 2, (ESCHER_V0[1] + ESCHER_V1[1]) / 2];
+
+    function escherFrame(P, Q) {
+      const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy) || 1;
+      const u = [dx / L, dy / L], n = [-u[1], u[0]];
+      return {
+        f: (s, t) => [P[0] + L * (s * u[0] + t * n[0]), P[1] + L * (s * u[1] + t * n[1])],
+        i: p => {
+          const x = p[0] - P[0], y = p[1] - P[1];
+          return [(x * u[0] + y * u[1]) / L, (x * n[0] + y * n[1]) / L];
+        }
+      };
+    }
+    const escherFA = escherFrame(ESCHER_F, ESCHER_V0);
+    const escherFB = escherFrame(ESCHER_V0, ESCHER_E);
+
+    function escherCatmullRom(pts, n = 14) {
+      const P = [pts[0], ...pts, pts[pts.length - 1]], o = [];
+      for (let i = 1; i < P.length - 2; i++) {
+        const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+        for (let k = 0; k < n; k++) {
+          const t = k / n;
+          o.push([0, 1].map(d => 0.5 * (
+            2 * p1[d] +
+            (-p0[d] + p2[d]) * t +
+            (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t * t +
+            (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t * t * t
+          )));
+        }
+      }
+      o.push(pts[pts.length - 1]);
+      return o;
+    }
+
+    const ESCHER_PRESETS = {
+      // Dino Dodecahedron (traced from the MathsCity A4 flyer): five bodies
+      // pinwheel around each pentagon centre, and each crested head crosses the
+      // edge so its mouth sits in the corner of the next face.
+      dino: () => ({
+        // On the flyer the leg line runs beside the toe step right at the pentagon
+        // centre. Here both sit just outside the raised spiral flower (which covers
+        // ~0.31 of the pentagon radius) so they stay visible on the lamp.
+        A: [[0.18, -0.02], [0.30, -0.05], [0.36, -0.03], [0.38, -0.10], [0.50, -0.16], [0.66, -0.165], [0.80, -0.115], [0.92, -0.05]],
+        B: [[0.08, 0.30], [0.22, 0.42], [0.39, 0.39], [0.59, 0.27], [0.80, 0.13], [0.95, 0.10], [1.06, 0.16], [1.04, 0.04]],
+        // Eye and mouth measured off the flyer by overlaying this tile on a flyer face:
+        // the eye sits high, near the straight top of the head; the mouth runs from
+        // just below/in front of the eye down to the snout tip, corner turned up (a smile).
+        eye: [-0.776, 0.497],
+        det: [
+          [[-0.879, 0.460], [-0.903, 0.420], [-0.933, 0.388]], // mouth (tip stops 3 mm short of the jaw so the cut paper cannot tear)
+          [[-0.253, 0.212], [-0.329, 0.276], [-0.380, 0.390]]  // legs (one line, as on the flyer)
+        ]
+      }),
+      fish: () => ({
+        A: [[0.10, 0.12], [0.28, -0.14], [0.55, 0], [0.85, 0.10]],
+        B: [[0.35, 0.18], [0.70, -0.12]],
+        eye: [-0.55, 0.45],
+        det: [[[-0.80, 0.40], [-0.62, 0.30], [-0.50, 0.50]]]
+      }),
+      bird: () => ({
+        A: [[0.10, -0.10], [0.28, 0.22], [0.55, 0.12], [0.85, -0.08]],
+        B: [[0.35, 0.28], [0.70, -0.18]],
+        eye: [-0.60, 0.42],
+        det: [[[-0.80, 0.40], [-0.62, 0.30], [-0.50, 0.50]]]
+      }),
+      hug: () => ({
+        A: [[0.12, -0.06], [0.35, 0.30], [0.60, 0.30], [0.85, 0.14]],
+        B: [[0.20, 0.21], [0.45, -0.22], [0.75, -0.27]],
+        eye: [-0.40, 0.60],
+        det: [[[-0.37, 0.52], [-0.40, 0.43], [-0.37, 0.35]], [[-0.40, 0.20], [-0.28, 0.18], [-0.15, 0.12]]]
+      }),
+      bat: () => ({
+        A: [[0.12, -0.10], [0.30, 0.22], [0.50, -0.10], [0.70, 0.22], [0.88, -0.05]],
+        B: [[0.20, -0.30], [0.50, -0.45], [0.80, -0.20]],
+        eye: [-0.30, 0.93],
+        det: [
+          [[-0.32, 0.60], [-0.15, 0.58], [0.05, 0.50]],
+          [[-0.30, 0.45], [-0.15, 0.25], [0.05, 0.12]],
+          [[-0.32, 0.75], [-0.15, 0.82], [0.00, 0.90]],
+          [[-0.45, 0.26], [-0.65, 0.22], [-0.85, 0.30]]
+        ]
+      })
+    };
+
+    let escherS = ESCHER_PRESETS.dino();
+    const ESCHER_PRESET_NAMES = ['dino', 'fish', 'bird', 'hug', 'bat'];
+
+    function buildCanonicalEscherTile() {
+      const A = escherCatmullRom([ESCHER_F, ...escherS.A.map(q => escherFA.f(...q)), ESCHER_V0], 14);
+      const B = escherCatmullRom([ESCHER_V0, ...escherS.B.map(q => escherFB.f(...q)), ESCHER_E], 14);
+      const Bc = B.slice().reverse().map(p => escherRot(p, ESCHER_E, Math.PI));
+      const Ar = A.map(p => escherRot(p, ESCHER_F, 72 * ESCHER_D));
+      const poly = [...A, ...B.slice(1), ...Bc.slice(1), ...Ar.slice().reverse().slice(1)];
+      const dets = escherS.det.map(c => escherCatmullRom(c, 10));
+      return { A, B, Bc, Ar, poly, eye: escherS.eye.slice(), dets };
+    }
+
+    function segmentsCross(p, q, r, s) {
+      const o = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      return o(p, q, r) * o(p, q, s) < 0 && o(r, s, p) * o(r, s, q) < 0;
+    }
+
+    // Proper-crossing test with a tolerance so the tiny Catmull-Rom overshoot
+    // where two curves meet at a pentagon corner is not reported as a real tangle.
+    function isEscherSelfIntersecting(poly) {
+      const n = poly.length - 1;
+      const o = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const minGap = 0.012;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 2; j < n; j++) {
+          if (i === 0 && j === n - 1) continue;
+          const p = poly[i], q = poly[i + 1], r = poly[j], s = poly[j + 1];
+          const d1 = o(p, q, r), d2 = o(p, q, s), d3 = o(r, s, p), d4 = o(r, s, q);
+          if (d1 * d2 >= 0 || d3 * d4 >= 0) continue;
+          if (Math.hypot(p[0] - r[0], p[1] - r[1]) < minGap) continue;
+          if (Math.hypot(p[0] - s[0], p[1] - s[1]) < minGap) continue;
+          if (Math.hypot(q[0] - r[0], q[1] - r[1]) < minGap) continue;
+          if (Math.hypot(q[0] - s[0], q[1] - s[1]) < minGap) continue;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Similarity transform between canonical pentagon coords (F=(0,0), V0=(0,1))
+    // and arm k (theta = 0°, 120°, 240°) of the Nimbus tile in gnomonic coords.
+    const ESCHER_ARM_SCALE = 0.44;
+    const ESCHER_ARM_ROT = 35 * ESCHER_D;
+    const ESCHER_ARM_SHIFT = 6 * ESCHER_D;
+    const ESCHER_ARM_RAD = 0.92;
+
+    function getEscherArmScale(state) {
+      const st = state || lampState;
+      const lobeScale = 0.72 + ((st.curl - 35) / 65) * 0.44;
+      return ESCHER_ARM_SCALE * Math.min(1, lobeScale);
+    }
+
+    function mapEscherToNimbusArm(p, armIdx, state) {
+      const pr = escherRot(p, [0, 0], ESCHER_ARM_ROT);
+      const th = (2 * Math.PI * armIdx) / 3 + ESCHER_ARM_SHIFT;
+      const fkX = LAMP_SLOT_R * ESCHER_ARM_RAD * Math.cos(th);
+      const fkY = LAMP_SLOT_R * ESCHER_ARM_RAD * Math.sin(th);
+      const ux = -Math.cos(th), uy = -Math.sin(th);
+      const nx = -uy, ny = ux;
+      const sc = LAMP_SLOT_R * getEscherArmScale(state);
+      return [
+        fkX + sc * (pr[0] * nx + pr[1] * ux),
+        fkY + sc * (pr[0] * ny + pr[1] * uy)
+      ];
+    }
+
+    function unmapNimbusArmToEscher(gPt, armIdx, state) {
+      const th = (2 * Math.PI * armIdx) / 3 + ESCHER_ARM_SHIFT;
+      const fkX = LAMP_SLOT_R * ESCHER_ARM_RAD * Math.cos(th);
+      const fkY = LAMP_SLOT_R * ESCHER_ARM_RAD * Math.sin(th);
+      const ux = -Math.cos(th), uy = -Math.sin(th);
+      const nx = -uy, ny = ux;
+      const sc = LAMP_SLOT_R * getEscherArmScale(state);
+      const dx = (gPt[0] - fkX) / sc;
+      const dy = (gPt[1] - fkY) / sc;
+      const pr = [dx * nx + dy * ny, dx * ux + dy * uy];
+      return escherRot(pr, [0, 0], -ESCHER_ARM_ROT);
+    }
+
+    // ==================== FULL-SURFACE TESSELLATION (60 CREATURES EDGE-TO-EDGE) ====================
+    // The canonical tile is one fifth of a regular pentagon (F = centre, V0/V1 =
+    // corners, E = edge midpoint). Placing 5 copies on each of the 12 faces covers
+    // the whole dodecahedron:
+    //   • 72° about F is the 5-fold rotation of each face,
+    //   • 180° about E is the half-turn of the lamp about that edge's midpoint.
+    // Those two moves generate all 60 rotations of the dodecahedron, so the
+    // pattern is invariant under every rotation and every Nimbus piece (one per
+    // vertex) carries the identical print.
+    // Parts of a creature that cross a pentagon edge are carried into the
+    // neighbouring face by that edge's half-turn, so the pattern stays seamless.
+    const TESS_APOTHEM = Math.cos(36 * ESCHER_D);
+    const tessFaces = dFaces.map(f => {
+      const vs = f.slice();
+      let C = [0, 0, 0];
+      vs.forEach(i => { C = v3add(C, dVertsRaw[i]); });
+      C = v3mul(C, 1 / vs.length);
+      const n = v3unit(C);
+      // Corners must run anticlockwise seen from outside, matching canonical V0 → V1.
+      if (v3dot(v3cross(v3sub(dVertsRaw[vs[0]], C), v3sub(dVertsRaw[vs[1]], C)), n) < 0) vs.reverse();
+      const ey = v3sub(dVertsRaw[vs[0]], C);
+      // canonical V1 = cos162°·ex + sin162°·ey
+      const ex = v3mul(v3sub(v3sub(dVertsRaw[vs[1]], C), v3mul(ey, Math.sin(162 * ESCHER_D))), 1 / Math.cos(162 * ESCHER_D));
+      const mids = vs.map((vi, k) => v3unit(v3add(dVertsRaw[vi], dVertsRaw[vs[(k + 1) % 5]])));
+      return { C, n, ex, ey, r2: v3dot(ey, ey), d2: v3dot(C, C), mids };
+    });
+
+    const tessEdgeMid = k => {
+      const a = (126 + 72 * k) * ESCHER_D;
+      return [TESS_APOTHEM * Math.cos(a), TESS_APOTHEM * Math.sin(a)];
+    };
+    const tessPlane = (T, q) => v3add(T.C, v3add(v3mul(T.ex, q[0]), v3mul(T.ey, q[1])));
+    const halfTurn = (p, m) => v3sub(v3mul(m, 2 * v3dot(p, m)), p);
+
+    // Canonical pentagon point → unit-sphere point on face fi
+    function tessMap(fi, q) {
+      const T = tessFaces[fi];
+      let best = -1, bestD = TESS_APOTHEM;
+      for (let k = 0; k < 5; k++) {
+        const a = (126 + 72 * k) * ESCHER_D;
+        const dd = q[0] * Math.cos(a) + q[1] * Math.sin(a);
+        if (dd > bestD) { bestD = dd; best = k; }
+      }
+      if (best < 0) return v3unit(tessPlane(T, q));
+      const inside = escherRot(q, tessEdgeMid(best), Math.PI);
+      return halfTurn(v3unit(tessPlane(T, inside)), T.mids[best]);
+    }
+
+    function tessPlaneInv(T, S) {
+      const P = v3mul(S, T.d2 / v3dot(S, T.C));
+      const r = v3sub(P, T.C);
+      return [v3dot(r, T.ex) / T.r2, v3dot(r, T.ey) / T.r2];
+    }
+
+    // Unit-sphere point → canonical pentagon point of face fi (inverse of tessMap)
+    function tessUnmap(fi, S) {
+      const T = tessFaces[fi];
+      let k = 0;
+      T.mids.forEach((m, i) => { if (v3dot(S, m) > v3dot(S, T.mids[k])) k = i; });
+      const nbCentre = halfTurn(T.n, T.mids[k]);
+      if (v3dot(S, T.n) >= v3dot(S, nbCentre)) return tessPlaneInv(T, S);
+      return escherRot(tessPlaneInv(T, halfTurn(S, T.mids[k])), tessEdgeMid(k), Math.PI);
+    }
+
+    function buildTessCreatures() {
+      const canon = buildCanonicalEscherTile();
+      const list = [];
+      for (let fi = 0; fi < tessFaces.length; fi++) {
+        for (let j = 0; j < 5; j++) {
+          const a = 72 * j * ESCHER_D;
+          const m = p => tessMap(fi, escherRot(p, [0, 0], a));
+          const poly = canon.poly.map(m);
+          let c = [0, 0, 0];
+          poly.forEach(p => { c = v3add(c, p); });
+          list.push({
+            fi, j, poly,
+            A: canon.A.map(m),
+            B: canon.B.map(m),
+            eye: m(canon.eye),
+            dets: canon.dets.map(d => d.map(m)),
+            centre: v3unit(c)
+          });
+        }
+      }
+      return list;
+    }
+
+    // The editor shows Nimbus tile 0; its handles live on the creature most central to it.
+    const TESS_TILE0 = (() => {
+      const tile = lampTiles[0];
+      const vd = dVertsUnit[tile.v];
+      const { u, w } = gnomonicBasis(vd, dFaceCentres[tile.faces[0]]);
+      const centroid = [-0.317, 0.436]; // centroid of triangle F, V0, V1
+      let best = null;
+      tile.faces.forEach(fi => {
+        for (let j = 0; j < 5; j++) {
+          const d = v3dot(tessMap(fi, escherRot(centroid, [0, 0], 72 * j * ESCHER_D)), vd);
+          if (!best || d > best.d) best = { fi, j, d };
+        }
+      });
+      return { vd, u, w, fi: best.fi, j: best.j };
+    })();
+
+    // Canonical creature coords ↔ the 2D coords of the SVG tile editor, for either layout
+    function escherToNet(q) {
+      if (getLampLayout() === 'arm') return mapEscherToNimbusArm(q, 0, lampState);
+      const T0 = TESS_TILE0;
+      return gnomonic(tessMap(T0.fi, escherRot(q, [0, 0], 72 * T0.j * ESCHER_D)), T0.vd, T0.u, T0.w);
+    }
+    function netToEscher(p) {
+      if (getLampLayout() === 'arm') return unmapNimbusArmToEscher(p, 0, lampState);
+      const T0 = TESS_TILE0;
+      const q = tessUnmap(T0.fi, unGnomonic(p, T0.vd, T0.u, T0.w));
+      return escherRot(q, [0, 0], -72 * T0.j * ESCHER_D);
+    }
+
+    function loadEscherPreset(name) {
+      if (!ESCHER_PRESETS[name]) return;
+      activeEscherPreset = name;
+      escherS = ESCHER_PRESETS[name]();
+      ESCHER_PRESET_NAMES.forEach(k => {
+        const b = document.getElementById('preset-' + k);
+        if (b) b.className = k === name ? 'btn btn--acc' : 'btn';
+      });
+      const modeEl = document.getElementById('lamp-edit-mode');
+      if (modeEl) modeEl.value = 'escher';
+      updateLamp();
+    }
+
+    function randomizeEscherTile() {
+      const R = () => Math.random() * 0.56 - 0.28;
+      for (let attempt = 0; attempt < 250; attempt++) {
+        escherS.A = escherS.A.map(q => [q[0], R()]);
+        escherS.B = escherS.B.map(q => [q[0], R()]);
+        if (!isEscherSelfIntersecting(buildCanonicalEscherTile().poly)) break;
+      }
+      ESCHER_PRESET_NAMES.forEach(k => {
+        const b = document.getElementById('preset-' + k);
+        if (b) b.className = 'btn';
+      });
+      updateLamp();
+    }
+
+    function toggleLampLit() {
+      lampLit = !lampLit;
+      escherPinPattern = null;
+      const b = document.getElementById('lamp-lit-btn');
+      if (b) {
+        b.textContent = lampLit ? '💡 LED Bulb: ON (Glowing)' : '💡 LED Bulb: OFF (Daylight)';
+        b.className = lampLit ? 'btn btn--green' : 'btn';
+      }
+      drawLamp3D();
+      drawLampSVG();
+    }
+
+    const PERF_LABELS = {
+      dots: '✂ Cutout: Pin-Prick Outlines',
+      stencil: '✂ Cutout: Bridged Laser Slots',
+      print: '🖨 Printed Translucent Paper'
+    };
+    function toggleEscherPerfMode() {
+      escherPerfMode = { dots: 'stencil', stencil: 'print', print: 'dots' }[escherPerfMode];
+      const b = document.getElementById('lamp-perf-btn');
+      if (b) b.textContent = PERF_LABELS[escherPerfMode];
+      drawLamp3D();
+      drawLampSVG();
+    }
+
+    function getLampLayout() {
+      const el = document.getElementById('lamp-layout');
+      return el ? el.value : 'tess';
+    }
+
+    // Tiny repeated hole pattern used to render a pin-prick perforated creature
+    // without testing hundreds of individual dots every frame.
+    let escherPinPattern = null;
+    function getEscherPinPattern() {
+      if (escherPinPattern) return escherPinPattern;
+      const pc = document.createElement('canvas');
+      pc.width = 8; pc.height = 8;
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = lampLit ? 'rgba(255, 206, 104, 0.96)' : 'rgba(86, 62, 38, 0.85)';
+      pctx.beginPath();
+      pctx.arc(4, 4, 1.45, 0, Math.PI * 2);
+      pctx.fill();
+      escherPinPattern = lampCtx.createPattern(pc, 'repeat');
+      return escherPinPattern;
+    }
+
+    // Canonical 120° sector of the C3-symmetric "NIMBUS (20 PIEZAS)" tile,
+    // normalised so Slot 0 sits at (1, 0) and Slot 1 sits at (-0.5, -√3/2).
+    const NIMBUS_SECTOR = [
+      [0.9776, 0.0036], [0.9249, 0.0234], [0.8432, 0.0105], [0.7647, -0.0204],
+      [0.6898, -0.0586], [0.6199, -0.1053], [0.5556, -0.1613], [0.4965, -0.2246],
+      [0.4420, -0.2921], [0.3925, -0.3628], [0.3482, -0.4361], [0.3079, -0.5112],
+      [0.2711, -0.5871], [0.2375, -0.6632], [0.2072, -0.7399], [0.1797, -0.8171],
+      [0.1527, -0.8938], [0.1210, -0.9694], [0.0825, -1.0436], [0.0368, -1.1154],
+      [-0.0172, -1.1825], [-0.0781, -1.2427], [-0.1457, -1.2927], [-0.2197, -1.3314],
+      [-0.2994, -1.3597], [-0.3832, -1.3775], [-0.4686, -1.3846], [-0.5532, -1.3799],
+      [-0.6351, -1.3622], [-0.7124, -1.3307], [-0.7831, -1.2860], [-0.8453, -1.2301],
+      [-0.8970, -1.1650], [-0.9368, -1.0921], [-0.9635, -1.0136], [-0.9735, -0.9317],
+      [-0.9650, -0.8497], [-0.9404, -0.7699], [-0.9013, -0.6958], [-0.8478, -0.6314],
+      [-0.7828, -0.5797], [-0.7092, -0.5433], [-0.6301, -0.5257], [-0.5532, -0.5328],
+      [-0.4936, -0.5712], [-0.4649, -0.6364], [-0.4632, -0.7132], [-0.4830, -0.7892]
+    ];
+    const NIMBUS_S1 = [-0.5, -Math.sqrt(3) / 2];
+
+    const lampFaceTiles = dFaceCentres.map((n, fi) => {
+      let ref = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+      const fu = v3unit(v3cross(n, ref));
+      const fw = v3cross(n, fu);
+      const list = [];
+      lampTiles.forEach((tile, ti) => {
+        if (tile.faces.includes(fi)) list.push({ ti, fi });
+      });
+      list.sort((a, b) => {
+        const va = dVertsUnit[lampTiles[a.ti].v];
+        const vb = dVertsUnit[lampTiles[b.ti].v];
+        return Math.atan2(v3dot(va, fw), v3dot(va, fu)) -
+               Math.atan2(v3dot(vb, fw), v3dot(vb, fu));
+      });
+      list.forEach((e, i) => { e.weave = i % 2 ? -1 : 1; e.order = i; });
+      return list;
+    });
+
+    const lampWeave = lampTiles.map(() => ({}));
+    lampFaceTiles.forEach((list, fi) => {
+      list.forEach(e => { lampWeave[e.ti][fi] = e.weave; });
+    });
+
+    function dist2D(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+    function polylineLength2D(pts) {
+      let L = 0;
+      for (let i = 1; i < pts.length; i++) L += dist2D(pts[i - 1], pts[i]);
+      return L;
+    }
+
+    function gnomonicBasis(vd, face0) {
+      const f0 = face0 || (Math.abs(vd[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+      const proj = v3sub(f0, v3mul(vd, v3dot(f0, vd)));
+      const u = v3unit(proj);
+      const w = v3cross(vd, u);
+      return { u, w };
+    }
+
+    function gnomonic(p, vd, u, w) {
+      const d = Math.max(0.25, v3dot(p, vd));
+      return [v3dot(p, u) / d, v3dot(p, w) / d];
+    }
+
+    function unGnomonic(p, vd, u, w) {
+      return v3unit(v3add(vd, v3add(v3mul(u, p[0]), v3mul(w, p[1]))));
+    }
+
+    function getAdjustedNimbusSector(state) {
+      const lobeScale = 0.72 + ((state.curl - 35) / 65) * 0.44;
+      const archDelta = ((state.scallop ?? 42) - 42) / 100 * 0.38 + (state.bow - 0.16) * 0.65;
+      const n = NIMBUS_SECTOR.length;
+      return NIMBUS_SECTOR.map((pt, i) => {
+        let x = pt[0], y = pt[1];
+        if (i >= 12) {
+          const w = Math.pow(Math.sin(((i - 12) / (n - 12)) * Math.PI), 0.75);
+          const s = 1 + (lobeScale - 1) * w;
+          x = NIMBUS_S1[0] + (x - NIMBUS_S1[0]) * s;
+          y = NIMBUS_S1[1] + (y - NIMBUS_S1[1]) * s;
+        }
+        if (i >= 2 && i <= 22) {
+          const t = (i - 2) / 20;
+          const pull = archDelta * Math.sin(Math.PI * t);
+          x *= (1 - pull);
+          y *= (1 - pull);
+        }
+        return [x, y];
+      });
+    }
+
+    function offsetTowardS1(p0, p1, width) {
+      const tx = p1[0] - p0[0], ty = p1[1] - p0[1];
+      const tl = Math.hypot(tx, ty) || 1;
+      let nx = -ty / tl, ny = tx / tl;
+      if (nx * (NIMBUS_S1[0] - p0[0]) + ny * (NIMBUS_S1[1] - p0[1]) < 0) {
+        nx = -nx; ny = -ny;
+      }
+      return [p0[0] + nx * width, p0[1] + ny * width];
+    }
+
+    function buildTileGeometry(tile, state) {
+      const vd = dVertsUnit[tile.v];
+      const { u, w } = gnomonicBasis(vd, dFaceCentres[tile.faces[0]]);
+      const g = p => gnomonic(p, vd, u, w);
+      const face2D = tile.faces.map(fi => g(dFaceCentres[fi]));
+
+      const sec = getAdjustedNimbusSector(state);
+      const sectors2D = [];
+      const body2D = [];
+
+      for (let k = 0; k < 3; k++) {
+        const ang = (-2 * Math.PI * k) / 3;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const sPts = sec.map(([x, y]) => [
+          (x * ca - y * sa) * LAMP_SLOT_R,
+          (x * sa + y * ca) * LAMP_SLOT_R
+        ]);
+        sectors2D.push(sPts);
+        body2D.push(...sPts);
+      }
+
+      const faceToArriveSector = [2, 1, 0];
+      const coilAmount = 0.75 + ((state.curl - 35) / 65) * 0.35;
+      const fangs = [];
+
+      // Build the 3 C3-symmetric Escher creatures on the 3 arms of this tile
+      const canonEscher = buildCanonicalEscherTile();
+      const creatures = [0, 1, 2].map(armIdx => ({
+        armIdx,
+        face: tile.faces[armIdx],
+        poly: canonEscher.poly.map(p => mapEscherToNimbusArm(p, armIdx, state)),
+        A: canonEscher.A.map(p => mapEscherToNimbusArm(p, armIdx, state)),
+        B: canonEscher.B.map(p => mapEscherToNimbusArm(p, armIdx, state)),
+        eye: mapEscherToNimbusArm(canonEscher.eye, armIdx, state),
+        dets: canonEscher.dets.map(c => c.map(p => mapEscherToNimbusArm(p, armIdx, state)))
+      }));
+
+      for (let e = 0; e < 3; e++) {
+        const fi = tile.faces[e];
+        const kArrive = faceToArriveSector[e];
+        const kDepart = (kArrive + 1) % 3;
+        const ang = (-2 * Math.PI * kArrive) / 3;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const rotScale = ([x, y]) => [
+          (x * ca - y * sa) * LAMP_SLOT_R,
+          (x * sa + y * ca) * LAMP_SLOT_R
+        ];
+
+        const sArrive = sectors2D[kArrive];
+        const sDepart = sectors2D[kDepart];
+        const P_in = sArrive[12];
+        const P_out = sDepart[10];
+        const T = sArrive[26];
+
+        const rawPerim = sArrive.slice(12).concat(sDepart.slice(0, 12));
+        const perimeter = [];
+        for (let i = 0; i < 37; i++) {
+          const idx = Math.min(rawPerim.length - 1, Math.round((i / 36) * (rawPerim.length - 1)));
+          const uu = Math.sin((i / 36) * Math.PI);
+          perimeter.push({ p: rawPerim[idx], u: uu });
+        }
+
+        const rawSlit = sArrive.slice(42).concat(sDepart.slice(0, 6));
+        const slit = rawSlit.map((p, idx) => ({ p, u: idx / (rawSlit.length - 1) }));
+
+        const coiledLocal = [];
+        for (let i = 6; i < sec.length; i++) {
+          const [x, y] = sec[i];
+          if (i <= 14) {
+            coiledLocal.push({ pt: [x, y], lift: 0, t: 0 });
+          } else {
+            const t = (i - 14) / (sec.length - 1 - 14);
+            const dx = x - NIMBUS_S1[0], dy = y - NIMBUS_S1[1];
+            const r = Math.hypot(dx, dy);
+            const a0 = Math.atan2(dy, dx);
+            const rNew = r * (1 - 0.90 * coilAmount * Math.pow(t, 1.05));
+            const aNew = a0 - coilAmount * ((105 * Math.PI) / 180) * Math.pow(t, 1.12);
+            coiledLocal.push({
+              pt: [NIMBUS_S1[0] + rNew * Math.cos(aNew), NIMBUS_S1[1] + rNew * Math.sin(aNew)],
+              lift: Math.pow(t, 1.08),
+              t
+            });
+          }
+        }
+        coiledLocal.push({ pt: [NIMBUS_S1[0], NIMBUS_S1[1]], lift: 1, t: 1 });
+
+        const ribbonOuter = [];
+        const ribbonInner = [];
+        const M = coiledLocal.length;
+        for (let m = 0; m < M; m++) {
+          const cur = coiledLocal[m];
+          const nxt = m < M - 1 ? coiledLocal[m + 1].pt : [
+            cur.pt[0] * 2 - coiledLocal[m - 1].pt[0],
+            cur.pt[1] * 2 - coiledLocal[m - 1].pt[1]
+          ];
+          const wOff = 0.24 * Math.pow(1 - cur.t, 0.75);
+          const pInLocal = offsetTowardS1(cur.pt, nxt, wOff);
+          ribbonOuter.push({ p: rotScale(cur.pt), lift: cur.lift, t: cur.t });
+          ribbonInner.push({ p: rotScale(pInLocal), lift: cur.lift * 0.72, t: cur.t });
+        }
+
+        fangs.push({
+          face: fi,
+          P_in,
+          P_out,
+          T,
+          perimeter,
+          slit,
+          ribbonOuter,
+          ribbonInner,
+          weave: lampWeave[tile.idx]?.[fi] ?? 1,
+          nC: dFaceCentres[fi]
+        });
+      }
+
+      return {
+        vd,
+        u,
+        w,
+        g,
+        face2D,
+        seams2D: sectors2D,
+        trimmed: sectors2D,
+        scalloped: sectors2D,
+        body2D,
+        fangs,
+        creatures,
+        escherBad: isEscherSelfIntersecting(canonEscher.poly)
+      };
+    }
+
+    function lampColor(mul, lift = 0) {
+      const r = Math.max(0, Math.min(255, Math.round((238 * mul + 10) + lift)));
+      const g = Math.max(0, Math.min(255, Math.round((230 * mul + 8) + lift)));
+      const b = Math.max(0, Math.min(255, Math.round((210 * mul + 6) + lift)));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // Paper lit from inside by the LED: a warm glow, brightest where we look
+    // straight through the paper and dimmer towards the rim (longer path through it).
+    function lampGlowColor(facing, lift = 0) {
+      const m = 0.66 + 0.40 * Math.max(0, Math.min(1, facing));
+      const r = Math.max(0, Math.min(255, Math.round(255 * Math.min(1, m * 1.08) + lift)));
+      const g = Math.max(0, Math.min(255, Math.round(172 * m + 4 + lift)));
+      const b = Math.max(0, Math.min(255, Math.round(70 * m + lift * 0.5)));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    lampCanvas.addEventListener('pointerdown', e => {
+      lampCam.dragging = true;
+      lampCam.lastX = e.clientX;
+      lampCam.lastY = e.clientY;
+      lampCanvas.setPointerCapture(e.pointerId);
+    });
+    lampCanvas.addEventListener('pointermove', e => {
+      if (!lampCam.dragging) return;
+      lampCam.rotY += (e.clientX - lampCam.lastX) * 0.012;
+      lampCam.rotX += (e.clientY - lampCam.lastY) * 0.012;
+      lampCam.rotX = Math.max(-1.35, Math.min(1.35, lampCam.rotX));
+      lampCam.lastX = e.clientX;
+      lampCam.lastY = e.clientY;
+      drawLamp3D();
+    });
+    lampCanvas.addEventListener('pointerup', () => { lampCam.dragging = false; });
+
+    function toggleLampSpin() {
+      lampSpinning = !lampSpinning;
+      document.getElementById('lamp-anim-btn').textContent = lampSpinning ? '⏸ Pause Spin' : '▶ Spin 3D Lamp';
+      if (lampSpinning) requestAnimationFrame(stepLampSpin);
+    }
+    function stepLampSpin() {
+      if (!lampSpinning) return;
+      lampCam.rotY += 0.011;
+      lampCam.rotX = 0.34 + 0.18 * Math.sin(lampCam.rotY * 0.7);
+      drawLamp3D();
+      requestAnimationFrame(stepLampSpin);
+    }
+
+    function togglePentagonBorders() {
+      showPentagonBorders = !showPentagonBorders;
+      const b = document.getElementById('lamp-border-btn');
+      if (b) b.textContent = showPentagonBorders ? '◉ Hide Pentagon Borders' : '◎ Show Pentagon Borders';
+      drawLamp3D();
+    }
+
+    function rotateVec3D(x, y, z, cam) {
+      const cosY = Math.cos(cam.rotY), sinY = Math.sin(cam.rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosX = Math.cos(cam.rotX), sinX = Math.sin(cam.rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      return { x: x1, y: y2, z: z2 };
+    }
+
+    function updateLamp() {
+      const pLen = parseFloat(document.getElementById('lamp-plen').value);
+      const pLift = parseFloat(document.getElementById('lamp-plift').value);
+      const exp = parseFloat(document.getElementById('lamp-explode').value);
+      const scallopEl = document.getElementById('lamp-scallop');
+      const scallop = scallopEl ? parseFloat(scallopEl.value) : 42;
+      lampState.curl = pLen;
+      lampState.relief = pLift;
+      lampState.explode = exp;
+      lampState.scallop = scallop;
+
+      document.getElementById('plen-val').textContent = pLen + '%';
+      document.getElementById('plift-val').textContent = pLift + '°';
+      document.getElementById('explode-val').textContent = exp <= 1.01 ? '1.00x (Assembled)' : exp.toFixed(2) + 'x';
+      const scallopVal = document.getElementById('scallop-val');
+      if (scallopVal) scallopVal.textContent = scallop + '%';
+
+      const warnEl = document.getElementById('escher-warn');
+      if (warnEl) {
+        const bad = isEscherSelfIntersecting(buildCanonicalEscherTile().poly);
+        warnEl.textContent = bad ? '⚠ Creature outline crosses itself — move an orange/blue dot.' : '';
+      }
+
+      drawLamp3D();
+      drawLampSVG();
+    }
+
+    function resetLampTile() {
+      lampState = { bow: 0.16, curl: 75, relief: 35, explode: 1, scallop: 42 };
+      document.getElementById('lamp-plen').value = 75;
+      document.getElementById('lamp-plift').value = 35;
+      document.getElementById('lamp-explode').value = 1;
+      const scallopEl = document.getElementById('lamp-scallop');
+      if (scallopEl) scallopEl.value = 42;
+      loadEscherPreset('dino');
+    }
+
+    function drawLamp3D() {
+      const reliefDeg = lampState.relief;
+      const exp = lampState.explode;
+      const R = LAMP_R;
+      const sc = 128;
+      const reliefH = Math.tan((reliefDeg * Math.PI) / 180) * 0.14;
+      const explodeAmount = (exp - 1) * 0.42;
+
+      const w = lampCanvas.width, h = lampCanvas.height;
+      lampCtx.clearRect(0, 0, w, h);
+
+      const bgGrad = lampCtx.createRadialGradient(w / 2, h / 2 - 10, 12, w / 2, h / 2, 240);
+      if (lampLit) {
+        bgGrad.addColorStop(0, '#6e5230');
+        bgGrad.addColorStop(0.55, '#2e2419');
+        bgGrad.addColorStop(1, '#121110');
+      } else {
+        bgGrad.addColorStop(0, '#3b3731');
+        bgGrad.addColorStop(1, '#151413');
+      }
+      lampCtx.fillStyle = bgGrad;
+      lampCtx.fillRect(0, 0, w, h);
+      if (lampLit) {
+        // Light spilling out of the lamp onto the surroundings.
+        const rPx = R * sc;
+        const halo = lampCtx.createRadialGradient(w / 2, h / 2, rPx * 0.85, w / 2, h / 2, rPx * 1.9);
+        halo.addColorStop(0, 'rgba(255, 190, 90, 0.55)');
+        halo.addColorStop(0.35, 'rgba(255, 160, 60, 0.22)');
+        halo.addColorStop(1, 'rgba(255, 140, 40, 0)');
+        lampCtx.fillStyle = halo;
+        lampCtx.fillRect(0, 0, w, h);
+      }
+
+      const project = p => projectPoint3D(p[0], p[1], p[2], lampCam, w, h, sc, 0);
+      const pointLight = p3 => {
+        const n = v3unit(p3);
+        const r = rotateVec3D(n[0], n[1], n[2], lampCam);
+        return Math.max(0.38, Math.min(1.08, (-r.z * 0.56 + r.y * 0.30 - r.x * 0.22) + 0.54));
+      };
+
+      const tess = getLampLayout() === 'tess' ? buildTessCreatures() : null;
+      const tessProjected = (cr, off) => {
+        if (!off && cr.proj) return cr.proj;
+        const pr = p => project(off ? v3add(v3mul(p, R), off) : v3mul(p, R));
+        const out = {
+          A: cr.A.map(pr),
+          B: cr.B.map(pr),
+          eye: pr(cr.eye),
+          dets: cr.dets.map(d => d.map(pr))
+        };
+        if (!off) cr.proj = out;
+        return out;
+      };
+      const tracePts = (pts, close) => {
+        lampCtx.beginPath();
+        pts.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+        if (close) lampCtx.closePath();
+      };
+
+      // The creature print as it appears on one Nimbus piece (clipped to that piece).
+      function drawTessPrint(t) {
+        const off = explodeAmount ? v3mul(t.tile.dir, explodeAmount) : null;
+        lampCtx.save();
+        tracePts(t.bodyP, true);
+        lampCtx.clip();
+        tess.forEach(cr => {
+          if (v3dot(cr.centre, t.tile.dir) < 0.2) return;
+          const cz = rotateVec3D(cr.centre[0], cr.centre[1], cr.centre[2], lampCam).z;
+          if (cz > 0.2) return;
+          const a = Math.max(0.3, Math.min(1, (-cz + 0.2) / 0.9));
+          const P = tessProjected(cr, off);
+          const ink = escherPerfMode === 'print';
+          const al = v => v.toFixed(3);
+          // Print mode uses the flyer palette (purple outline, blue-grey legs/mouth).
+          // Perforated modes: outlines are pin-pricks/slots, legs & mouth are solid
+          // short slots, the eye is a round hole — all glowing when the LED is on.
+          const line = ink ? `rgba(60, 42, 90, ${al(0.95 * a)})`
+            : lampLit ? `rgba(255, 252, 232, ${al(a)})` : `rgba(58, 42, 26, ${al(0.85 * a)})`;
+          const detail = ink ? `rgba(138, 144, 200, ${al(0.95 * a)})`
+            : lampLit ? `rgba(255, 250, 220, ${al(a)})` : `rgba(58, 42, 26, ${al(0.9 * a)})`;
+          // Holes let the bare LED light through, so they bloom brighter than the paper.
+          const glow = !ink && lampLit;
+          lampCtx.shadowColor = glow ? 'rgba(255, 214, 120, 0.95)' : 'transparent';
+          lampCtx.shadowBlur = glow ? 9 : 0;
+
+          // Neighbouring creatures share outlines: each one draws only its A and B
+          // curves, which together trace every boundary on the lamp exactly once.
+          lampCtx.lineCap = 'round';
+          lampCtx.lineJoin = 'round';
+          lampCtx.strokeStyle = line;
+          lampCtx.lineWidth = ink ? 1.3 : escherPerfMode === 'stencil' ? (glow ? 2.0 : 1.6) : (glow ? 2.0 : 1.5);
+          lampCtx.setLineDash(ink ? [] : escherPerfMode === 'stencil' ? [6, 2] : [0.1, 2.6]);
+          tracePts(P.A, false); lampCtx.stroke();
+          tracePts(P.B, false); lampCtx.stroke();
+          lampCtx.setLineDash([]);
+
+          lampCtx.strokeStyle = detail;
+          lampCtx.lineWidth = ink ? 2.4 : 2.0;
+          P.dets.forEach(d => { tracePts(d, false); lampCtx.stroke(); });
+
+          lampCtx.beginPath();
+          lampCtx.arc(P.eye.x, P.eye.y, 3.0 * (0.6 + 0.4 * a), 0, Math.PI * 2);
+          lampCtx.fillStyle = ink ? '#3c2a5a' : lampLit ? '#ffffff' : '#2a1e14';
+          lampCtx.fill();
+        });
+        lampCtx.shadowBlur = 0;
+        lampCtx.shadowColor = 'transparent';
+        lampCtx.restore();
+      }
+
+      const tilesP = lampTiles.map(tile => {
+        const geo = buildTileGeometry(tile, lampState);
+        const to3 = (p2, lift = 0, nDir = tile.dir) => v3add(
+          v3add(v3mul(unGnomonic(p2, geo.vd, geo.u, geo.w), R), v3mul(tile.dir, explodeAmount)),
+          v3mul(nDir, lift)
+        );
+        const body3 = geo.body2D.map(p2 => to3(p2, 0));
+        const bodyP = body3.map(project);
+        const centre = v3add(v3mul(tile.dir, R), v3mul(tile.dir, explodeAmount));
+        const c2 = project(centre);
+        const cRot = rotateVec3D(tile.dir[0], tile.dir[1], tile.dir[2], lampCam);
+        const light = pointLight(tile.dir);
+
+        const creaturesP = geo.creatures.map(cr => {
+          const poly3 = cr.poly.map(p2 => to3(p2, 0.004));
+          const eye3 = to3(cr.eye, 0.005);
+          const eyeRot = rotateVec3D(eye3[0], eye3[1], eye3[2], lampCam);
+          return {
+            polyP: poly3.map(project),
+            eyeP: project(eye3),
+            detsP: cr.dets.map(d => d.map(p2 => project(to3(p2, 0.005)))),
+            z: eyeRot.z
+          };
+        });
+
+        const fangs = geo.fangs.map(f => {
+          const faceRot = rotateVec3D(f.nC[0], f.nC[1], f.nC[2], lampCam);
+          const outer3 = f.ribbonOuter.map(q => to3(q.p, q.lift * reliefH, f.nC));
+          const inner3 = f.ribbonInner.map(q => to3(q.p, q.lift * reliefH, f.nC));
+          const outerP = outer3.map(project);
+          const innerP = inner3.map(project);
+          const segLight = outer3.map((p3, idx) => {
+            const q3 = inner3[idx];
+            return pointLight([(p3[0] + q3[0]) * 0.5, (p3[1] + q3[1]) * 0.5, (p3[2] + q3[2]) * 0.5]);
+          });
+          return {
+            ...f,
+            outerP,
+            innerP,
+            segLight,
+            faceDepth: faceRot.z,
+            light
+          };
+        });
+
+        return { tile, geo, bodyP, c2, depth: cRot.z, light, fangs, creaturesP };
+      });
+
+      // 1. Complete dodecahedron shell: 20 overlapping Nimbus tile bodies drawn back-to-front.
+      tilesP.slice().sort((a, b) => b.depth - a.depth).forEach(t => {
+        const pts = t.bodyP, c2 = t.c2;
+        let radPx = 14;
+        pts.forEach(p => { radPx = Math.max(radPx, Math.hypot(p.x - c2.x, p.y - c2.y)); });
+
+        if (exp > 1.02) {
+          lampCtx.beginPath();
+          pts.forEach((p, i) => i ? lampCtx.lineTo(p.x + 2.2, p.y + 3.0) : lampCtx.moveTo(p.x + 2.2, p.y + 3.0));
+          lampCtx.closePath();
+          lampCtx.fillStyle = 'rgba(12, 9, 7, 0.34)';
+          lampCtx.fill();
+        }
+
+        lampCtx.beginPath();
+        pts.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+        lampCtx.closePath();
+        const grad = lampCtx.createRadialGradient(
+          c2.x - radPx * 0.25, c2.y - radPx * 0.30, radPx * 0.06,
+          c2.x, c2.y, radPx * 1.15
+        );
+        if (lampLit) {
+          const facing = -t.depth;
+          grad.addColorStop(0, lampGlowColor(facing + 0.12, 10));
+          grad.addColorStop(0.65, lampGlowColor(facing, 4));
+          grad.addColorStop(1, lampGlowColor(facing - 0.15));
+        } else {
+          grad.addColorStop(0, lampColor(t.light * 1.03, 4));
+          grad.addColorStop(0.65, lampColor(t.light * 0.99, 2));
+          grad.addColorStop(1, lampColor(t.light * 0.93));
+        }
+        lampCtx.fillStyle = grad;
+        lampCtx.fill();
+
+        if (exp > 1.02) {
+          lampCtx.strokeStyle = 'rgba(67, 53, 38, 0.65)';
+          lampCtx.lineWidth = 0.95;
+          lampCtx.stroke();
+        }
+
+        if (tess && t.depth < 0.3) drawTessPrint(t);
+      });
+
+      // 1B. Arm-motif layout: perforated Escher creatures (from dodecahedron_net_designer.html) on front-facing arms.
+      // Drawn after the paper shell and before the raised spiral flower petals so the petals curl naturally over them.
+      tilesP
+        .filter(t => !tess && t.depth < 0.22)
+        .sort((a, b) => b.depth - a.depth)
+        .forEach(t => {
+          // Keep every perforation inside its own paper tile, even after extreme slider or handle edits.
+          lampCtx.save();
+          lampCtx.beginPath();
+          t.bodyP.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+          lampCtx.closePath();
+          lampCtx.clip();
+
+          t.creaturesP.forEach(cr => {
+            if (cr.z > 0.12) return;
+            const facing = Math.max(0.25, Math.min(1, (-cr.z + 0.15) / 0.95));
+
+            lampCtx.save();
+            lampCtx.beginPath();
+            cr.polyP.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+            lampCtx.closePath();
+
+            if (lampLit) {
+              // Warm amber internal LED glow + dark burnt-umber laser-perforation rim so every
+              // creature silhouette reads crisply against the sunlit paper shell!
+              lampCtx.fillStyle = escherPerfMode === 'stencil'
+                ? `rgba(255, 176, 42, ${(0.62 * facing).toFixed(3)})`
+                : `rgba(255, 184, 52, ${(0.26 * facing).toFixed(3)})`;
+              lampCtx.fill();
+              if (escherPerfMode === 'dots') {
+                lampCtx.save();
+                lampCtx.clip();
+                lampCtx.globalAlpha = Math.max(0.35, facing);
+                lampCtx.fillStyle = getEscherPinPattern();
+                lampCtx.fill();
+                lampCtx.restore();
+              }
+              lampCtx.strokeStyle = `rgba(184, 72, 18, ${(0.92 * facing).toFixed(3)})`;
+            } else {
+              lampCtx.fillStyle = `rgba(52, 40, 28, ${(0.18 * facing).toFixed(3)})`;
+              lampCtx.fill();
+              lampCtx.strokeStyle = `rgba(58, 42, 26, ${(0.82 * facing).toFixed(3)})`;
+            }
+
+            lampCtx.lineWidth = escherPerfMode === 'dots' ? 1.35 : 1.15;
+            if (escherPerfMode === 'dots') lampCtx.setLineDash([1.8, 2.2]);
+            lampCtx.stroke();
+            lampCtx.setLineDash([]);
+
+            // Detail gill/fin lines
+            cr.detsP.forEach(dPts => {
+              lampCtx.beginPath();
+              dPts.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+              lampCtx.strokeStyle = lampLit
+                ? `rgba(168, 56, 12, ${(0.92 * facing).toFixed(3)})`
+                : `rgba(58, 42, 26, ${(0.80 * facing).toFixed(3)})`;
+              lampCtx.lineWidth = 1.1;
+              lampCtx.stroke();
+            });
+
+            // Creature eye pinhole
+            lampCtx.beginPath();
+            lampCtx.arc(cr.eyeP.x, cr.eyeP.y, lampLit ? 2.1 : 1.7, 0, Math.PI * 2);
+            lampCtx.fillStyle = lampLit ? '#8a2be2' : '#3a2c1e';
+            if (lampLit) lampCtx.fillStyle = '#5a230c';
+            lampCtx.fill();
+            if (lampLit) {
+              lampCtx.beginPath();
+              lampCtx.arc(cr.eyeP.x, cr.eyeP.y, 1.0, 0, Math.PI * 2);
+              lampCtx.fillStyle = '#fff9d2';
+              lampCtx.fill();
+            }
+            lampCtx.restore();
+          });
+          lampCtx.restore();
+        });
+
+      // 2. Optional dashed pentagon reference borders.
+      if (showPentagonBorders) {
+        dFaces.forEach((f, fi) => {
+          const n = dFaceCentres[fi];
+          const nRot = rotateVec3D(n[0], n[1], n[2], lampCam);
+          if (nRot.z > 0.15) return;
+          const pts = f.map(i => project(v3mul(dVertsUnit[i], R * 1.012)));
+          lampCtx.beginPath();
+          pts.forEach((p, i) => i ? lampCtx.lineTo(p.x, p.y) : lampCtx.moveTo(p.x, p.y));
+          lampCtx.closePath();
+          lampCtx.strokeStyle = 'rgba(108, 196, 214, 0.82)';
+          lampCtx.lineWidth = 1.2;
+          lampCtx.setLineDash([5, 4]);
+          lampCtx.stroke();
+          lampCtx.setLineDash([]);
+        });
+      }
+
+      // 3. Twelve 5-fold spiral flower rosettes formed by the interlocking Nimbus volute ends.
+      const faceOrder = dFaceCentres
+        .map((n, fi) => ({ fi, z: rotateVec3D(n[0], n[1], n[2], lampCam).z }))
+        .filter(f => f.z < 0.18)
+        .sort((a, b) => b.z - a.z);
+
+      faceOrder.forEach(({ fi }) => {
+        const ring = lampFaceTiles[fi].map(entry => {
+          const tP = tilesP[entry.ti];
+          return tP.fangs.find(f => f.face === fi);
+        }).filter(Boolean);
+        if (!ring.length) return;
+
+        const M = ring[0].outerP.length;
+        for (let m = 0; m < M - 1; m++) {
+          const t = m / (M - 1);
+          ring.forEach(f => {
+            const o0 = f.outerP[m], o1 = f.outerP[m + 1];
+            const i0 = f.innerP[m], i1 = f.innerP[m + 1];
+            const sLight = f.segLight[m];
+
+            if (t > 0.22) {
+              const u = (t - 0.22) / 0.78;
+              lampCtx.beginPath();
+              lampCtx.moveTo(o0.x + 1.5, o0.y + 2.0);
+              lampCtx.lineTo(o1.x + 1.5, o1.y + 2.0);
+              lampCtx.lineTo(i1.x + 1.5, i1.y + 2.0);
+              lampCtx.lineTo(i0.x + 1.5, i0.y + 2.0);
+              lampCtx.closePath();
+              lampCtx.fillStyle = `rgba(18, 13, 9, ${(0.18 * u).toFixed(3)})`;
+              lampCtx.fill();
+
+              const col = lampLit
+                ? lampGlowColor(-f.faceDepth * (0.9 + 0.2 * u), Math.round(8 * u))
+                : lampColor(sLight * (0.98 + 0.08 * u), Math.round(6 * u));
+              lampCtx.beginPath();
+              lampCtx.moveTo(o0.x, o0.y);
+              lampCtx.lineTo(o1.x, o1.y);
+              lampCtx.lineTo(i1.x, i1.y);
+              lampCtx.lineTo(i0.x, i0.y);
+              lampCtx.closePath();
+              lampCtx.fillStyle = col;
+              lampCtx.fill();
+              lampCtx.strokeStyle = col;
+              lampCtx.lineWidth = 0.8;
+              lampCtx.stroke();
+            }
+
+            lampCtx.beginPath();
+            lampCtx.moveTo(o0.x, o0.y);
+            lampCtx.lineTo(o1.x, o1.y);
+            lampCtx.strokeStyle = 'rgba(58, 44, 30, 0.86)';
+            lampCtx.lineWidth = 1.15 + 0.35 * t;
+            lampCtx.lineCap = 'round';
+            lampCtx.stroke();
+
+            lampCtx.beginPath();
+            lampCtx.moveTo(o0.x, o0.y - 0.6);
+            lampCtx.lineTo(o1.x, o1.y - 0.6);
+            lampCtx.strokeStyle = 'rgba(255, 250, 236, 0.28)';
+            lampCtx.lineWidth = 0.55;
+            lampCtx.stroke();
+          });
+        }
+      });
+
+      lampCtx.fillStyle = '#f8f0c6';
+      lampCtx.font = 'bold 11px ui-monospace, monospace';
+      lampCtx.fillText(tess
+        ? '20 NIMBUS TILES · 12 SPIRAL FLOWERS · 60 TESSELLATING CREATURES'
+        : '20 NIMBUS TILES · 12 SPIRAL FLOWERS · 60 ESCHER CUTOUTS', 12, 22);
+      lampCtx.fillStyle = '#8fcf9f';
+      lampCtx.font = '9.5px ui-monospace, monospace';
+      lampCtx.fillText(tess
+        ? `Preset: ${activeEscherPreset.toUpperCase()} · edge-to-edge, no gaps · same print on all 20 pieces`
+        : `Preset: ${activeEscherPreset.toUpperCase()} · 5 glowing creatures swim around every flower`, 12, 38);
+    }
+
+    function pathFrom2D(pts, close = false) {
+      return pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(4) + ' ' + p[1].toFixed(4)).join(' ') + (close ? ' Z' : '');
+    }
+
+    function getLampHandles(basis, tile, state) {
+      const geo = buildTileGeometry(tile, state);
+      const modeEl = document.getElementById('lamp-edit-mode');
+      const mode = modeEl ? modeEl.value : 'escher';
+
+      if (mode === 'nimbus') {
+        const seam = geo.scalloped[0];
+        const mid = seam[11];
+        const fang = geo.fangs[0];
+        return [
+          {
+            id: 'bow',
+            color: '#2471a3',
+            p: mid,
+            e1: geo.face2D[0],
+            e2: geo.face2D[2]
+          },
+          {
+            id: 'curl',
+            color: '#c8553d',
+            p: fang.T,
+            c: geo.face2D[0]
+          }
+        ];
+      }
+
+      // Default 'escher' mode: expose the exact orange (Curve A), blue (Curve B),
+      // black (eye), and green (detail) control handles from dodecahedron_net_designer.html
+      // on one creature of this tile, updating every creature on all 20 tiles live!
+      const h = [];
+      escherS.A.forEach((q, i) => {
+        h.push({
+          id: 'ea_' + i,
+          color: '#d35400',
+          p: escherToNet(escherFA.f(...q))
+        });
+      });
+      escherS.B.forEach((q, i) => {
+        h.push({
+          id: 'eb_' + i,
+          color: '#2471a3',
+          p: escherToNet(escherFB.f(...q))
+        });
+      });
+      h.push({
+        id: 'eeye',
+        color: '#1a1a24',
+        p: escherToNet(escherS.eye)
+      });
+      escherS.det.forEach((c, j) => {
+        c.forEach((q, i) => {
+          h.push({
+            id: `ed_${j}_${i}`,
+            color: '#27ae60',
+            p: escherToNet(q)
+          });
+        });
+      });
+      return h;
+    }
+
+    // ==================== PIECE CUT PLANNING (real geometry, in mm) ====================
+    // Laser software ignores stroke-dasharray, so pin-pricks and bridged slots
+    // are generated as actual circles and slot outlines. Holes are skipped near the
+    // piece's cut edge and locking slits, and wherever 3+ pieces stack (under the
+    // spiral flowers), since light can't get through there anyway.
+    const PIECE_SPEC = {
+      holeD: 0.8,     // pin-prick diameter
+      holePitch: 2.4, // pin-prick spacing along an outline
+      slotW: 0.8,     // bridged slot width
+      dash: 6,        // bridged slot length
+      bridge: 1.6,    // paper left between slots
+      detailW: 1.0,   // leg & mouth slot width
+      eyeD: 3.0,      // eye hole
+      margin: 3.0     // keep-out from the outer cut and the locking slits
+    };
+    const SHEETS = [['A4', 210, 297], ['A3', 297, 420], ['SRA3', 320, 450]];
+    let showLayerMap = false;
+    let lastPieceExport = null;
+    let lastPieceStats = null;
+
+    function renderLampPlan(geo) {
+      const el = document.getElementById('lamp-plan');
+      if (!el) return;
+      if (getLampLayout() !== 'tess') { el.innerHTML = ''; return; }
+      const D = getLampDiameterMM(), Rmm = D / 2;
+      const fit = pieceSheetFit(geo, Rmm);
+      const L = lampLayerShares();
+      const sheetTxt = fit.fits.map(f => f.n
+        ? `${f.name}: ${f.n} per sheet → <strong>${f.sheets} sheets</strong>`
+        : `${f.name}: doesn't fit`).join(' · ');
+      const S = PIECE_SPEC;
+      let perf = '';
+      const st = lastPieceStats;
+      if (escherPerfMode === 'print') {
+        perf = `&bull; <strong>Printed translucent paper:</strong> no perforations. Overlapping pieces carry the same print, so whichever piece ends up on top, the pattern lines up.<br/>`;
+      } else if (st) {
+        const gap = isFinite(st.minDetailGap) ? st.minDetailGap.toFixed(1) : '–';
+        perf = (escherPerfMode === 'dots'
+            ? `&bull; <strong>Per piece:</strong> ${st.holes} pin-pricks (Ø${S.holeD} mm every ${S.holePitch} mm)`
+            : `&bull; <strong>Per piece:</strong> ${st.slots} slots (${S.dash} mm long, ${S.slotW} mm wide, ${S.bridge} mm bridges)`) +
+          `, ${st.eyes} eye holes (Ø${S.eyeD} mm), leg &amp; mouth slots ${S.detailW} mm wide.<br/>` +
+          `&bull; <strong>Per lamp (×20):</strong> ${(st.holes * 20 + st.slots * 20 + st.eyes * 20).toLocaleString()} cut-outs, ≈${(st.cutMM * 20 / 1000).toFixed(1)} m of perforation cutting, plus the outer cuts.<br/>` +
+          `&bull; <strong>Keep-out:</strong> nothing within ${S.margin} mm of the outer cut or the locking slits, nothing on the curling petals, and nothing where 3+ pieces stack (light can't get through).<br/>` +
+          `&bull; <strong>Leg/mouth slot clearance</strong> from the nearest outline: ${gap} mm ${parseFloat(gap) < 1.5 ? '⚠ too close, the paper between could tear' : '✓'}<br/>`;
+      }
+      el.innerHTML =
+        `<strong>Cutting &amp; Production Plan (lamp Ø${D} mm):</strong><br/>` +
+        `&bull; <strong>Piece size:</strong> ${fit.w.toFixed(0)} × ${fit.h.toFixed(0)} mm, ×20 identical. ${sheetTxt}.<br/>` +
+        `&bull; <strong>Layers (flat shell, petals excluded):</strong> ${L[1]}% of the lamp is 1 layer, ${L[2]}% is 2 layers, ${L[3]}% is 3+ layers${L[0] ? ` and ${L[0]}% is covered only by the curled petals` : ''}. <em>Show Layer Overlaps</em>: blue = 2 layers, grey = 3+, amber = petal (curls into the flower, never perforated).<br/>` +
+        perf +
+        `&bull; <strong>Laser order:</strong> print first (if any), then the blue perforation layer, then the red outer cut last, so the piece can't shift while its holes are cut.<br/>` +
+        `&bull; <strong>Two-layer zones:</strong> holes only shine where they line up in both pieces, and the locking slots set that registration. Prototype one flower before cutting the full set.`;
+    }
+
+    function getLampDiameterMM() {
+      const el = document.getElementById('lamp-size');
+      return el ? parseFloat(el.value) : 200;
+    }
+
+    let lampGeoCache = null;
+    function getAllTileGeos() {
+      const key = JSON.stringify([lampState.curl, lampState.scallop, lampState.bow]);
+      if (!lampGeoCache || lampGeoCache.key !== key) {
+        lampGeoCache = { key, geos: lampTiles.map(t => buildTileGeometry(t, lampState)) };
+      }
+      return lampGeoCache.geos;
+    }
+
+    function pointInPoly2D(p, poly) {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const a = poly[i], b = poly[j];
+        if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+      }
+      return c;
+    }
+
+    // The round lobe at the end of each arm (sector points 14+, the part that
+    // buildTileGeometry coils into a volute) curls up into the spiral flower, so
+    // it is not part of the flat shell.
+    function inPetal(p, g) {
+      if (!g.petals) g.petals = g.seams2D.map(sec => sec.slice(14));
+      return g.petals.some(poly => pointInPoly2D(p, poly));
+    }
+
+    // How many of the 20 pieces' flat shell areas cover this point of the lamp
+    function pieceCoverCount(S, geos) {
+      let c = 0;
+      geos.forEach(g => {
+        if (v3dot(S, g.vd) < 0.3) return;
+        const p = gnomonic(S, g.vd, g.u, g.w);
+        if (pointInPoly2D(p, g.body2D) && !inPetal(p, g)) c++;
+      });
+      return c;
+    }
+
+    // Share of the lamp surface covered by 0, 1, 2, 3+ layers of flat shell
+    let lampLayerCache = null;
+    function lampLayerShares() {
+      const geos = getAllTileGeos();
+      if (lampLayerCache && lampLayerCache.key === lampGeoCache.key) return lampLayerCache.shares;
+      const counts = [0, 0, 0, 0];
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const N = 4000;
+      for (let k = 0; k < N; k++) {
+        const z = 2 * rnd() - 1, a = 2 * Math.PI * rnd(), r = Math.sqrt(1 - z * z);
+        counts[Math.min(3, pieceCoverCount([r * Math.cos(a), r * Math.sin(a), z], geos))]++;
+      }
+      const shares = counts.map(c => Math.round(100 * c / N));
+      lampLayerCache = { key: lampGeoCache.key, shares };
+      return shares;
+    }
+
+    function distToPolyline(p, pts) {
+      let best = Infinity;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const L2 = dx * dx + dy * dy || 1e-12;
+        const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2));
+        best = Math.min(best, Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy));
+      }
+      return best;
+    }
+
+    function resamplePolyline(pts, step) {
+      const out = [pts[0]];
+      let carry = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const L = dist2D(a, b);
+        let d = step - carry;
+        while (d <= L) {
+          out.push([a[0] + (b[0] - a[0]) * d / L, a[1] + (b[1] - a[1]) * d / L]);
+          d += step;
+        }
+        carry = L - (d - step);
+      }
+      return out;
+    }
+
+    // Closed outline of a slot of width w following a polyline
+    function slotPolygon(pts, w) {
+      const L = [], Rt = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+        const tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1;
+        const nx = -ty / tl * w / 2, ny = tx / tl * w / 2;
+        L.push([pts[i][0] + nx, pts[i][1] + ny]);
+        Rt.push([pts[i][0] - nx, pts[i][1] - ny]);
+      }
+      return L.concat(Rt.reverse());
+    }
+
+    // Split a sampled curve into runs where cutting is allowed
+    function allowedRuns(samples, ok) {
+      const runs = [];
+      let cur = [];
+      samples.forEach(p => {
+        if (ok(p)) cur.push(p);
+        else { if (cur.length > 1) runs.push(cur); cur = []; }
+      });
+      if (cur.length > 1) runs.push(cur);
+      return runs;
+    }
+
+    function polylineLen(pts) {
+      let L = 0;
+      for (let i = 1; i < pts.length; i++) L += dist2D(pts[i - 1], pts[i]);
+      return L;
+    }
+
+    // Build this piece's perforation geometry (net coords) and production stats
+    function planPiecePerforations(geo, creatures, g0, mode) {
+      const Rmm = getLampDiameterMM() / 2;
+      const mm = v => v / Rmm;
+      const S = PIECE_SPEC;
+      const geos = getAllTileGeos();
+      const edges = [geo.body2D.concat([geo.body2D[0]]), ...geo.fangs.map(f => f.slit.map(q => q.p))];
+      const stats = { holes: 0, slots: 0, eyes: 0, cutMM: 0, skipEdge: 0, skipStack: 0, skipPetal: 0, minDetailGap: Infinity };
+      const memo = new Map();
+      const verdict = p => {
+        const k = p[0].toFixed(4) + ',' + p[1].toFixed(4);
+        if (memo.has(k)) return memo.get(k);
+        let v = 'ok';
+        if (!pointInPoly2D(p, geo.body2D)) v = 'out';
+        else if (inPetal(p, geo)) v = 'petal';
+        else if (edges.some(e => distToPolyline(p, e) < mm(S.margin))) v = 'edge';
+        else if (pieceCoverCount(unGnomonic(p, geo.vd, geo.u, geo.w), geos) >= 3) v = 'stack';
+        memo.set(k, v);
+        return v;
+      };
+      const ok = p => {
+        const v = verdict(p);
+        if (v === 'edge') stats.skipEdge++;
+        if (v === 'stack') stats.skipStack++;
+        if (v === 'petal') stats.skipPetal++;
+        return v === 'ok';
+      };
+
+      const outlines = [];
+      creatures.forEach(cr => { outlines.push(cr.A.map(g0), cr.B.map(g0)); });
+
+      const holes = [];
+      const slots = [];
+      if (mode === 'dots') {
+        // One shared hole grid so curve ends that meet don't double-punch
+        const cell = mm(S.holePitch) * 0.6;
+        const grid = new Map();
+        outlines.forEach(c => {
+          resamplePolyline(c, mm(S.holePitch)).forEach(p => {
+            const gx = Math.round(p[0] / cell), gy = Math.round(p[1] / cell);
+            for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+              const q = grid.get((gx + dx) + ',' + (gy + dy));
+              if (q && dist2D(p, q) < cell) return;
+            }
+            if (!ok(p)) return;
+            grid.set(gx + ',' + gy, p);
+            holes.push(p);
+          });
+        });
+        stats.holes = holes.length;
+        stats.cutMM += holes.length * Math.PI * S.holeD;
+      } else {
+        const fine = mm(0.5);
+        outlines.forEach(c => {
+          allowedRuns(resamplePolyline(c, fine), ok).forEach(run => {
+            const per = Math.round((S.dash + S.bridge) / 0.5), on = Math.round(S.dash / 0.5);
+            for (let i = 0; i + 2 < run.length; i += per) {
+              const dash = run.slice(i, Math.min(run.length, i + on + 1));
+              if (dash.length < 3) continue;
+              slots.push(slotPolygon(dash, mm(S.slotW)));
+              stats.cutMM += 2 * polylineLen(dash) * Rmm + 2 * S.slotW;
+            }
+          });
+        });
+        stats.slots += slots.length;
+      }
+
+      // Legs & mouth: solid slots. Eyes: round holes.
+      const details = [];
+      const eyes = [];
+      creatures.forEach(cr => {
+        cr.dets.forEach(d => {
+          allowedRuns(resamplePolyline(d.map(g0), mm(0.5)), ok).forEach(run => {
+            if (polylineLen(run) * Rmm < 2) return;
+            run.forEach(p => {
+              outlines.forEach(o => { stats.minDetailGap = Math.min(stats.minDetailGap, distToPolyline(p, o) * Rmm); });
+            });
+            details.push(slotPolygon(run, mm(S.detailW)));
+            stats.cutMM += 2 * polylineLen(run) * Rmm + 2 * S.detailW;
+          });
+        });
+        const e = g0(cr.eye);
+        if (ok(e)) { eyes.push(e); stats.cutMM += Math.PI * S.eyeD; }
+      });
+      stats.eyes = eyes.length;
+      stats.slots += details.length;
+      return { holes, slots, details, eyes, stats, Rmm, mm };
+    }
+
+    function pieceSheetFit(geo, Rmm) {
+      const xs = geo.body2D.map(p => p[0]), ys = geo.body2D.map(p => p[1]);
+      const w = (Math.max(...xs) - Math.min(...xs)) * Rmm + 10;
+      const h = (Math.max(...ys) - Math.min(...ys)) * Rmm + 10;
+      const fits = SHEETS.map(([name, sw, sh]) => {
+        const n = Math.max(Math.floor(sw / w) * Math.floor(sh / h), Math.floor(sw / h) * Math.floor(sh / w));
+        return { name, n, sheets: n ? Math.ceil(20 / n) : null };
+      });
+      return { w: w - 10, h: h - 10, fits };
+    }
+
+    function toggleLayerMap() {
+      showLayerMap = !showLayerMap;
+      const b = document.getElementById('lamp-layers-btn');
+      if (b) b.textContent = showLayerMap ? '◧ Hide Layer Overlaps' : '◧ Show Layer Overlaps';
+      drawLampSVG();
+    }
+
+    // Production SVG: real size in mm, red = cut through, blue = perforate, print layer separate.
+    function downloadLampPiece() {
+      if (!lastPieceExport) return;
+      const blob = new Blob([lastPieceExport], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dino-lamp-piece-${getLampDiameterMM()}mm-${escherPerfMode}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function drawLampSVG() {
+      const tile = lampTiles[0];
+      const geo = buildTileGeometry(tile, lampState);
+
+      let pentSvg = '';
+      tile.faces.forEach(f => {
+        const pts = dFaces[f].map(i => geo.g(dVertsUnit[i]));
+        pentSvg += `<polygon points="${pts.map(p => p.map(n => n.toFixed(4)).join(',')).join(' ')}"
+          fill="none" stroke="#6b5a45" stroke-width="0.016" stroke-dasharray="0.065 0.045" opacity="0.55"/>`;
+      });
+
+      const bodyD = pathFrom2D(geo.body2D, true);
+      let seamSvg = '';
+      geo.scalloped.forEach(sector => {
+        seamSvg += `<path d="${pathFrom2D(sector)}" fill="none" stroke="#1a1a24"
+          stroke-width="0.024" stroke-linecap="round" stroke-linejoin="round"/>`;
+      });
+
+      let fangSvg = '';
+      geo.fangs.forEach(f => {
+        const per = f.perimeter.map(q => q.p);
+        fangSvg += `<path d="${pathFrom2D(per, true)}" fill="url(#tile-paper)" fill-opacity="0.35" stroke="none"/>`;
+        fangSvg += `<path d="${pathFrom2D(per)}" fill="none" stroke="#1a1a24"
+          stroke-width="0.022" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const slitPts = f.slit.map(q => q.p);
+        fangSvg += `<path d="${pathFrom2D(slitPts)}" fill="none" stroke="#c8553d"
+          stroke-width="0.020" stroke-linecap="round" stroke-linejoin="round"/>`;
+      });
+
+      let escherSvg = '';
+      const tessLayout = getLampLayout() === 'tess';
+      if (tessLayout) {
+        // Full-surface tessellation: this piece's share of the 60-creature pattern.
+        // Pin-pricks / bridged slots run along the shared outlines; ink fills only in print mode.
+        // Print mode = flyer palette. Perforated modes: dotted/bridged outlines,
+        // solid slot cuts for legs & mouth, round hole for the eye.
+        const ink = escherPerfMode === 'print';
+        const T0 = TESS_TILE0;
+        // Unclamped gnomonic projection: far-away points land well outside the piece and are clipped.
+        const g0 = p => {
+          const d = Math.max(0.08, v3dot(p, T0.vd));
+          return [v3dot(p, T0.u) / d, v3dot(p, T0.w) / d];
+        };
+        const creatures = buildTessCreatures()
+          .filter(cr => cr.poly.some(p => v3dot(p, T0.vd) > 0.55) && cr.poly.every(p => v3dot(p, T0.vd) > 0.1));
+        const Rmm = getLampDiameterMM() / 2;
+        const mm = v => v / Rmm;
+        const f4 = n => n.toFixed(4);
+        let printSvg = '', perfSvg = '';
+
+        if (ink) {
+          // Print layer (flyer palette). Each creature strokes only its A and B
+          // curves, so every shared boundary is printed exactly once.
+          creatures.forEach(cr => {
+            [cr.A, cr.B].forEach(c => {
+              printSvg += `<path d="${pathFrom2D(c.map(g0))}" fill="none" stroke="#3c2a5a" stroke-width="${f4(mm(0.6))}"
+                stroke-linecap="round" stroke-linejoin="round"/>`;
+            });
+            cr.dets.forEach(d => {
+              printSvg += `<path d="${pathFrom2D(d.map(g0))}" fill="none" stroke="#8a90c8" stroke-width="${f4(mm(1.4))}" stroke-linecap="round"/>`;
+            });
+            const e = g0(cr.eye);
+            printSvg += `<circle cx="${f4(e[0])}" cy="${f4(e[1])}" r="${f4(mm(1.6))}" fill="#3c2a5a"/>`;
+          });
+        } else {
+          // Real perforation geometry (what the laser will actually cut)
+          const plan = planPiecePerforations(geo, creatures, g0, escherPerfMode);
+          lastPieceStats = plan.stats;
+          const hair = f4(mm(0.15));
+          plan.holes.forEach(p => {
+            perfSvg += `<circle cx="${f4(p[0])}" cy="${f4(p[1])}" r="${f4(mm(PIECE_SPEC.holeD / 2))}" fill="#1f5fff" stroke="#1f5fff" stroke-width="${hair}"/>`;
+          });
+          plan.slots.concat(plan.details).forEach(poly => {
+            perfSvg += `<path d="${pathFrom2D(poly, true)}" fill="#1f5fff" stroke="#1f5fff" stroke-width="${hair}" stroke-linejoin="round"/>`;
+          });
+          plan.eyes.forEach(p => {
+            perfSvg += `<circle cx="${f4(p[0])}" cy="${f4(p[1])}" r="${f4(mm(PIECE_SPEC.eyeD / 2))}" fill="#1f5fff" stroke="#1f5fff" stroke-width="${hair}"/>`;
+          });
+        }
+
+        // Editor overlay: the creature being sculpted
+        creatures.forEach(cr => {
+          if (cr.fi !== T0.fi || cr.j !== T0.j) return;
+          escherSvg += `<path d="${pathFrom2D(cr.A.map(g0))}" fill="none" stroke="#d35400" stroke-width="0.012" stroke-linecap="round" opacity="0.8"/>`;
+          escherSvg += `<path d="${pathFrom2D(cr.B.map(g0))}" fill="none" stroke="#2471a3" stroke-width="0.012" stroke-linecap="round" opacity="0.8"/>`;
+        });
+
+        // Optional map of where pieces overlap (2 layers, or 3+ under the flowers)
+        let layerSvg = '';
+        if (showLayerMap) {
+          const geos = getAllTileGeos();
+          const xs = geo.body2D.map(p => p[0]), ys = geo.body2D.map(p => p[1]);
+          const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+          const n = 70, sx = (x1 - x0) / n, sy = (y1 - y0) / n;
+          for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+            const p = [x0 + (i + 0.5) * sx, y0 + (j + 0.5) * sy];
+            if (!pointInPoly2D(p, geo.body2D)) continue;
+            const petal = inPetal(p, geo);
+            const k = petal ? 0 : pieceCoverCount(unGnomonic(p, geo.vd, geo.u, geo.w), geos);
+            if (!petal && k < 2) continue;
+            const col = petal ? '#e8b04a' : k === 2 ? '#7fb3ff' : '#6b6b78';
+            layerSvg += `<rect x="${f4(p[0] - sx / 2)}" y="${f4(p[1] - sy / 2)}" width="${f4(sx * 1.02)}" height="${f4(sy * 1.02)}"
+              fill="${col}" opacity="${petal ? 0.3 : k === 2 ? 0.28 : 0.45}"/>`;
+          }
+        }
+
+        escherSvg = layerSvg + printSvg + perfSvg + escherSvg;
+
+        // Production file: physical mm, red = cut through, blue = perforate, print separate.
+        const xs = geo.body2D.map(p => p[0]), ys = geo.body2D.map(p => p[1]);
+        const pad = mm(5);
+        const vx = Math.min(...xs) - pad, vy = Math.min(...ys) - pad;
+        const vw = Math.max(...xs) - Math.min(...xs) + 2 * pad, vh = Math.max(...ys) - Math.min(...ys) + 2 * pad;
+        const cutHair = f4(mm(0.1));
+        lastPieceExport = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${(vw * Rmm).toFixed(1)}mm" height="${(vh * Rmm).toFixed(1)}mm"
+  viewBox="${f4(vx)} ${f4(-vy - vh)} ${f4(vw)} ${f4(vh)}">
+  <!-- Dino lamp piece · lamp Ø${getLampDiameterMM()} mm · make 20 · order: PRINT, then PERFORATE, then CUT -->
+  <g transform="scale(1,-1)">
+    <g id="PRINT">${printSvg}</g>
+    <g id="PERFORATE" fill="none" stroke="#0000ff" stroke-width="${cutHair}">${perfSvg.replace(/fill="#1f5fff" stroke="#1f5fff" stroke-width="[^"]*"/g, '')}</g>
+    <g id="CUT" fill="none" stroke="#ff0000" stroke-width="${cutHair}">
+      <path d="${pathFrom2D(geo.body2D, true)}"/>
+      ${geo.fangs.map(f => `<path d="${pathFrom2D(f.slit.map(q => q.p))}"/>`).join('')}
+    </g>
+  </g>
+</svg>`;
+        if (ink) lastPieceStats = null;
+      }
+
+      if (!tessLayout) { lastPieceExport = null; lastPieceStats = null; }
+
+      // Arm-motif layout: 3 C3-symmetric Escher creatures perforated inside the 3 arms of the Nimbus tile
+      const dashAttr = escherPerfMode === 'dots' ? 'stroke-dasharray="0.022 0.028"' : '';
+      if (!tessLayout) geo.creatures.forEach((cr, idx) => {
+        const fillCol = escherPerfMode === 'dots'
+          ? 'url(#pin-prick)'
+          : (lampLit ? 'rgba(255, 224, 130, 0.42)' : 'rgba(159, 208, 216, 0.25)');
+        escherSvg += `<path d="${pathFrom2D(cr.poly, true)}" fill="${fillCol}" stroke="#b85d19"
+          stroke-width="0.014" stroke-linecap="round" stroke-linejoin="round" ${dashAttr}/>`;
+        if (idx === 0) {
+          // Highlight the active orange (A) and blue (B) symmetry curves on Arm 0
+          escherSvg += `<path d="${pathFrom2D(cr.A)}" fill="none" stroke="#d35400" stroke-width="0.018" stroke-linecap="round"/>`;
+          escherSvg += `<path d="${pathFrom2D(cr.B)}" fill="none" stroke="#2471a3" stroke-width="0.018" stroke-linecap="round"/>`;
+        }
+        cr.dets.forEach(dPts => {
+          escherSvg += `<path d="${pathFrom2D(dPts)}" fill="none" stroke="#27ae60"
+            stroke-width="0.013" stroke-linecap="round" ${dashAttr}/>`;
+        });
+        escherSvg += `<circle cx="${cr.eye[0].toFixed(4)}" cy="${cr.eye[1].toFixed(4)}" r="0.022"
+          fill="#1a1a24" stroke="#fffdf8" stroke-width="0.006"/>`;
+      });
+
+      let keySvg = '';
+      tile.faces.forEach(f => {
+        const p = geo.g(dFaceCentres[f]);
+        keySvg += `<circle cx="${p[0]}" cy="${p[1]}" r="0.024" fill="#1a1a24"/>`;
+      });
+      const centre2D = geo.g(geo.vd);
+      keySvg += `<circle cx="${centre2D[0]}" cy="${centre2D[1]}" r="0.030" fill="#c8553d"/>`;
+
+      const handles = getLampHandles({ vd: geo.vd, u: geo.u, w: geo.w }, tile, lampState);
+      let handleSvg = '';
+      handles.forEach(hd => {
+        const rad = hd.id.startsWith('ed_') ? '0.025' : (hd.id.startsWith('e') ? '0.031' : '0.046');
+        handleSvg += `<circle class="draggable-handle" data-tid="${hd.id}"
+          cx="${hd.p[0].toFixed(4)}" cy="${hd.p[1].toFixed(4)}" r="${rad}"
+          fill="${hd.color}" stroke="#ffffff" stroke-width="0.010"/>`;
+      });
+
+      lampSvg.innerHTML = `
+        <defs>
+          <radialGradient id="tile-paper" gradientUnits="userSpaceOnUse" cx="-0.15" cy="0.20" r="1.45">
+            <stop offset="0%" stop-color="#fffdf8"/>
+            <stop offset="58%" stop-color="#f5ede0"/>
+            <stop offset="100%" stop-color="#dfd1b8"/>
+          </radialGradient>
+          <pattern id="hatch" width="0.1" height="0.1" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="0.1" stroke="#8c7558" stroke-width="0.006" opacity="0.22"/>
+          </pattern>
+          <pattern id="pin-prick" width="0.042" height="0.042" patternUnits="userSpaceOnUse">
+            <circle cx="0.021" cy="0.021" r="0.0065" fill="#c86a1e" opacity="0.92"/>
+          </pattern>
+          <clipPath id="lamp-body-clip">
+            <path d="${bodyD}"/>
+          </clipPath>
+        </defs>
+        <rect x="-1.45" y="-1.45" width="2.9" height="2.9" fill="#fbf7ec"/>
+        <g transform="scale(1,-1)">
+          ${pentSvg}
+          <path d="${bodyD}" fill="url(#tile-paper)" fill-opacity="0.96" stroke="#1a1a24" stroke-width="0.024" stroke-linejoin="round"/>
+          <path d="${bodyD}" fill="url(#hatch)" stroke="none"/>
+          ${seamSvg}
+          ${fangSvg}
+          <g clip-path="url(#lamp-body-clip)">${escherSvg}</g>
+          ${keySvg}
+          ${handleSvg}
+        </g>
+        <text x="-1.36" y="-1.33" font-family="monospace" font-size="0.068" font-weight="bold" fill="#1a1a24">${tessLayout ? 'NIMBUS TILE + SEAMLESS CREATURE PRINT (×20)' : 'NIMBUS TILE + ESCHER CREATURE PERFORATIONS'}</text>
+        <text x="-1.36" y="-1.24" font-family="monospace" font-size="0.048" fill="#6b5a45">${tessLayout
+          ? `outer black = Nimbus cut · ${escherPerfMode === 'print' ? 'purple/blue = printed' : 'blue = real-size perforations'} ${activeEscherPreset} tessellation`
+          : `outer black = Nimbus petal cut · inner dashed = perforated ${activeEscherPreset} cutouts`}</text>
+        <text x="-1.36" y="1.24" font-family="monospace" font-size="0.048" fill="#d35400">● orange (72° rot) &amp; ● blue (180° edge rot): reshape Escher creature</text>
+        <text x="-1.36" y="1.33" font-family="monospace" font-size="0.048" fill="#27ae60">● black: eye pinhole · ● green: gill/fin perforation curve</text>
+        <text x="-1.36" y="1.41" font-family="monospace" font-size="0.048" fill="#4a4a58">every edit updates all 3 arms &amp; all 60 creatures on the 3D lamp</text>
+      `;
+      renderLampPlan(geo);
+    }
+
+    // ---- SVG editor dragging ----
+    function svgPt(e) {
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(lampSvg.getScreenCTM().inverse());
+      return [p.x, -p.y];
+    }
+
+    function signedDistToLine(p, a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const L = Math.hypot(dx, dy) || 1;
+      return ((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / L;
+    }
+
+    lampSvg.addEventListener('pointerdown', e => {
+      const id = e.target.getAttribute('data-tid');
+      if (!id) return;
+      const tile = lampTiles[0];
+      const geo = buildTileGeometry(tile, lampState);
+      const p = svgPt(e);
+      activeTileDrag = id;
+
+      if (id === 'bow') {
+        const a = geo.face2D[0];
+        const b = geo.face2D[2];
+        lampDragMeta = { dist0: signedDistToLine(p, a, b), bow0: lampState.bow, a, b };
+      } else if (id === 'curl') {
+        lampDragMeta = { dist0: Math.hypot(p[0], p[1]) || 1, curl0: lampState.curl };
+      } else {
+        lampDragMeta = { id };
+      }
+      lampSvg.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    lampSvg.addEventListener('pointermove', e => {
+      if (!activeTileDrag || !lampDragMeta) return;
+      const p = svgPt(e);
+
+      if (activeTileDrag === 'bow') {
+        const d = signedDistToLine(p, lampDragMeta.a, lampDragMeta.b);
+        lampState.bow = Math.max(0.04, Math.min(0.34,
+          lampDragMeta.bow0 + (d - lampDragMeta.dist0) * 0.75));
+      } else if (activeTileDrag === 'curl') {
+        const dist = Math.hypot(p[0], p[1]);
+        const ratio = dist / (lampDragMeta.dist0 || 1);
+        lampState.curl = Math.max(35, Math.min(100, lampDragMeta.curl0 * ratio));
+        document.getElementById('lamp-plen').value = Math.round(lampState.curl);
+        document.getElementById('plen-val').textContent = Math.round(lampState.curl) + '%';
+      } else if (activeTileDrag.startsWith('ea_')) {
+        const idx = parseInt(activeTileDrag.slice(3), 10);
+        escherS.A[idx] = escherFA.i(netToEscher(p));
+      } else if (activeTileDrag.startsWith('eb_')) {
+        const idx = parseInt(activeTileDrag.slice(3), 10);
+        escherS.B[idx] = escherFB.i(netToEscher(p));
+      } else if (activeTileDrag === 'eeye') {
+        escherS.eye = netToEscher(p);
+      } else if (activeTileDrag.startsWith('ed_')) {
+        const parts = activeTileDrag.split('_');
+        const j = parseInt(parts[1], 10), i = parseInt(parts[2], 10);
+        escherS.det[j][i] = netToEscher(p);
+      }
+
+      const warnEl = document.getElementById('escher-warn');
+      if (warnEl) {
+        const bad = isEscherSelfIntersecting(buildCanonicalEscherTile().poly);
+        warnEl.textContent = bad ? '⚠ Creature outline crosses itself — move an orange/blue dot.' : '';
+      }
+
+      drawLamp3D();
+      drawLampSVG();
+    });
+
+    lampSvg.addEventListener('pointerup', () => { activeTileDrag = null; lampDragMeta = null; });
+    lampSvg.addEventListener('pointercancel', () => { activeTileDrag = null; lampDragMeta = null; });
+
+    // ==================== 3. JITTER-FREE POSITION-BASED SWEET JAR + ZINE #1 ====================
+    const jarCanvas = document.getElementById('gumball-canvas');
+    const jarCtx = jarCanvas.getContext('2d');
+    const sweets = [];
+    const PALETTE = ['#c8553d', '#e27865', '#f8f0c6', '#87c597', '#2f7d4f', '#ffbe3b'];
+
+    function getSweetRadiusPx() {
+      const C = parseInt(document.getElementById('jar-c').value, 10);
+      const d_units = jarWidth(C);
+      const jarWidthPx = 220;
+      return Math.max(7.5, Math.min(18, (jarWidthPx / d_units) / 2));
+    }
+
+    function dropBatchSweets(count) {
+      const r = getSweetRadiusPx();
+      for (let i = 0; i < count; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        sweets.push({
+          x: 235 + (col - 2) * (r * 2.15) + (Math.random() - 0.5) * 4,
+          y: 75 + row * (r * 2.15),
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: 0,
+          r,
+          color: PALETTE[sweets.length % PALETTE.length]
+        });
+      }
+    }
+
+    function resetAndFillJar() {
+      sweets.length = 0;
+      dropBatchSweets(35);
+      updateGumballZine();
+    }
+
+    function onJarSliderChange() {
+      const newR = getSweetRadiusPx();
+      sweets.forEach(s => { s.r = newR; });
+      updateGumballZine();
+    }
+
+    jarCanvas.addEventListener('pointerdown', e => {
+      const rect = jarCanvas.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) * (jarCanvas.width / rect.width);
+      const sy = (e.clientY - rect.top) * (jarCanvas.height / rect.height);
+      const r = getSweetRadiusPx();
+      for (let i = 0; i < 4; i++) {
+        sweets.push({
+          x: sx + (i - 1.5) * (r * 1.6),
+          y: Math.max(65, sy - i * r),
+          vx: 0,
+          vy: 0,
+          r,
+          color: PALETTE[sweets.length % PALETTE.length]
+        });
+      }
+    });
+
+    function stepJarPhysics() {
+      const w = jarCanvas.width, h = jarCanvas.height;
+      jarCtx.clearRect(0, 0, w, h);
+      jarCtx.fillStyle = '#14141c';
+      jarCtx.fillRect(0, 0, w, h);
+
+      const shape = document.getElementById('jar-shape').value;
+      const C = parseInt(document.getElementById('jar-c').value, 10);
+      const d_units = jarWidth(C);
+      const jarW = 220;
+      const unitPx = jarW / d_units;
+      const leftWall = 235 - jarW / 2;
+      const rightWall = 235 + jarW / 2;
+      const floorY = 345;
+      const topY = 55;
+
+      for (let i = 0; i < sweets.length; i++) {
+        const s = sweets[i];
+        s.vy = Math.min(6, s.vy + 0.25);
+        s.vx *= 0.90;
+        s.vy *= 0.92;
+        if (Math.abs(s.vx) < 0.03) s.vx = 0;
+        s.x += s.vx;
+        s.y += s.vy;
+      }
+
+      for (let iter = 0; iter < 6; iter++) {
+        for (let i = 0; i < sweets.length; i++) {
+          for (let j = i + 1; j < sweets.length; j++) {
+            const a = sweets[i], b = sweets[j];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy;
+            const minDist = a.r + b.r;
+            if (distSq > 0.0001 && distSq < minDist * minDist) {
+              const dist = Math.sqrt(distSq);
+              const pen = (minDist - dist) * 0.5;
+              const nx = dx / dist, ny = dy / dist;
+              a.x -= nx * pen;
+              a.y -= ny * pen;
+              b.x += nx * pen;
+              b.y += ny * pen;
+              const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+              const vn = rvx * nx + rvy * ny;
+              if (vn < 0) {
+                a.vx += nx * vn * 0.35;
+                a.vy += ny * vn * 0.35;
+                b.vx -= nx * vn * 0.35;
+                b.vy -= ny * vn * 0.35;
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < sweets.length; i++) {
+          const s = sweets[i];
+          if (shape === 'cylinder') {
+            if (s.x - s.r < leftWall) { s.x = leftWall + s.r; if (s.vx < 0) s.vx = 0; }
+            if (s.x + s.r > rightWall) { s.x = rightWall - s.r; if (s.vx > 0) s.vx = 0; }
+            if (s.y + s.r > floorY) { s.y = floorY - s.r; if (s.vy > 0) s.vy = 0; s.vx *= 0.7; }
+            if (s.y - s.r < topY) { s.y = topY + s.r; if (s.vy < 0) s.vy = 0; }
+          } else {
+            const gcx = 235, gcy = 200, gr = 125;
+            const dx = s.x - gcx, dy = s.y - gcy;
+            const dist = Math.hypot(dx, dy);
+            if (dist + s.r > gr) {
+              const nx = dx / dist, ny = dy / dist;
+              s.x = gcx + nx * (gr - s.r);
+              s.y = gcy + ny * (gr - s.r);
+              const vn = s.vx * nx + s.vy * ny;
+              if (vn > 0) {
+                s.vx -= nx * vn;
+                s.vy -= ny * vn;
+              }
+              s.vx *= 0.85;
+            }
+          }
+        }
+      }
+
+      jarCtx.strokeStyle = '#ffffff';
+      jarCtx.lineWidth = 3;
+      if (shape === 'cylinder') {
+        jarCtx.strokeRect(leftWall, topY, jarW, floorY - topY);
+      } else {
+        jarCtx.beginPath();
+        jarCtx.arc(235, 200, 125, 0, Math.PI * 2);
+        jarCtx.stroke();
+      }
+
+      sweets.forEach(s => {
+        jarCtx.beginPath();
+        jarCtx.arc(s.x, s.y, s.r - 0.4, 0, Math.PI * 2);
+        jarCtx.fillStyle = s.color;
+        jarCtx.fill();
+        jarCtx.strokeStyle = '#1a1a24';
+        jarCtx.lineWidth = 1.2;
+        jarCtx.stroke();
+      });
+
+      const rPx = getSweetRadiusPx();
+      const nAcross = Math.round(d_units);
+      for (let i = 0; i < nAcross; i++) {
+        const rx = leftWall + (i + 0.5) * unitPx;
+        jarCtx.beginPath();
+        jarCtx.arc(rx, floorY + 18, rPx * 0.75, 0, Math.PI * 2);
+        jarCtx.strokeStyle = '#e27865';
+        jarCtx.lineWidth = 1.5;
+        jarCtx.stroke();
+      }
+
+      jarCtx.fillStyle = '#f8f0c6';
+      jarCtx.font = 'bold 11px ui-monospace, monospace';
+      jarCtx.fillText(`WIDTH D = C/π + 1 ≈ ${d_units.toFixed(1)} SWEETS (RIM C = ${C})`, leftWall - 8, floorY + 42);
+      jarCtx.fillStyle = '#87c597';
+      jarCtx.fillText(`SWEETS IN JAR: ${sweets.length} | CLICK INSIDE JAR TO DROP MORE`, 14, 24);
+
+      requestAnimationFrame(stepJarPhysics);
+    }
+
+    // ---- Zine #1 maths (all in "sweet units": 1 unit = 1 sweet's diameter) ----
+    // Counting the C sweets touching the glass measures the circle through their
+    // centres, which sits half a sweet in from the wall on each side, so the jar's
+    // inside width is D = C/π + 1.
+    // Sweets ≈ packing × jar volume ÷ one sweet (π/6):
+    //   cylinder  N = η·(π/4·D²·H)/(π/6) = 1.5·η·D²·H   → π cancels; η = 0.64 gives ≈ D²·H
+    //   globe     N = η·(π/6·D³)/(π/6)   = η·D³         → ≈ ⅔·D³
+    const jarWidth = C => C / Math.PI + 1;
+    function jarEstimate(shape, C, H, eta) {
+      const D = jarWidth(C);
+      return shape === 'cylinder' ? 1.5 * eta * D * D * H : eta * D * D * D;
+    }
+
+    const ZINE_INK = '#1a1a24';
+    const ZINE_PINK = '#ff48b0';
+    const ZINE_TINT = '#ffd6ee';
+    const ZINE_W = 148.5, ZINE_H = 210; // one A6 page (units = mm)
+    const zt = (x, y, s, size, o = {}) =>
+      `<text x="${x}" y="${y}" font-family="${o.mono ? 'ui-monospace, Menlo, monospace' : 'Helvetica, Arial, sans-serif'}"
+        font-size="${size}" font-weight="${o.w || 400}" fill="${o.fill || ZINE_INK}"
+        ${o.anchor ? `text-anchor="${o.anchor}"` : ''}>${s}</text>`;
+    const zlines = (x, y, arr, size, lh, o = {}) => arr.map((s, i) => zt(x, y + i * lh, s, size, o)).join('');
+    const ztag = (x, y, s, inv) =>
+      `<rect x="${x}" y="${y}" width="${s.length * 3.3 + 6}" height="8" fill="${inv ? ZINE_PINK : ZINE_INK}"/>` +
+      zt(x + 3, y + 5.8, s, 5, { mono: true, w: 700, fill: inv ? ZINE_INK : ZINE_PINK });
+    const zpageNo = n => zt(ZINE_W / 2, ZINE_H - 5, n, 4.5, { mono: true, anchor: 'middle', fill: '#8a8a96' });
+
+    // Deterministic sweet pile used on the cover
+    function zineSweetPile(x0, y0, w, h, r) {
+      let s = '', seed = 7, row = 0;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let y = y0 + h - r; y > y0 + r * 0.6; y -= r * 1.74, row++) {
+        for (let x = x0 + r + (row % 2) * r; x < x0 + w - r * 0.9; x += r * 2.02) {
+          const jx = (rnd() - 0.5) * r * 0.3, jy = (rnd() - 0.5) * r * 0.3;
+          const fill = rnd() < 0.3 ? ZINE_INK : rnd() < 0.5 ? ZINE_TINT : '#ffffff';
+          s += `<circle cx="${(x + jx).toFixed(2)}" cy="${(y + jy).toFixed(2)}" r="${(r * 0.96).toFixed(2)}" fill="${fill}" stroke="${ZINE_INK}" stroke-width="0.6"/>`;
+        }
+      }
+      return s;
+    }
+
+    function buildZinePages(shape, C, H, eta) {
+      const D = jarWidth(C);
+      const pct = Math.round(eta * 100);
+      const N = Math.round(jarEstimate(shape, C, H, eta));
+      const lo = Math.round(jarEstimate(shape, C - 1, H - 1, eta));
+      const hi = Math.round(jarEstimate(shape, C + 1, H + 1, eta));
+      const kCyl = 1.5 * eta;
+      const forgotPct = Math.round((1 - Math.pow((D - 1) / D, shape === 'cylinder' ? 2 : 3)) * 100);
+      const isCyl = shape === 'cylinder';
+      const M = 11; // page margin
+
+      const p = [];
+
+      // 1 · COVER
+      p[1] = `<rect width="${ZINE_W}" height="${ZINE_H}" fill="${ZINE_PINK}"/>` +
+        ztag(M, 12, 'ZINE #1 · EVERYDAY MATHS CHEAT-CODES') +
+        zlines(M, 40, ['HOW TO'], 13, 0, { w: 700 }) +
+        zlines(M, 60, ['WIN EVERY', 'SWEET JAR'], 21, 20, { w: 900 }) +
+        `<rect x="38" y="98" width="72" height="8" rx="2" fill="${ZINE_INK}"/>` +
+        `<rect x="34" y="106" width="80" height="78" rx="9" fill="#ffffff" stroke="${ZINE_INK}" stroke-width="1.4"/>` +
+        `<clipPath id="zjar"><rect x="35" y="107" width="78" height="76" rx="8"/></clipPath>` +
+        `<g clip-path="url(#zjar)">${zineSweetPile(35, 116, 78, 67, 4.2)}</g>` +
+        zt(M, 197, 'no guessing · no opening · just counting', 5, { mono: true }) +
+        zpageNo('');
+
+      // 2 · STEP 1: THE SWEET IS THE RULER
+      let ring = '';
+      const ringN = Math.min(C, 26), rr = 28, sr = Math.min(3.4, Math.PI * (rr - 3) / ringN * 0.95);
+      for (let i = 0; i < ringN; i++) {
+        const a = (2 * Math.PI * i) / ringN - Math.PI / 2;
+        const fill = i === 0 ? ZINE_PINK : '#ffffff';
+        ring += `<circle cx="${(44 + (rr - sr) * Math.cos(a)).toFixed(2)}" cy="${(104 + (rr - sr) * Math.sin(a)).toFixed(2)}" r="${sr.toFixed(2)}" fill="${fill}" stroke="${ZINE_INK}" stroke-width="0.6"/>`;
+      }
+      let column = '';
+      const colN = Math.min(H, 14), cs = Math.min(4.6, 62 / colN);
+      for (let i = 0; i < colN; i++) {
+        column += `<circle cx="104" cy="${(138 - cs / 2 - i * cs).toFixed(2)}" r="${(cs * 0.47).toFixed(2)}" fill="${i % 2 ? ZINE_TINT : '#ffffff'}" stroke="${ZINE_INK}" stroke-width="0.6"/>`;
+      }
+      p[2] = ztag(M, 12, 'STEP 1') +
+        zlines(M, 32, ['The sweet', 'is the ruler.'], 13, 13, { w: 900 }) +
+        zlines(M, 58, ["Don't guess the jar. Measure it", 'using the sweets themselves.'], 5.6, 7.5) +
+        `<circle cx="44" cy="104" r="${rr}" fill="none" stroke="${ZINE_INK}" stroke-width="1.2"/>${ring}` +
+        zt(44, 142, `ring: C = ${C}`, 5.5, { mono: true, w: 700, anchor: 'middle' }) +
+        `<rect x="${(104 - cs / 2 - 2).toFixed(2)}" y="${(136 - colN * cs - 2).toFixed(2)}" width="${(cs + 4).toFixed(2)}" height="${(colN * cs + 6).toFixed(2)}" rx="2.5" fill="none" stroke="${ZINE_INK}" stroke-width="1.2"/>${column}` +
+        `<line x1="${(104 + cs / 2 + 6).toFixed(2)}" y1="138" x2="${(104 + cs / 2 + 6).toFixed(2)}" y2="${(138 - colN * cs).toFixed(2)}" stroke="${ZINE_PINK}" stroke-width="1.2"/>` +
+        zt(104, 148, `side: H = ${H}`, 5.5, { mono: true, w: 700, anchor: 'middle' }) +
+        zlines(M, 164, [
+          '① Count the sweets touching the glass,',
+          '    once round the widest part  →  C',
+          '② Count sweets up the side, to where',
+          '    the top would be if levelled  →  H'
+        ], 5.2, 7.2) +
+        zt(M, 197, 'tip: keep a finger on your first sweet', 4.8, { mono: true, fill: ZINE_PINK }) +
+        zpageNo('2');
+
+      // 3 · STEP 2: UNROLL THE CIRCLE
+      p[3] = ztag(M, 12, 'STEP 2') +
+        zlines(M, 32, ['Unroll the', 'circle.'], 13, 13, { w: 900 }) +
+        `<rect x="${M}" y="56" width="${ZINE_W - 2 * M}" height="26" fill="${ZINE_PINK}"/>` +
+        zt(ZINE_W / 2, 74, 'D = C ÷ π + 1', 15, { w: 900, anchor: 'middle' }) +
+        `<circle cx="74" cy="120" r="26" fill="none" stroke="${ZINE_INK}" stroke-width="1.2"/>` +
+        `<circle cx="74" cy="120" r="21" fill="none" stroke="${ZINE_PINK}" stroke-width="1" stroke-dasharray="2 1.6"/>` +
+        `<circle cx="50.5" cy="120" r="2.5" fill="#fff" stroke="${ZINE_INK}" stroke-width="0.6"/>` +
+        `<circle cx="97.5" cy="120" r="2.5" fill="#fff" stroke="${ZINE_INK}" stroke-width="0.6"/>` +
+        `<line x1="53" y1="120" x2="95" y2="120" stroke="${ZINE_PINK}" stroke-width="0.9"/>` +
+        zt(74, 117, 'C ÷ π', 5, { mono: true, w: 700, anchor: 'middle', fill: ZINE_PINK }) +
+        zt(50.5, 130, '½', 6, { mono: true, w: 700, anchor: 'middle' }) + zt(97.5, 130, '½', 6, { mono: true, w: 700, anchor: 'middle' }) +
+        zt(74, 151, 'wall to centre: half a sweet each side', 4.6, { mono: true, anchor: 'middle', fill: '#6a6a78' }) +
+        zlines(M, 162, [
+          'C ÷ π turns the ring into a width.',
+          "The + 1? Each wall sweet's centre sits",
+          'half a sweet in from the glass, on both',
+          `sides. Forget it: ${forgotPct}% too few.`
+        ], 5.2, 6.8) +
+        zt(M, 197, `your jar: ${C} ÷ 3.14 + 1 = ${D.toFixed(1)} sweets wide`, 4.8, { mono: true, w: 700, fill: ZINE_PINK }) +
+        zpageNo('3');
+
+      // 4 · STEP 3: MIND THE GAPS
+      const bars = [
+        ['stacked in a neat grid', 52.4, false],
+        ['poured & shaken in a jar', 64, true],
+        ["M&M's (squashed spheres)", 68, false],
+        ["greengrocer's oranges", 74, false]
+      ];
+      p[4] = ztag(M, 12, 'STEP 3') +
+        zlines(M, 32, ['Mind the', 'gaps.'], 13, 13, { w: 900 }) +
+        zlines(M, 58, ['Round sweets can never fill a jar.', 'How much they DO fill:'], 5.6, 7.5) +
+        bars.map(([label, v, hl], i) => {
+          const y = 80 + i * 22, w = (ZINE_W - 2 * M) * v / 100;
+          return zt(M, y, label + (hl ? '  ← use this' : ''), 5, { w: hl ? 700 : 400 }) +
+            `<rect x="${M}" y="${y + 2}" width="${ZINE_W - 2 * M}" height="8" fill="none" stroke="${ZINE_INK}" stroke-width="0.6"/>` +
+            `<rect x="${M}" y="${y + 2}" width="${w.toFixed(2)}" height="8" fill="${hl ? ZINE_PINK : ZINE_INK}"/>` +
+            zt(M + w - 2, y + 8.3, `${v}%`, 5, { mono: true, w: 700, anchor: 'end', fill: hl ? ZINE_INK : '#ffffff' });
+        }).join('') +
+        zlines(M, 176, [
+          'So about a third of any sweet jar',
+          'is air, however hard you shake it.'
+        ], 5.2, 7) +
+        zt(M, 197, "M&M's: Donev et al., Science 2004 · oranges: Kepler", 4, { mono: true, fill: '#6a6a78' }) +
+        zpageNo('4');
+
+      // 5 · THE CHEAT-CODE
+      p[5] = ztag(M, 12, 'THE CHEAT-CODE', true) +
+        zlines(M, 32, ['π cancels', 'out!'], 13, 13, { w: 900 }) +
+        zlines(M, 60, [
+          'sweets = gaps × jar ÷ one sweet',
+          '',
+          '  jar       = π/4 × D × D × H',
+          '  one sweet = π/6',
+          '',
+          `  sweets = 1.5 × ${pct}% × D × D × H`
+        ], 5.2, 7.4, { mono: true }) +
+        `<rect x="${M}" y="114" width="${ZINE_W - 2 * M}" height="40" fill="${ZINE_INK}"/>` +
+        zt(ZINE_W / 2, 128, 'number of sweets', 5.5, { mono: true, anchor: 'middle', fill: ZINE_PINK }) +
+        zt(ZINE_W / 2, 146, pct === 64 ? 'N ≈ D × D × H' : `N ≈ ${kCyl.toFixed(2)} × D × D × H`, 15, { w: 900, anchor: 'middle', fill: '#ffffff' }) +
+        zlines(M, 170, [
+          pct === 64 ? '1.5 × 0.64 = 0.96, which is nearly 1.' : `1.5 × ${(eta).toFixed(2)} = ${kCyl.toFixed(2)}.`,
+          'Width × width × height, all counted',
+          'in sweets. No calculator needed.'
+        ], 5.2, 7) +
+        zpageNo('5');
+
+      // 6 · OTHER JARS
+      const shapes = [
+        ['Gumball globe', 'N ≈ ⅔ × D × D × D', `<circle cx="22" cy="0" r="10" fill="${ZINE_TINT}" stroke="${ZINE_INK}" stroke-width="1"/>`],
+        ['Half-full fish bowl', 'N ≈ ⅓ × D × D × D', `<path d="M12 0 A10 10 0 0 0 32 0 Z" fill="${ZINE_TINT}" stroke="${ZINE_INK}" stroke-width="1"/><path d="M12 0 A10 10 0 0 1 32 0" fill="none" stroke="${ZINE_INK}" stroke-width="0.6" stroke-dasharray="1.5 1.2"/>`],
+        ['Square jar', 'N ≈ 1.2 × W × L × H', `<rect x="13" y="-9" width="18" height="18" fill="${ZINE_TINT}" stroke="${ZINE_INK}" stroke-width="1"/>`]
+      ];
+      p[6] = ztag(M, 12, 'LEVEL UP') +
+        zlines(M, 32, ['Other jars,', 'same trick.'], 13, 13, { w: 900 }) +
+        shapes.map(([name, f, icon], i) => {
+          const y = 72 + i * 34;
+          return `<g transform="translate(${M - 6} ${y})">${icon}</g>` +
+            zt(M + 34, y - 3, name, 5.6, { w: 700 }) +
+            zt(M + 34, y + 6, f, 6.4, { mono: true, w: 700, fill: ZINE_PINK });
+        }).join('') +
+        zlines(M, 176, [
+          'Globe: D = sweets round the middle ÷ π + 1.',
+          'Square jar: count along each side',
+          '(no π, no +1, the sweets touch both walls).'
+        ], 4.8, 6.6) +
+        zpageNo('6');
+
+      // 7 · YOUR JAR, WORKED (live numbers)
+      const rows = isCyl
+        ? [[12, 10], [15, 12], [18, 14], [22, 16]]
+        : [[15, 0], [20, 0], [25, 0], [30, 0]];
+      p[7] = ztag(M, 12, 'TRY IT') +
+        zlines(M, 32, ['Your jar,', 'worked out.'], 13, 13, { w: 900 }) +
+        zlines(M, 60, [
+          `${isCyl ? 'jar' : 'globe'}: C = ${C}${isCyl ? `, H = ${H}` : ''}`,
+          `D = ${C} ÷ 3.14 + 1 = ${D.toFixed(1)}`,
+          isCyl
+            ? `N ≈ ${kCyl.toFixed(2)} × ${D.toFixed(1)} × ${D.toFixed(1)} × ${H}`
+            : `N ≈ ${eta.toFixed(2)} × ${D.toFixed(1)} × ${D.toFixed(1)} × ${D.toFixed(1)}`
+        ], 5.4, 7.6, { mono: true }) +
+        `<rect x="${M}" y="88" width="${ZINE_W - 2 * M}" height="24" fill="${ZINE_PINK}"/>` +
+        zt(ZINE_W / 2, 105, `≈ ${N} sweets`, 14, { w: 900, anchor: 'middle' }) +
+        zlines(M, 124, [
+          `Miscount by one sweet each way and`,
+          `the answer is ${lo}–${hi}. Write down`,
+          `the middle of your range.`
+        ], 5.2, 7) +
+        zt(M, 154, 'POCKET TABLE', 5, { mono: true, w: 700 }) +
+        rows.map(([c, h], i) => {
+          const y = 164 + i * 7.6;
+          const n = Math.round(jarEstimate(shape, c, h, eta));
+          return zt(M, y, isCyl ? `C ${c}  ·  H ${h}` : `C ${c}`, 5.2, { mono: true }) +
+            zt(ZINE_W - M, y, `${n}`, 5.2, { mono: true, w: 700, anchor: 'end' });
+        }).join('') +
+        zpageNo('7');
+
+      // 8 · BACK COVER
+      p[8] = `<rect width="${ZINE_W}" height="${ZINE_H}" fill="${ZINE_INK}"/>` +
+        zlines(M, 34, ['Now go and', 'beat the jar.'], 13, 13, { w: 900, fill: ZINE_PINK }) +
+        zlines(M, 64, [
+          'Test it on a real sweet jar, like',
+          'the one at the MathsCity desk.',
+          'Count, multiply, win.'
+        ], 5.6, 7.6, { fill: '#ffffff' }) +
+        `<rect x="${M}" y="96" width="${ZINE_W - 2 * M}" height="22" fill="${ZINE_PINK}"/>` +
+        zt(ZINE_W / 2, 110, '1 for £3.50 · 2 for £6 · 3 for £8', 7, { w: 900, anchor: 'middle' }) +
+        zt(M, 136, 'COLLECT THE SERIES', 5, { mono: true, w: 700, fill: ZINE_PINK }) +
+        zlines(M, 147, [
+          '#1  How to Win Every Sweet Jar',
+          '#2  Tiling the Universe',
+          '#3  The One-Cut Theorem'
+        ], 5.4, 8, { fill: '#ffffff' }) +
+        zt(M, 186, 'MATHSCITY', 9, { w: 900, fill: '#ffffff' }) +
+        zt(M, 195, 'Home of Hands-on Maths · mathscity.co.uk', 4.8, { fill: '#ffffff' });
+
+      return p;
+    }
+
+    // Spreads as read, plus the one-sheet A4 print imposition (fold & cut).
+    const ZINE_SPREADS = { cover: [null, 1], s23: [2, 3], s45: [4, 5], s67: [6, 7], back: [8, null] };
+    function updateGumballZine() {
+      const shape = document.getElementById('jar-shape').value;
+      const C = parseInt(document.getElementById('jar-c').value, 10);
+      const H = parseInt(document.getElementById('jar-h').value, 10);
+      const packPct = parseInt(document.getElementById('jar-pack').value, 10);
+      const viewEl = document.getElementById('jar-zine-view');
+      const view = viewEl ? viewEl.value : 'cover';
+
+      document.getElementById('jar-c-val').textContent = C + ' sweets';
+      document.getElementById('jar-h-val').textContent = H + ' sweets';
+      document.getElementById('jar-pack-val').textContent = packPct + '%';
+
+      const eta = packPct / 100;
+      const D = jarWidth(C);
+      const est = Math.round(jarEstimate(shape, C, H, eta));
+
+      document.getElementById('gumball-math').innerHTML =
+        `<strong>3D Jar Estimate (in Sweet-Units):</strong><br/>` +
+        `&bull; Width D = <code>C / π + 1 = ${D.toFixed(1)} sweets</code> (the +1 is the half-sweet gap at each wall)<br/>` +
+        (shape === 'cylinder'
+          ? `&bull; <code>N = 1.5 × η × D² × H</code>: π cancels, and at η = 64% it's ≈ D × D × H<br/>`
+          : `&bull; <code>N = η × D³</code>: π cancels, and at η = 64% it's ≈ ⅔ × D³<br/>`) +
+        `&bull; <strong>Winning guess: ${est} sweets</strong>`;
+
+      const pages = buildZinePages(shape, C, H, eta);
+      const svgEl = document.getElementById('gumball-svg');
+      const page = (n, x, y, flip) => n
+        ? `<g transform="translate(${x + (flip ? ZINE_W : 0)} ${y + (flip ? ZINE_H : 0)}) ${flip ? 'rotate(180)' : ''}">
+             <rect width="${ZINE_W}" height="${ZINE_H}" fill="#ffffff"/>${pages[n]}</g>`
+        : '';
+
+      let svg;
+      if (view === 'sheet') {
+        // Standard one-sheet 8-page zine: top row printed upside down.
+        svgEl.setAttribute('viewBox', '0 0 594 420');
+        svg = `<rect width="594" height="420" fill="#ffffff"/>` +
+          [5, 4, 3, 2].map((n, i) => page(n, i * ZINE_W, 0, true)).join('') +
+          [6, 7, 8, 1].map((n, i) => page(n, i * ZINE_W, ZINE_H, false)).join('') +
+          [1, 2, 3].map(i => `<line x1="${i * ZINE_W}" y1="0" x2="${i * ZINE_W}" y2="420" stroke="#9a9aa6" stroke-width="0.8" stroke-dasharray="4 3"/>`).join('') +
+          `<line x1="0" y1="210" x2="594" y2="210" stroke="#9a9aa6" stroke-width="0.8" stroke-dasharray="4 3"/>` +
+          `<line x1="${ZINE_W}" y1="210" x2="${3 * ZINE_W}" y2="210" stroke="#c8553d" stroke-width="2"/>` +
+          zt(ZINE_W + 4, 207, '✂ CUT', 7, { mono: true, w: 700, fill: '#c8553d' });
+      } else {
+        const [l, r] = ZINE_SPREADS[view] || ZINE_SPREADS.cover;
+        svgEl.setAttribute('viewBox', '-6 -6 309 222');
+        svg = `<rect x="-6" y="-6" width="309" height="222" fill="#f5f5ef"/>` +
+          page(l, 0, 0, false) + page(r, ZINE_W, 0, false) +
+          (l && r ? `<line x1="${ZINE_W}" y1="0" x2="${ZINE_W}" y2="${ZINE_H}" stroke="#c9c9d2" stroke-width="0.8"/>` : '') +
+          [l ? [0, 0] : null, r ? [ZINE_W, 0] : null].filter(Boolean)
+            .map(([x, y]) => `<rect x="${x}" y="${y}" width="${ZINE_W}" height="${ZINE_H}" fill="none" stroke="${ZINE_INK}" stroke-width="0.8"/>`).join('');
+      }
+      svgEl.innerHTML = svg;
+    }
+
+    // The download always exports the A4 print sheet, whatever spread is on screen.
+    function downloadZineSheet() {
+      const viewEl = document.getElementById('jar-zine-view');
+      const prev = viewEl.value;
+      viewEl.value = 'sheet';
+      updateGumballZine();
+      downloadSVG('gumball-svg', 'zine1-sweet-jar-a4-sheet.svg');
+      viewEl.value = prev;
+      updateGumballZine();
+    }
+
+    // Boot
+    updateSundial();
+    updateLamp();
+    resetAndFillJar();
+    stepJarPhysics();
+
+    // Deep links: studio.html#lamp or #zine opens that tab directly
+    const bootTabs = document.querySelectorAll('.tab-btn');
+    if (location.hash === '#lamp') switchTab('lamp', bootTabs[1]);
+    if (location.hash === '#zine') switchTab('gumball', bootTabs[2]);
+  </script>
+</body>
+</html>
