@@ -1,107 +1,1145 @@
-<!DOCTYPE html><html lang="en"> <head><script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script><script>document.documentElement.classList.add('js');
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
       try {
-        var _reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!_reduce && !sessionStorage.getItem('opener')) {
-          sessionStorage.setItem('opener', '1');
-          document.documentElement.classList.add('opener-on');
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var _reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!_reduce && !sessionStorage.getItem("opener")) {
+          sessionStorage.setItem("opener", "1");
+          document.documentElement.classList.add("opener-on");
         }
-      } catch (e) {}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Playground | Revanth Tanneeru</title><meta name="description" content="Experiments, posters, wallpapers, UI scraps and sketches: the free space."><link rel="canonical" href="https://revanth-tanneru.github.io/playground/"><meta property="og:title" content="Playground | Revanth Tanneeru"><meta property="og:description" content="Experiments, posters, wallpapers, UI scraps and sketches: the free space."><meta property="og:type" content="website"><meta property="og:url" content="https://revanth-tanneru.github.io/playground/"><meta property="og:image" content="https://revanth-tanneru.github.io/img/group4.webp"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e1b30'/%3E%3Ctext x='50' y='72' font-family='Arial Black' font-size='64' text-anchor='middle' fill='%232b5cff'%3ER%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/about.DesVWPJA.css?v=20261019b">
-<link rel="stylesheet" href="/_astro/playground.k8p_0rs3.css?v=20261019b">
-<style>.pg-head[data-astro-cid-5wq3ak55]{padding-block:2rem 1rem}.back[data-astro-cid-5wq3ak55]{display:inline-block;margin-bottom:1.5rem;color:var(--ink-soft);text-decoration:none}.kick[data-astro-cid-5wq3ak55]{margin:.4rem 0}.pg-title[data-astro-cid-5wq3ak55]{font-size:clamp(2.6rem,9vw,7rem);margin:.4rem 0 .6rem}.pg-blurb[data-astro-cid-5wq3ak55]{max-width:46ch;color:var(--ink-soft);font-size:clamp(1rem,1.6vw,1.25rem)}.pg-meta[data-astro-cid-5wq3ak55]{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:1.5rem 0 0}.pg-meta[data-astro-cid-5wq3ak55] dt[data-astro-cid-5wq3ak55]{color:var(--ink-faint);font-size:.66rem;margin-bottom:.2rem}.pg-meta[data-astro-cid-5wq3ak55] dd[data-astro-cid-5wq3ak55]{margin:0;font-weight:600;font-size:.95rem}.pg-next[data-astro-cid-5wq3ak55]{display:flex;flex-direction:column;gap:.4rem;padding-block:3rem;border-top:var(--border)}.pg-next__link[data-astro-cid-5wq3ak55]{font-size:clamp(1.6rem,5vw,3.5rem);text-decoration:none}
-</style><style>
-/* ── Playground: one cohesive, filterable wall ───────────── */
-:root{--c-apps:var(--cat-1);--c-illustration:var(--cat-2);--c-posters:var(--cat-3);--c-wallpapers:var(--cat-4);--c-collage:var(--cat-5)}
-.pgx-head{padding-block:clamp(1.5rem,5vh,3rem) clamp(1rem,3vh,1.6rem)}
-.pgx-head .back{margin-bottom:1.2rem;display:inline-block}
-.pgx-head__row{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.9rem,2vh,1.3rem)}
-.pgx-kick{margin:0 0 .6rem;color:var(--acc);font-size:.78rem}
-.pgx-title{margin:0;font-size:clamp(2.2rem,11vw,7.5rem);line-height:.86;text-transform:uppercase}
-.pgx-blurb{margin:0;max-width:60ch;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.5;color:var(--ink-soft)}
-.pgx-filters{position:sticky;top:var(--head-h,3.5rem);z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);border-block:var(--border)}
-.pgx-filters__row{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-block:.7rem}
-.pgx-filters__row::-webkit-scrollbar{display:none}
-.pgx-chip{flex:none;display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;background:var(--paper-2);color:var(--ink);border:var(--border);border-radius:999px;padding:.4rem .85rem;cursor:pointer;transition:background .2s ease,color .2s ease}
-.pgx-chip i{width:.7rem;height:.7rem;border-radius:50%;background:var(--c);border:1.5px solid var(--ink)}
-.pgx-chip b{font-weight:400;opacity:.6}
-.pgx-chip:hover{background:var(--card)}
-.pgx-chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.pgx-chip[aria-pressed=true] i{border-color:var(--paper)}
-.pgx-wall-wrap{padding-block:clamp(1.5rem,4vh,2.5rem) clamp(2rem,6vh,4rem)}
-.pgx-wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));column-gap:var(--gap,18px);grid-auto-rows:4px;grid-auto-flow:dense}
-.pgx-item{margin:0 0 var(--gap,18px);min-width:0}
-.pgx-item[hidden]{display:none}
-.pgx-item.is-in{animation:pgx-in .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pgx-in{from{opacity:0;transform:translateY(14px)}}
-.pgx-card{position:relative;display:block;width:100%;height:100%;padding:8px;margin:0;background:var(--card);border:var(--border);box-shadow:4px 4px 0 var(--ink);cursor:zoom-in;font:inherit;text-align:left;transition:transform .2s ease,box-shadow .2s ease}
-.pgx-card img{display:block;width:100%;height:100%;object-fit:cover;background:var(--paper-2)}
-.pgx-card:hover,.pgx-card:focus-visible{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
-.pgx-card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.pgx-cap{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:.4rem;max-width:calc(100% - 28px);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--paper);border-radius:999px;padding:.3rem .65rem;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pgx-cap i{flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}
-.pgx-card:hover .pgx-cap,.pgx-card:focus-visible .pgx-cap{opacity:1;transform:none}
-.pgx-box{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:4vh 4vw;background:rgba(var(--overlay-rgb),.92);opacity:0;transition:opacity .25s ease}
-.pgx-box[hidden]{display:none}
-.pgx-box.is-open{opacity:1}
-.pgx-box figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.pgx-box img{max-width:88vw;max-height:82vh;width:auto;height:auto;border:6px solid var(--on-image);box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.pgx-box figcaption{color:var(--on-image);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
-.pgx-box button{position:absolute;font-family:var(--font-mono);background:none;border:1.5px solid var(--on-image);color:var(--on-image);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
-.pgx-box__x{top:max(1rem,env(safe-area-inset-top,0px));right:1rem}
-.pgx-box__prev{left:1rem;top:50%;translate:0 -50%}
-.pgx-box__next{right:1rem;top:50%;translate:0 -50%}
-@media (max-width:760px){.pgx-box__prev,.pgx-box__next{top:auto;bottom:1.2rem;translate:none}}
-@media (prefers-reduced-motion:reduce){.pgx-item.is-in{animation:none}.pgx-card,.pgx-cap{transition:none}}
-</style>
-</head> <body class="pj pj-playground"> <a href="#main" class="skip">Skip to content</a> <div class="cursor" aria-hidden="true"></div> <div class="opener" id="opener" role="dialog" aria-modal="true" aria-label="Intro"> <div class="opener__stage"> <span class="opener__mark" aria-hidden="true">R<em>T</em></span> <p class="display opener__name">Revanth Tanneeru</p> <p class="mono opener__sub">design · research · maths</p> <span class="opener__meter"><span data-opener-bar></span></span> </div> <button class="opener__skip mono" type="button" data-opener-skip>skip ↵</button> </div> <header class="site-head"> <div class="wrap site-head__inner"> <a class="brand" href="/"> <span class="brand__mark">R<em>T</em></span> <span class="mono brand__sub">design · research · maths</span> </a> <button class="theme-toggle mono" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><span class="theme-toggle__txt">Light</span></button> <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__txt">Menu</span></button> <nav class="nav" id="primary-nav" aria-label="Primary"> <a href="/" class="nav__link"> <span class="mono nav__num">01</span> Home </a><a href="/work/" class="nav__link"> <span class="mono nav__num">02</span> Work </a><a href="/about/" class="nav__link"> <span class="mono nav__num">03</span> About </a><a href="/playground/" class="nav__link nav__link--active"> <span class="mono nav__num">04</span> Playground </a><a href="/contact/" class="nav__link"> <span class="mono nav__num">05</span> Contact </a> </nav> </div> <span class="progress" id="progress" aria-hidden="true"></span> </header> <main id="main">
-<header class="wrap pgx-head">
- <a href="/work/" class="mono back">← all work</a>
- <div class="pgx-head__row">
-  <div>
-   <p class="mono pgx-kick">[ playground · ongoing ]</p>
-   <h1 class="display pgx-title">Playground</h1>
-  </div>
-  <p class="pgx-blurb">No brief. No client. Just curiosity and trying something new: app and website designs, illustration, posters, wallpapers, collage and older web work.</p>
- </div>
-</header>
-<nav class="pgx-filters" aria-label="Filter the playground"><div class="wrap pgx-filters__row"><button type="button" class="pgx-chip" data-filter="all" aria-pressed="true">All <b>28</b></button><button type="button" class="pgx-chip" data-filter="apps" aria-pressed="false" style="--c:var(--c-apps)"><i></i>Apps &amp; web <b>5</b></button><button type="button" class="pgx-chip" data-filter="illustration" aria-pressed="false" style="--c:var(--c-illustration)"><i></i>Illustration <b>2</b></button><button type="button" class="pgx-chip" data-filter="posters" aria-pressed="false" style="--c:var(--c-posters)"><i></i>Posters &amp; covers <b>8</b></button><button type="button" class="pgx-chip" data-filter="wallpapers" aria-pressed="false" style="--c:var(--c-wallpapers)"><i></i>Wallpapers <b>4</b></button><button type="button" class="pgx-chip" data-filter="collage" aria-pressed="false" style="--c:var(--c-collage)"><i></i>Pantone collages <b>9</b></button></div></nav>
-<section class="wrap pgx-wall-wrap"><ul class="pgx-wall" data-wall aria-live="polite"><li class="pgx-item" data-cat="apps" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p11.webp" data-cap="Apps &amp; web · 01" aria-label="View Apps & web 01"><img src="/pages/oldest_portfolio/p11.webp" alt="Apps & web 01" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-apps)"></i>Apps &amp; web · 01</span></button></li><li class="pgx-item" data-cat="apps" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p12.webp" data-cap="Apps &amp; web · 02" aria-label="View Apps & web 02"><img src="/pages/oldest_portfolio/p12.webp" alt="Apps & web 02" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-apps)"></i>Apps &amp; web · 02</span></button></li><li class="pgx-item" data-cat="apps" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p13.webp" data-cap="Apps &amp; web · 03" aria-label="View Apps & web 03"><img src="/pages/oldest_portfolio/p13.webp" alt="Apps & web 03" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-apps)"></i>Apps &amp; web · 03</span></button></li><li class="pgx-item" data-cat="apps" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p14.webp" data-cap="Apps &amp; web · 04" aria-label="View Apps & web 04"><img src="/pages/oldest_portfolio/p14.webp" alt="Apps & web 04" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-apps)"></i>Apps &amp; web · 04</span></button></li><li class="pgx-item" data-cat="apps" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p15.webp" data-cap="Apps &amp; web · 05" aria-label="View Apps & web 05"><img src="/pages/oldest_portfolio/p15.webp" alt="Apps & web 05" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-apps)"></i>Apps &amp; web · 05</span></button></li><li class="pgx-item" data-cat="illustration" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p04.webp" data-cap="Illustration · 01" aria-label="View Illustration 01"><img src="/pages/oldest_portfolio/p04.webp" alt="Illustration 01" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-illustration)"></i>Illustration · 01</span></button></li><li class="pgx-item" data-cat="illustration" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p05.webp" data-cap="Illustration · 02" aria-label="View Illustration 02"><img src="/pages/oldest_portfolio/p05.webp" alt="Illustration 02" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-illustration)"></i>Illustration · 02</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p21.webp" data-cap="Posters &amp; covers · 01" aria-label="View Posters & covers 01"><img src="/pages/oldest_portfolio/p21.webp" alt="Posters & covers 01" width="2000" height="1000" loading="eager" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 01</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p22.webp" data-cap="Posters &amp; covers · 02" aria-label="View Posters & covers 02"><img src="/pages/oldest_portfolio/p22.webp" alt="Posters & covers 02" width="2000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 02</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p23.webp" data-cap="Posters &amp; covers · 03" aria-label="View Posters & covers 03"><img src="/pages/oldest_portfolio/p23.webp" alt="Posters & covers 03" width="2000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 03</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p24.webp" data-cap="Posters &amp; covers · 04" aria-label="View Posters & covers 04"><img src="/pages/oldest_portfolio/p24.webp" alt="Posters & covers 04" width="2000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 04</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:2.0000"><button class="pgx-card" type="button" data-full="/pages/oldest_portfolio/p25.webp" data-cap="Posters &amp; covers · 05" aria-label="View Posters & covers 05"><img src="/pages/oldest_portfolio/p25.webp" alt="Posters & covers 05" width="2000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 05</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:1.0000"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p13_1.webp" data-cap="Posters &amp; covers · 06" aria-label="View Posters & covers 06"><img src="/pages/portfolio_f/p13_1.webp" alt="Posters & covers 06" width="1000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 06</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:1.0000"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p13_2.webp" data-cap="Posters &amp; covers · 07" aria-label="View Posters & covers 07"><img src="/pages/portfolio_f/p13_2.webp" alt="Posters & covers 07" width="1000" height="1000" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 07</span></button></li><li class="pgx-item" data-cat="posters" style="--ar:1.0000"><button class="pgx-card" type="button" data-full="/experiments/slide39.webp" data-cap="Posters &amp; covers · 08" aria-label="View Posters & covers 08"><img src="/experiments/slide39.webp" alt="Posters & covers 08" width="1080" height="1080" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-posters)"></i>Posters &amp; covers · 08</span></button></li><li class="pgx-item" data-cat="wallpapers" style="--ar:0.4616"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p15_1.webp" data-cap="Wallpapers · 01" aria-label="View Wallpapers 01"><img src="/pages/portfolio_f/p15_1.webp" alt="Wallpapers 01" width="698" height="1512" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-wallpapers)"></i>Wallpapers · 01</span></button></li><li class="pgx-item" data-cat="wallpapers" style="--ar:0.4616"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p15_2.webp" data-cap="Wallpapers · 02" aria-label="View Wallpapers 02"><img src="/pages/portfolio_f/p15_2.webp" alt="Wallpapers 02" width="698" height="1512" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-wallpapers)"></i>Wallpapers · 02</span></button></li><li class="pgx-item" data-cat="wallpapers" style="--ar:0.4616"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p15_3.webp" data-cap="Wallpapers · 03" aria-label="View Wallpapers 03"><img src="/pages/portfolio_f/p15_3.webp" alt="Wallpapers 03" width="698" height="1512" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-wallpapers)"></i>Wallpapers · 03</span></button></li><li class="pgx-item" data-cat="wallpapers" style="--ar:0.4616"><button class="pgx-card" type="button" data-full="/pages/portfolio_f/p15_4.webp" data-cap="Wallpapers · 04" aria-label="View Wallpapers 04"><img src="/pages/portfolio_f/p15_4.webp" alt="Wallpapers 04" width="698" height="1512" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-wallpapers)"></i>Wallpapers · 04</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp01.webp" data-cap="Pantone collages · 01" aria-label="View Pantone collages 01"><img src="/experiments/exp01.webp" alt="Pantone collages 01" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 01</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp02.webp" data-cap="Pantone collages · 02" aria-label="View Pantone collages 02"><img src="/experiments/exp02.webp" alt="Pantone collages 02" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 02</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp03.webp" data-cap="Pantone collages · 03" aria-label="View Pantone collages 03"><img src="/experiments/exp03.webp" alt="Pantone collages 03" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 03</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp04.webp" data-cap="Pantone collages · 04" aria-label="View Pantone collages 04"><img src="/experiments/exp04.webp" alt="Pantone collages 04" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 04</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp05.webp" data-cap="Pantone collages · 05" aria-label="View Pantone collages 05"><img src="/experiments/exp05.webp" alt="Pantone collages 05" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 05</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp06.webp" data-cap="Pantone collages · 06" aria-label="View Pantone collages 06"><img src="/experiments/exp06.webp" alt="Pantone collages 06" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 06</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp07.webp" data-cap="Pantone collages · 07" aria-label="View Pantone collages 07"><img src="/experiments/exp07.webp" alt="Pantone collages 07" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 07</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp08.webp" data-cap="Pantone collages · 08" aria-label="View Pantone collages 08"><img src="/experiments/exp08.webp" alt="Pantone collages 08" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 08</span></button></li><li class="pgx-item" data-cat="collage" style="--ar:0.5625"><button class="pgx-card" type="button" data-full="/experiments/exp09.webp" data-cap="Pantone collages · 09" aria-label="View Pantone collages 09"><img src="/experiments/exp09.webp" alt="Pantone collages 09" width="1080" height="1920" loading="lazy" decoding="async"><span class="pgx-cap mono"><i style="--c:var(--c-collage)"></i>Pantone collages · 09</span></button></li></ul></section>
-<div class="pgx-box" data-box role="dialog" aria-modal="true" aria-label="Playground piece" hidden>
- <button class="pgx-box__x mono" type="button" data-box-close>close ✕</button>
- <button class="pgx-box__nav pgx-box__prev" type="button" data-box-prev aria-label="Previous">‹</button>
- <figure><img alt="" data-box-img><figcaption class="mono" data-box-cap></figcaption></figure>
- <button class="pgx-box__nav pgx-box__next" type="button" data-box-next aria-label="Next">›</button>
-</div>
-<nav class="wrap pg-next" data-astro-cid-5wq3ak55> <span class="mono" data-astro-cid-5wq3ak55>Next</span> <a href="/work/" class="display pg-next__link" data-astro-cid-5wq3ak55>All the work →</a> </nav>  </main> <footer class="site-foot"> <div class="marquee marquee--rev" aria-hidden="true"> <div class="marquee__track">  <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>  <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>  </div> </div> <div class="wrap site-foot__inner"> <div> <p class="display" style="font-size:clamp(1.6rem,4vw,2.6rem);margin:0">
-Revanth Tanneeru
-</p> <p class="mono" style="color:var(--ink-soft);margin:0.4rem 0 0">
-Made by hand. Powered by curiosity.
-</p> </div> <div class="site-foot__links"> <a class="link-u" href="mailto:tanneeru.revanth7777@gmail.com">Email</a> <a class="link-u" href="https://www.linkedin.com/in/revanth-tanneeru/" target="_blank" rel="noopener">LinkedIn</a> <a class="link-u" href="https://instagram.com/notprettydesigncompany" target="_blank" rel="noopener">Instagram</a> </div> </div> <p class="wrap mono site-foot__copy">© 2026. All work my own, unless credited.</p> </footer> <script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CA7dX4AT.js?v=20261019b"></script>  <script type="module">
-// Playground wall: masonry layout (wide slides span two columns), category filters, viewer
-const wall=document.querySelector("[data-wall]"),items=[...wall.querySelectorAll(".pgx-item")],chips=[...document.querySelectorAll("[data-filter]")];
-const ROW=4;
-const layout=()=>{const W=wall.clientWidth,cols=W<560?2:W<980?3:4,gap=W<560?12:18;
- wall.style.setProperty("--cols",cols);wall.style.setProperty("--gap",gap+"px");
- const colW=(W-gap*(cols-1))/cols;
- items.forEach(it=>{const ar=parseFloat(it.style.getPropertyValue("--ar")),span=ar>1.5&&cols>1?2:1,w=span*colW+(span-1)*gap,h=(w-20)/ar+20;
-  it.style.gridColumn=`span ${span}`;it.style.gridRowEnd=`span ${Math.ceil((h+gap)/ROW)}`})};
-new ResizeObserver(layout).observe(wall);layout();
-// filters
-let filter="all";
-const apply=f=>{filter=f;chips.forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.filter===f)));
- items.forEach(it=>{const on=f==="all"||it.dataset.cat===f;it.hidden=!on;it.classList.remove("is-in");if(on){void it.offsetWidth;it.classList.add("is-in")}})};
-chips.forEach(c=>c.addEventListener("click",()=>apply(c.dataset.filter)));
-// viewer: steps through the pieces currently shown
-const box=document.querySelector("[data-box]"),img=box.querySelector("[data-box-img]"),cap=box.querySelector("[data-box-cap]");
-let at=0,from=null;
-const shown=()=>items.filter(i=>!i.hidden).map(i=>i.querySelector("button"));
-const show=i=>{const list=shown();at=(i+list.length)%list.length;const b=list[at];img.src=b.dataset.full;img.alt=b.dataset.cap;cap.textContent=`${b.dataset.cap}; ${at+1} / ${list.length}`};
-const open=b=>{from=b;show(shown().indexOf(b));box.hidden=false;requestAnimationFrame(()=>box.classList.add("is-open"));document.documentElement.style.overflow="hidden";box.querySelector("[data-box-close]").focus()};
-const close=()=>{box.classList.remove("is-open");document.documentElement.style.overflow="";setTimeout(()=>{box.hidden=true},250);from?.focus()};
-items.forEach(it=>it.querySelector("button").addEventListener("click",e=>open(e.currentTarget)));
-box.querySelector("[data-box-close]").addEventListener("click",close);
-box.querySelector("[data-box-prev]").addEventListener("click",()=>show(at-1));
-box.querySelector("[data-box-next]").addEventListener("click",()=>show(at+1));
-box.addEventListener("click",e=>{if(e.target===box)close()});
-addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(at-1);else if(e.key==="ArrowRight")show(at+1)});
-</script>
-</body> </html> 
+      } catch (e) {}
+    </script>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playground | Revanth Tanneeru</title>
+    <meta
+      name="description"
+      content="Experiments, posters, wallpapers, UI scraps and sketches: the free space."
+    />
+    <link rel="canonical" href="https://revanth-tanneru.github.io/playground/" />
+    <meta property="og:title" content="Playground | Revanth Tanneeru" />
+    <meta
+      property="og:description"
+      content="Experiments, posters, wallpapers, UI scraps and sketches: the free space."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://revanth-tanneru.github.io/playground/" />
+    <meta property="og:image" content="https://revanth-tanneru.github.io/img/group4.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e1b30'/%3E%3Ctext x='50' y='72' font-family='Arial Black' font-size='64' text-anchor='middle' fill='%232b5cff'%3ER%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/css/site.css?v=20261019b" />
+    <link rel="stylesheet" href="/css/playground.css?v=20261019b" />
+    <style>
+      .pg-head {
+        padding-block: 2rem 1rem;
+      }
+      .kick {
+        margin: 0.4rem 0;
+      }
+      .pg-title {
+        font-size: clamp(2.6rem, 9vw, 7rem);
+        margin: 0.4rem 0 0.6rem;
+      }
+      .pg-blurb {
+        max-width: 46ch;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 1.6vw, 1.25rem);
+      }
+      .pg-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        margin: 1.5rem 0 0;
+      }
+      .pg-meta dt {
+        color: var(--ink-faint);
+        font-size: 0.66rem;
+        margin-bottom: 0.2rem;
+      }
+      .pg-meta dd {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .pg-next {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-block: 3rem;
+        border-top: var(--border);
+      }
+      .pg-next__link {
+        font-size: clamp(1.6rem, 5vw, 3.5rem);
+        text-decoration: none;
+      }
+    </style>
+    <style>
+      /* ── Playground: one cohesive, filterable wall ───────────── */
+      :root {
+        --c-apps: var(--cat-1);
+        --c-illustration: var(--cat-2);
+        --c-posters: var(--cat-3);
+        --c-wallpapers: var(--cat-4);
+        --c-collage: var(--cat-5);
+      }
+      .pgx-head {
+        padding-block: clamp(1.5rem, 5vh, 3rem) clamp(1rem, 3vh, 1.6rem);
+      }
+      .pgx-head .back {
+        margin-bottom: 1.2rem;
+        display: inline-block;
+      }
+      .pgx-head__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(0.9rem, 2vh, 1.3rem);
+      }
+      .pgx-kick {
+        margin: 0 0 0.6rem;
+        color: var(--acc);
+        font-size: 0.78rem;
+      }
+      .pgx-title {
+        margin: 0;
+        font-size: clamp(2.2rem, 11vw, 7.5rem);
+        line-height: 0.86;
+        text-transform: uppercase;
+      }
+      .pgx-blurb {
+        margin: 0;
+        max-width: 60ch;
+        font-size: clamp(1rem, 1.5vw, 1.2rem);
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+      .pgx-filters {
+        position: sticky;
+        top: var(--head-h, 3.5rem);
+        z-index: 20;
+        background: color-mix(in srgb, var(--paper) 90%, transparent);
+        backdrop-filter: blur(6px);
+        border-block: var(--border);
+      }
+      .pgx-filters__row {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-block: 0.7rem;
+      }
+      .pgx-filters__row::-webkit-scrollbar {
+        display: none;
+      }
+      .pgx-chip {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font: inherit;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--paper-2);
+        color: var(--ink);
+        border: var(--border);
+        border-radius: 999px;
+        padding: 0.4rem 0.85rem;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .pgx-chip i {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--c);
+        border: 1.5px solid var(--ink);
+      }
+      .pgx-chip b {
+        font-weight: 400;
+        opacity: 0.6;
+      }
+      .pgx-chip:hover {
+        background: var(--card);
+      }
+      .pgx-chip[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .pgx-chip[aria-pressed="true"] i {
+        border-color: var(--paper);
+      }
+      .pgx-wall-wrap {
+        padding-block: clamp(1.5rem, 4vh, 2.5rem) clamp(2rem, 6vh, 4rem);
+      }
+      .pgx-wall {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+        column-gap: var(--gap, 18px);
+        grid-auto-rows: 4px;
+        grid-auto-flow: dense;
+      }
+      .pgx-item {
+        margin: 0 0 var(--gap, 18px);
+        min-width: 0;
+      }
+      .pgx-item[hidden] {
+        display: none;
+      }
+      .pgx-item.is-in {
+        animation: pgx-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes pgx-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      .pgx-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        margin: 0;
+        background: var(--card);
+        border: var(--border);
+        box-shadow: 4px 4px 0 var(--ink);
+        cursor: zoom-in;
+        font: inherit;
+        text-align: left;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .pgx-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: var(--paper-2);
+      }
+      .pgx-card:hover,
+      .pgx-card:focus-visible {
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--ink);
+      }
+      .pgx-card:focus-visible {
+        outline: 3px solid var(--acc);
+        outline-offset: 3px;
+      }
+      .pgx-cap {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        max-width: calc(100% - 28px);
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 999px;
+        padding: 0.3rem 0.65rem;
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pgx-cap i {
+        flex: none;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .pgx-card:hover .pgx-cap,
+      .pgx-card:focus-visible .pgx-cap {
+        opacity: 1;
+        transform: none;
+      }
+      .pgx-box {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        padding: 4vh 4vw;
+        background: rgba(var(--overlay-rgb), 0.92);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .pgx-box[hidden] {
+        display: none;
+      }
+      .pgx-box.is-open {
+        opacity: 1;
+      }
+      .pgx-box figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .pgx-box img {
+        max-width: 88vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        border: 6px solid var(--on-image);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .pgx-box figcaption {
+        color: var(--on-image);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .pgx-box button {
+        position: absolute;
+        font-family: var(--font-mono);
+        background: none;
+        border: 1.5px solid var(--on-image);
+        color: var(--on-image);
+        border-radius: 999px;
+        padding: 0.4rem 0.9rem;
+        cursor: pointer;
+      }
+      .pgx-box__x {
+        top: max(1rem, env(safe-area-inset-top, 0px));
+        right: 1rem;
+      }
+      .pgx-box__prev {
+        left: 1rem;
+        top: 50%;
+        translate: 0 -50%;
+      }
+      .pgx-box__next {
+        right: 1rem;
+        top: 50%;
+        translate: 0 -50%;
+      }
+      @media (max-width: 760px) {
+        .pgx-box__prev,
+        .pgx-box__next {
+          top: auto;
+          bottom: 1.2rem;
+          translate: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pgx-item.is-in {
+          animation: none;
+        }
+        .pgx-card,
+        .pgx-cap {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="pj pj-playground">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="opener" id="opener" role="dialog" aria-modal="true" aria-label="Intro">
+      <div class="opener__stage">
+        <span class="opener__mark" aria-hidden="true">R<em>T</em></span>
+        <p class="display opener__name">Revanth Tanneeru</p>
+        <p class="mono opener__sub">design · research · maths</p>
+        <span class="opener__meter"><span data-opener-bar></span></span>
+      </div>
+      <button class="opener__skip mono" type="button" data-opener-skip>skip ↵</button>
+    </div>
+    <header class="site-head">
+      <div class="wrap site-head__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark">R<em>T</em></span>
+          <span class="mono brand__sub">design · research · maths</span>
+        </a>
+        <button class="theme-toggle mono" type="button" data-theme-toggle aria-label="Switch to light mode">
+          <svg
+            class="theme-toggle__sun"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"
+            /></svg
+          ><svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg
+          ><span class="theme-toggle__txt">Light</span>
+        </button>
+        <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span
+          ><span class="nav-toggle__txt">Menu</span>
+        </button>
+        <nav class="nav" id="primary-nav" aria-label="Primary">
+          <a href="/" class="nav__link"> <span class="mono nav__num">01</span> Home </a
+          ><a href="/work/" class="nav__link"> <span class="mono nav__num">02</span> Work </a
+          ><a href="/about/" class="nav__link"> <span class="mono nav__num">03</span> About </a
+          ><a href="/playground/" class="nav__link nav__link--active">
+            <span class="mono nav__num">04</span> Playground </a
+          ><a href="/contact/" class="nav__link"> <span class="mono nav__num">05</span> Contact </a>
+        </nav>
+      </div>
+      <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+    <main id="main">
+      <header class="wrap pgx-head">
+        <a href="/work/" class="mono back">← all work</a>
+        <div class="pgx-head__row">
+          <div>
+            <p class="mono pgx-kick">[ playground · ongoing ]</p>
+            <h1 class="display pgx-title">Playground</h1>
+          </div>
+          <p class="pgx-blurb">
+            No brief. No client. Just curiosity and trying something new: app and website designs,
+            illustration, posters, wallpapers, collage and older web work.
+          </p>
+        </div>
+      </header>
+      <nav class="pgx-filters" aria-label="Filter the playground">
+        <div class="wrap pgx-filters__row">
+          <button type="button" class="pgx-chip" data-filter="all" aria-pressed="true">All <b>28</b></button
+          ><button
+            type="button"
+            class="pgx-chip"
+            data-filter="apps"
+            aria-pressed="false"
+            style="--c: var(--c-apps)"
+          >
+            <i></i>Apps &amp; web <b>5</b></button
+          ><button
+            type="button"
+            class="pgx-chip"
+            data-filter="illustration"
+            aria-pressed="false"
+            style="--c: var(--c-illustration)"
+          >
+            <i></i>Illustration <b>2</b></button
+          ><button
+            type="button"
+            class="pgx-chip"
+            data-filter="posters"
+            aria-pressed="false"
+            style="--c: var(--c-posters)"
+          >
+            <i></i>Posters &amp; covers <b>8</b></button
+          ><button
+            type="button"
+            class="pgx-chip"
+            data-filter="wallpapers"
+            aria-pressed="false"
+            style="--c: var(--c-wallpapers)"
+          >
+            <i></i>Wallpapers <b>4</b></button
+          ><button
+            type="button"
+            class="pgx-chip"
+            data-filter="collage"
+            aria-pressed="false"
+            style="--c: var(--c-collage)"
+          >
+            <i></i>Pantone collages <b>9</b>
+          </button>
+        </div>
+      </nav>
+      <section class="wrap pgx-wall-wrap">
+        <ul class="pgx-wall" data-wall aria-live="polite">
+          <li class="pgx-item" data-cat="apps" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p11.webp"
+              data-cap="Apps &amp; web · 01"
+              aria-label="View Apps & web 01"
+            >
+              <img
+                src="/pages/oldest_portfolio/p11.webp"
+                alt="Apps & web 01"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-apps)"></i>Apps &amp; web · 01</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="apps" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p12.webp"
+              data-cap="Apps &amp; web · 02"
+              aria-label="View Apps & web 02"
+            >
+              <img
+                src="/pages/oldest_portfolio/p12.webp"
+                alt="Apps & web 02"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-apps)"></i>Apps &amp; web · 02</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="apps" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p13.webp"
+              data-cap="Apps &amp; web · 03"
+              aria-label="View Apps & web 03"
+            >
+              <img
+                src="/pages/oldest_portfolio/p13.webp"
+                alt="Apps & web 03"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-apps)"></i>Apps &amp; web · 03</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="apps" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p14.webp"
+              data-cap="Apps &amp; web · 04"
+              aria-label="View Apps & web 04"
+            >
+              <img
+                src="/pages/oldest_portfolio/p14.webp"
+                alt="Apps & web 04"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-apps)"></i>Apps &amp; web · 04</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="apps" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p15.webp"
+              data-cap="Apps &amp; web · 05"
+              aria-label="View Apps & web 05"
+            >
+              <img
+                src="/pages/oldest_portfolio/p15.webp"
+                alt="Apps & web 05"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-apps)"></i>Apps &amp; web · 05</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="illustration" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p04.webp"
+              data-cap="Illustration · 01"
+              aria-label="View Illustration 01"
+            >
+              <img
+                src="/pages/oldest_portfolio/p04.webp"
+                alt="Illustration 01"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-illustration)"></i>Illustration · 01</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="illustration" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p05.webp"
+              data-cap="Illustration · 02"
+              aria-label="View Illustration 02"
+            >
+              <img
+                src="/pages/oldest_portfolio/p05.webp"
+                alt="Illustration 02"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-illustration)"></i>Illustration · 02</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p21.webp"
+              data-cap="Posters &amp; covers · 01"
+              aria-label="View Posters & covers 01"
+            >
+              <img
+                src="/pages/oldest_portfolio/p21.webp"
+                alt="Posters & covers 01"
+                width="2000"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 01</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p22.webp"
+              data-cap="Posters &amp; covers · 02"
+              aria-label="View Posters & covers 02"
+            >
+              <img
+                src="/pages/oldest_portfolio/p22.webp"
+                alt="Posters & covers 02"
+                width="2000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 02</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p23.webp"
+              data-cap="Posters &amp; covers · 03"
+              aria-label="View Posters & covers 03"
+            >
+              <img
+                src="/pages/oldest_portfolio/p23.webp"
+                alt="Posters & covers 03"
+                width="2000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 03</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p24.webp"
+              data-cap="Posters &amp; covers · 04"
+              aria-label="View Posters & covers 04"
+            >
+              <img
+                src="/pages/oldest_portfolio/p24.webp"
+                alt="Posters & covers 04"
+                width="2000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 04</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 2">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/oldest_portfolio/p25.webp"
+              data-cap="Posters &amp; covers · 05"
+              aria-label="View Posters & covers 05"
+            >
+              <img
+                src="/pages/oldest_portfolio/p25.webp"
+                alt="Posters & covers 05"
+                width="2000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 05</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 1">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p13_1.webp"
+              data-cap="Posters &amp; covers · 06"
+              aria-label="View Posters & covers 06"
+            >
+              <img
+                src="/pages/portfolio_f/p13_1.webp"
+                alt="Posters & covers 06"
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 06</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 1">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p13_2.webp"
+              data-cap="Posters &amp; covers · 07"
+              aria-label="View Posters & covers 07"
+            >
+              <img
+                src="/pages/portfolio_f/p13_2.webp"
+                alt="Posters & covers 07"
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 07</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="posters" style="--ar: 1">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/slide39.webp"
+              data-cap="Posters &amp; covers · 08"
+              aria-label="View Posters & covers 08"
+            >
+              <img
+                src="/experiments/slide39.webp"
+                alt="Posters & covers 08"
+                width="1080"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"
+                ><i style="--c: var(--c-posters)"></i>Posters &amp; covers · 08</span
+              >
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="wallpapers" style="--ar: 0.4616">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p15_1.webp"
+              data-cap="Wallpapers · 01"
+              aria-label="View Wallpapers 01"
+            >
+              <img
+                src="/pages/portfolio_f/p15_1.webp"
+                alt="Wallpapers 01"
+                width="698"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-wallpapers)"></i>Wallpapers · 01</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="wallpapers" style="--ar: 0.4616">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p15_2.webp"
+              data-cap="Wallpapers · 02"
+              aria-label="View Wallpapers 02"
+            >
+              <img
+                src="/pages/portfolio_f/p15_2.webp"
+                alt="Wallpapers 02"
+                width="698"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-wallpapers)"></i>Wallpapers · 02</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="wallpapers" style="--ar: 0.4616">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p15_3.webp"
+              data-cap="Wallpapers · 03"
+              aria-label="View Wallpapers 03"
+            >
+              <img
+                src="/pages/portfolio_f/p15_3.webp"
+                alt="Wallpapers 03"
+                width="698"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-wallpapers)"></i>Wallpapers · 03</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="wallpapers" style="--ar: 0.4616">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/pages/portfolio_f/p15_4.webp"
+              data-cap="Wallpapers · 04"
+              aria-label="View Wallpapers 04"
+            >
+              <img
+                src="/pages/portfolio_f/p15_4.webp"
+                alt="Wallpapers 04"
+                width="698"
+                height="1512"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-wallpapers)"></i>Wallpapers · 04</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp01.webp"
+              data-cap="Pantone collages · 01"
+              aria-label="View Pantone collages 01"
+            >
+              <img
+                src="/experiments/exp01.webp"
+                alt="Pantone collages 01"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 01</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp02.webp"
+              data-cap="Pantone collages · 02"
+              aria-label="View Pantone collages 02"
+            >
+              <img
+                src="/experiments/exp02.webp"
+                alt="Pantone collages 02"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 02</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp03.webp"
+              data-cap="Pantone collages · 03"
+              aria-label="View Pantone collages 03"
+            >
+              <img
+                src="/experiments/exp03.webp"
+                alt="Pantone collages 03"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 03</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp04.webp"
+              data-cap="Pantone collages · 04"
+              aria-label="View Pantone collages 04"
+            >
+              <img
+                src="/experiments/exp04.webp"
+                alt="Pantone collages 04"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 04</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp05.webp"
+              data-cap="Pantone collages · 05"
+              aria-label="View Pantone collages 05"
+            >
+              <img
+                src="/experiments/exp05.webp"
+                alt="Pantone collages 05"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 05</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp06.webp"
+              data-cap="Pantone collages · 06"
+              aria-label="View Pantone collages 06"
+            >
+              <img
+                src="/experiments/exp06.webp"
+                alt="Pantone collages 06"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 06</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp07.webp"
+              data-cap="Pantone collages · 07"
+              aria-label="View Pantone collages 07"
+            >
+              <img
+                src="/experiments/exp07.webp"
+                alt="Pantone collages 07"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 07</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp08.webp"
+              data-cap="Pantone collages · 08"
+              aria-label="View Pantone collages 08"
+            >
+              <img
+                src="/experiments/exp08.webp"
+                alt="Pantone collages 08"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 08</span>
+            </button>
+          </li>
+          <li class="pgx-item" data-cat="collage" style="--ar: 0.5625">
+            <button
+              class="pgx-card"
+              type="button"
+              data-full="/experiments/exp09.webp"
+              data-cap="Pantone collages · 09"
+              aria-label="View Pantone collages 09"
+            >
+              <img
+                src="/experiments/exp09.webp"
+                alt="Pantone collages 09"
+                width="1080"
+                height="1920"
+                loading="lazy"
+                decoding="async"
+              /><span class="pgx-cap mono"><i style="--c: var(--c-collage)"></i>Pantone collages · 09</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <div class="pgx-box" data-box role="dialog" aria-modal="true" aria-label="Playground piece" hidden>
+        <button class="pgx-box__x mono" type="button" data-box-close>close ✕</button>
+        <button class="pgx-box__nav pgx-box__prev" type="button" data-box-prev aria-label="Previous">
+          ‹
+        </button>
+        <figure>
+          <img alt="" data-box-img />
+          <figcaption class="mono" data-box-cap></figcaption>
+        </figure>
+        <button class="pgx-box__nav pgx-box__next" type="button" data-box-next aria-label="Next">›</button>
+      </div>
+      <nav class="wrap pg-next">
+        <span class="mono">Next</span>
+        <a href="/work/" class="display pg-next__link">All the work →</a>
+      </nav>
+    </main>
+    <footer class="site-foot">
+      <div class="marquee marquee--rev" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span>
+          <span>Motion</span> <span>Education</span> <span>Let’s make something</span> <span>Design</span>
+          <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>
+        </div>
+      </div>
+      <div class="wrap site-foot__inner">
+        <div>
+          <p class="display" style="font-size: clamp(1.6rem, 4vw, 2.6rem); margin: 0">Revanth Tanneeru</p>
+          <p class="mono" style="color: var(--ink-soft); margin: 0.4rem 0 0">
+            Made by hand. Powered by curiosity.
+          </p>
+        </div>
+        <div class="site-foot__links">
+          <a class="link-u" href="mailto:tanneeru.revanth7777@gmail.com">Email</a>
+          <a
+            class="link-u"
+            href="https://www.linkedin.com/in/revanth-tanneeru/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="link-u" href="https://instagram.com/notprettydesigncompany" target="_blank" rel="noopener"
+            >Instagram</a
+          >
+        </div>
+      </div>
+      <p class="wrap mono site-foot__copy">© 2026. All work my own, unless credited.</p>
+    </footer>
+    <script type="module" src="/js/site.js?v=20261019b"></script>
+    <script type="module">
+      // Playground wall: masonry layout (wide slides span two columns), category filters, viewer
+      const wall = document.querySelector("[data-wall]"),
+        items = [...wall.querySelectorAll(".pgx-item")],
+        chips = [...document.querySelectorAll("[data-filter]")];
+      const ROW = 4;
+      const layout = () => {
+        const W = wall.clientWidth,
+          cols = W < 560 ? 2 : W < 980 ? 3 : 4,
+          gap = W < 560 ? 12 : 18;
+        wall.style.setProperty("--cols", cols);
+        wall.style.setProperty("--gap", gap + "px");
+        const colW = (W - gap * (cols - 1)) / cols;
+        items.forEach((it) => {
+          const ar = parseFloat(it.style.getPropertyValue("--ar")),
+            span = ar > 1.5 && cols > 1 ? 2 : 1,
+            w = span * colW + (span - 1) * gap,
+            h = (w - 20) / ar + 20;
+          it.style.gridColumn = `span ${span}`;
+          it.style.gridRowEnd = `span ${Math.ceil((h + gap) / ROW)}`;
+        });
+      };
+      new ResizeObserver(layout).observe(wall);
+      layout();
+      // filters
+      let filter = "all";
+      const apply = (f) => {
+        filter = f;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
+        items.forEach((it) => {
+          const on = f === "all" || it.dataset.cat === f;
+          it.hidden = !on;
+          it.classList.remove("is-in");
+          if (on) {
+            void it.offsetWidth;
+            it.classList.add("is-in");
+          }
+        });
+      };
+      chips.forEach((c) => c.addEventListener("click", () => apply(c.dataset.filter)));
+      // viewer: steps through the pieces currently shown
+      const box = document.querySelector("[data-box]"),
+        img = box.querySelector("[data-box-img]"),
+        cap = box.querySelector("[data-box-cap]");
+      let at = 0,
+        from = null;
+      const shown = () => items.filter((i) => !i.hidden).map((i) => i.querySelector("button"));
+      const show = (i) => {
+        const list = shown();
+        at = (i + list.length) % list.length;
+        const b = list[at];
+        img.src = b.dataset.full;
+        img.alt = b.dataset.cap;
+        cap.textContent = `${b.dataset.cap}; ${at + 1} / ${list.length}`;
+      };
+      const open = (b) => {
+        from = b;
+        show(shown().indexOf(b));
+        box.hidden = false;
+        requestAnimationFrame(() => box.classList.add("is-open"));
+        document.documentElement.style.overflow = "hidden";
+        box.querySelector("[data-box-close]").focus();
+      };
+      const close = () => {
+        box.classList.remove("is-open");
+        document.documentElement.style.overflow = "";
+        setTimeout(() => {
+          box.hidden = true;
+        }, 250);
+        from?.focus();
+      };
+      items.forEach((it) =>
+        it.querySelector("button").addEventListener("click", (e) => open(e.currentTarget)),
+      );
+      box.querySelector("[data-box-close]").addEventListener("click", close);
+      box.querySelector("[data-box-prev]").addEventListener("click", () => show(at - 1));
+      box.querySelector("[data-box-next]").addEventListener("click", () => show(at + 1));
+      box.addEventListener("click", (e) => {
+        if (e.target === box) close();
+      });
+      addEventListener("keydown", (e) => {
+        if (box.hidden) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowLeft") show(at - 1);
+        else if (e.key === "ArrowRight") show(at + 1);
+      });
+    </script>
+  </body>
+</html>

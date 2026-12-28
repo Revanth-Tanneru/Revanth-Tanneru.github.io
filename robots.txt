@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://revanth-tanneru.github.io/sitemap-index.xml
+Sitemap: https://revanth-tanneru.github.io/sitemap.xml

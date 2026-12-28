@@ -1,78 +1,701 @@
-<!DOCTYPE html><html lang="en"> <head><script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script><script>document.documentElement.classList.add('js');
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
       try {
-        var _reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!_reduce && !sessionStorage.getItem('opener')) {
-          sessionStorage.setItem('opener', '1');
-          document.documentElement.classList.add('opener-on');
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var _reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!_reduce && !sessionStorage.getItem("opener")) {
+          sessionStorage.setItem("opener", "1");
+          document.documentElement.classList.add("opener-on");
         }
-      } catch (e) {}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>1 Bit Camera | Revanth Tanneeru</title><meta name="description" content="An ESP32 camera that captures in 1-bit black and white and prints postcards on a 57 mm thermal printer."><link rel="canonical" href="https://revanth-tanneru.github.io/work/1bit-camera/"><meta property="og:title" content="1 Bit Camera | Revanth Tanneeru"><meta property="og:description" content="An ESP32 camera that captures in 1-bit black and white and prints postcards on a 57 mm thermal printer."><meta property="og:type" content="website"><meta property="og:url" content="https://revanth-tanneru.github.io/work/1bit-camera/"><meta property="og:image" content="https://revanth-tanneru.github.io/img/1bit-camera/thumbnail.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e1b30'/%3E%3Ctext x='50' y='72' font-family='Arial Black' font-size='64' text-anchor='middle' fill='%232b5cff'%3ER%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/about.DesVWPJA.css?v=20261019b">
-<link rel="stylesheet" href="/_astro/playground.k8p_0rs3.css?v=20261019b">
-<link rel="stylesheet" href="/_astro/_slug_.DAh1iJnJ.css?v=20261019b"><style>
-.bc-tech{padding-block:clamp(3rem,8vh,5rem) 1rem}
-.bc-label{margin:0 0 .8rem;color:var(--acc);font-size:.78rem}
-.bc-h{margin:0 0 1rem;font-size:clamp(2rem,5vw,3.6rem);line-height:.95;text-transform:uppercase}
-.bc-lede{margin:0 0 1.6rem;max-width:62ch;line-height:1.6;color:var(--ink-soft)}
-.bc-lede code{color:var(--ink);font-family:var(--font-mono);font-size:.88em;background:var(--paper-2);padding:.05em .35em;border-radius:4px}
-.bc-pipe{list-style:none;margin:0 0 2.6rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
-.bc-pipe li{border:var(--border);background:var(--card);padding:.4rem .7rem;border-radius:999px}
-.bc-pipe li:not(:last-child):not(:nth-last-child(2)):after{content:"→";margin-left:.6rem;color:var(--acc)}
-.bc-pipe li{position:relative}
-.bc-pipe .bc-pipe__alt{border-style:dashed;background:none;color:var(--ink-soft)}
-.bc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);margin-bottom:2.4rem}
-.bc-sub{margin:0 0 .8rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);font-weight:400}
-.bc-table{width:100%;border-collapse:collapse;border-top:var(--border);margin-bottom:1.8rem;font-size:.92rem}
-.bc-table th{text-align:left;font-weight:700;white-space:nowrap;padding:.6rem 1rem .6rem 0;vertical-align:top}
-.bc-table td{padding:.6rem 0;color:var(--ink-soft);line-height:1.45}
-.bc-table tr{border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.bc-code{margin:0;background:var(--ink);color:var(--paper);border-radius:8px;padding:1rem 1.1rem;overflow-x:auto;font-size:.78rem;line-height:1.6}
-.bc-code code{font-family:var(--font-mono)}
-.bc-note{margin:0 0 .8rem;color:var(--ink-soft)}
-.bc-fx{list-style:none;margin:0 0 2.6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem}
-.bc-fx li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:baseline;border:var(--border);background:var(--card);padding:.7rem .85rem;box-shadow:3px 3px 0 var(--ink)}
-.bc-fx__n{grid-row:span 2;color:var(--acc);font-size:.8rem}
-.bc-fx b{font-size:.98rem}
-.bc-fx li span:last-child{font-size:.8rem;color:var(--ink-soft)}
-.bc-grid>div{min-width:0}.bc-table td{overflow-wrap:anywhere}@media(max-width:820px){.bc-grid{grid-template-columns:minmax(0,1fr)}.bc-table th{white-space:normal}}
-</style>
-<style>.deck__grid--prints{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;margin-inline:auto}.deck__grid--prints img{image-rendering:pixelated}@media(max-width:520px){.deck__grid--prints{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head> <body class="pj pj-onebit"> <a href="#main" class="skip">Skip to content</a> <div class="cursor" aria-hidden="true"></div> <div class="opener" id="opener" role="dialog" aria-modal="true" aria-label="Intro"> <div class="opener__stage"> <span class="opener__mark" aria-hidden="true">R<em>T</em></span> <p class="display opener__name">Revanth Tanneeru</p> <p class="mono opener__sub">design · research · maths</p> <span class="opener__meter"><span data-opener-bar></span></span> </div> <button class="opener__skip mono" type="button" data-opener-skip>skip ↵</button> </div> <header class="site-head"> <div class="wrap site-head__inner"> <a class="brand" href="/"> <span class="brand__mark">R<em>T</em></span> <span class="mono brand__sub">design · research · maths</span> </a> <button class="theme-toggle mono" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><span class="theme-toggle__txt">Light</span></button> <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__txt">Menu</span></button> <nav class="nav" id="primary-nav" aria-label="Primary"> <a href="/" class="nav__link"> <span class="mono nav__num">01</span> Home </a><a href="/work/" class="nav__link"> <span class="mono nav__num">02</span> Work </a><a href="/about/" class="nav__link"> <span class="mono nav__num">03</span> About </a><a href="/playground/" class="nav__link"> <span class="mono nav__num">04</span> Playground </a><a href="/contact/" class="nav__link"> <span class="mono nav__num">05</span> Contact </a> </nav> </div> <span class="progress" id="progress" aria-hidden="true"></span> </header> <main id="main">  
-<article data-astro-cid-by4zwojz>
-<header class="proj-hero" data-astro-cid-by4zwojz>
-<div class="wrap proj-hero__inner" data-astro-cid-by4zwojz>
-<div class="proj-hero__copy" data-astro-cid-by4zwojz>
-<a href="/work/" class="mono back reveal" data-astro-cid-by4zwojz>&#8592; all work</a>
-<p class="mono kick reveal" style="color:var(--acc)" data-astro-cid-by4zwojz>Hardware, Firmware &amp; Print &#183; 2026</p>
-<h1 class="display proj-title reveal" data-astro-cid-by4zwojz>1 Bit Camera</h1>
-<p class="proj-blurb reveal" data-astro-cid-by4zwojz>A palm-sized ESP32 camera that sees only in black and white, dithers each frame through a bank of 1-bit effects, and prints it as a postcard on a 57 mm thermal printer.</p> <dl class="proj-meta reveal" data-astro-cid-by4zwojz>
-<div data-astro-cid-by4zwojz><dt class="mono" data-astro-cid-by4zwojz>Role</dt><dd data-astro-cid-by4zwojz>Design &amp; Engineering</dd></div>
-<div data-astro-cid-by4zwojz><dt class="mono" data-astro-cid-by4zwojz>Year</dt><dd data-astro-cid-by4zwojz>2026</dd></div>
-<div data-astro-cid-by4zwojz><dt class="mono" data-astro-cid-by4zwojz>Focus</dt><dd data-astro-cid-by4zwojz>Embedded &#183; 1-bit imaging &#183; Thermal print</dd></div>
-<div data-astro-cid-by4zwojz><dt class="mono" data-astro-cid-by4zwojz>Output</dt><dd data-astro-cid-by4zwojz>57 mm thermal postcards</dd></div> </dl> </div>  </div> </header>
-<div class="wrap proj-hero-img reveal clip" data-astro-cid-by4zwojz>
-<div class="card tape" data-parallax="0.05" data-astro-cid-by4zwojz><img src="/img/1bit-camera/thumbnail.jpg" alt="1 Bit Camera: torn-paper collage of the ESP32 camera board, breadboard and jumper wires between 1-bit dithered photos" width="1400" height="781" data-astro-cid-by4zwojz></div> </div>
-<section class="section wrap proj-intro" data-astro-cid-by4zwojz>
-<p class="big reveal" data-astro-cid-by4zwojz>Every pixel of every picture this camera takes is either 1 or 0, which suits thermal (receipt) paper. An ESP32-S3 board reads an OV5640 sensor, corrects the contrast of each frame, crushes it down to pure black and white and runs it through a bank of 1-bit effects (Floyd–Steinberg, Bayer, halftone, pixel and more) before sending it over Bluetooth to a 57&nbsp;mm thermal printer. I designed the hardware and enclosure, wrote the firmware, tuned the dithering pipeline and built a browser simulator so you can try it out before the printer even warms up.</p> </section>
-<section class="wrap embed reveal reveal--zoom" data-astro-cid-by4zwojz> <p class="mono embed__label" style="color:var(--acc)" data-astro-cid-by4zwojz>[ interactive: point your camera, upload a photo, or pick a sample ]</p> <iframe class="embed__frame" src="/1bit-camera-sim.html" title="1 Bit Camera: live simulator" loading="lazy" allow="camera" data-astro-cid-by4zwojz></iframe> </section>
-<section class="deck" data-pview data-astro-cid-5j7vnrwe>
-<p class="mono deck__hint reveal" data-astro-cid-5j7vnrwe>[ 9 prints &#183; click any image to enlarge ]</p>
-<div class="deck__group" data-astro-cid-5j7vnrwe>
-<header class="deck__head reveal" data-astro-cid-5j7vnrwe><h2 class="mono deck__label" data-astro-cid-5j7vnrwe>Prints</h2></header>
-<div class="deck__grid deck__grid--prints" data-astro-cid-5j7vnrwe><figure class="pview__page reveal" data-src="/img/1bit-camera/hero-selfie.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 1: Floyd–Steinberg" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/hero-selfie.png" alt="1 Bit Camera print: Floyd–Steinberg effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>01 / 09 · Floyd–Steinberg</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-halftone-01.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 2: Halftone" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-halftone-01.png" alt="1 Bit Camera print: Halftone effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>02 / 09 · Halftone</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-bayer-8.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 3: Bayer 8×8" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-bayer-8.png" alt="1 Bit Camera print: Bayer 8×8 effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>03 / 09 · Bayer 8×8</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-halftone-05.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 4: Halftone" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-halftone-05.png" alt="1 Bit Camera print: Halftone effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>04 / 09 · Halftone</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-atkinson.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 5: Atkinson" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-atkinson.png" alt="1 Bit Camera print: Atkinson effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>05 / 09 · Atkinson</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-line-halftone.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 6: Line halftone" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-line-halftone.png" alt="1 Bit Camera print: Line halftone effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>06 / 09 · Line halftone</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-crosshatch.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 7: Crosshatch" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-crosshatch.png" alt="1 Bit Camera print: Crosshatch effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>07 / 09 · Crosshatch</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-comic.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 8: Comic" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-comic.png" alt="1 Bit Camera print: Comic effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>08 / 09 · Comic</figcaption></figure><figure class="pview__page reveal" data-src="/img/1bit-camera/print-ascii.png" data-astro-cid-5j7vnrwe> <button class="pview__btn" type="button" aria-label="Enlarge print 9: ASCII art" data-astro-cid-5j7vnrwe><img src="/img/1bit-camera/print-ascii.png" alt="1 Bit Camera print: ASCII art effect" width="384" height="288" loading="lazy" data-astro-cid-5j7vnrwe></button><figcaption class="mono" data-astro-cid-5j7vnrwe>09 / 09 · ASCII art</figcaption></figure></div></div>
-</section>
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden data-astro-cid-5j7vnrwe>
-<button class="lightbox__close mono" type="button" aria-label="Close viewer" data-astro-cid-5j7vnrwe>close &#10005;</button>
-<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous page" data-astro-cid-5j7vnrwe>&#8249;</button> <img class="lightbox__img" alt="" data-astro-cid-5j7vnrwe>
-<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next page" data-astro-cid-5j7vnrwe>&#8250;</button>
-<span class="lightbox__count mono" data-astro-cid-5j7vnrwe></span> </div>
-<script type="module">const a=document.querySelector("[data-pview]"),e=a?.parentElement?.querySelector(".lightbox")??document.querySelector(".lightbox");if(e&&a){e.parentElement!==document.body&&document.body.appendChild(e);const o=[...a.querySelectorAll("[data-src]")],l=e.querySelector(".lightbox__img"),i=e.querySelector(".lightbox__count");let n=0,d=null;const r=t=>{n=(t+o.length)%o.length;const c=o[n].dataset.src||"";l.src=c,l.alt=`Page ${n+1} of ${o.length}`,i.textContent=`${String(n+1).padStart(2,"0")} / ${String(o.length).padStart(2,"0")}`},h=(t,c)=>{d=c??null,r(t),e.hidden=!1,document.body.style.overflow="hidden",e.querySelector(".lightbox__close")?.focus()},s=()=>{e.hidden=!0,document.body.style.overflow="",d?.focus(),d=null};o.forEach((t,c)=>{const u=t.querySelector("button");(u??t).addEventListener("click",()=>h(c,u??t))}),e.querySelector(".lightbox__close").addEventListener("click",s),e.querySelector(".lightbox__nav--prev").addEventListener("click",()=>r(n-1)),e.querySelector(".lightbox__nav--next").addEventListener("click",()=>r(n+1)),e.addEventListener("click",t=>{t.target===e&&s()}),addEventListener("keydown",t=>{e.hidden||(t.key==="Escape"?s():t.key==="ArrowLeft"?r(n-1):t.key==="ArrowRight"&&r(n+1))})}</script>
-<section class="wrap bc-tech" data-astro-cid-by4zwojz>
-<p class="mono bc-label" data-astro-cid-by4zwojz>[ how it works ]</p>
-<h2 class="display bc-h" data-astro-cid-by4zwojz>Point. Click. Print.</h2>
-<p class="bc-lede" data-astro-cid-by4zwojz>Capture a photo, apply one of 18 one-bit dither effects and print it over Bluetooth. No computer needed. Built with ESP-IDF and its <code data-astro-cid-by4zwojz>esp_camera</code>, <code data-astro-cid-by4zwojz>esp_spp</code> (Bluetooth SPP) and <code data-astro-cid-by4zwojz>fatfs</code> (SD card) components.</p>
-<ol class="mono bc-pipe" aria-label="Image pipeline" data-astro-cid-by4zwojz><li data-astro-cid-by4zwojz>camera</li><li data-astro-cid-by4zwojz>greyscale</li><li data-astro-cid-by4zwojz>resize</li><li data-astro-cid-by4zwojz>effect</li><li data-astro-cid-by4zwojz>pack</li><li data-astro-cid-by4zwojz>Bluetooth SPP</li><li data-astro-cid-by4zwojz>thermal printer</li><li class="bc-pipe__alt" data-astro-cid-by4zwojz>+ SD card backup</li></ol>
-<div class="bc-grid" data-astro-cid-by4zwojz>
-<div data-astro-cid-by4zwojz><h3 class="mono bc-sub" data-astro-cid-by4zwojz>Hardware</h3><table class="bc-table" data-astro-cid-by4zwojz><tbody data-astro-cid-by4zwojz><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Board</th><td data-astro-cid-by4zwojz>Ai-Thinker ESP32-CAM (OV5640, 4 MB PSRAM)</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Camera</th><td data-astro-cid-by4zwojz>OV5640 5 MP, VGA (640×480), greyscale (also works with OV2640)</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Display</th><td data-astro-cid-by4zwojz>SSD1306 128×64 OLED, I2C (SDA=GPIO13, SCL=GPIO14)</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Printer</th><td data-astro-cid-by4zwojz>57 mm thermal, ESC/POS over Bluetooth SPP, 384 dots wide</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Button</th><td data-astro-cid-by4zwojz>GPIO 0 (BOOT): tap = cycle effect, hold 1 s = capture, hold 3 s = video</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Dial 1</th><td data-astro-cid-by4zwojz>GPIO 33 (ADC1): mode (threshold / size / levels)</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Dial 2</th><td data-astro-cid-by4zwojz>GPIO 2 (ADC2): value adjustment</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>SD card</th><td data-astro-cid-by4zwojz>SPI on GPIO 13–15, 2</td></tr></tbody></table></div>
-<div data-astro-cid-by4zwojz><h3 class="mono bc-sub" data-astro-cid-by4zwojz>Controls</h3><table class="bc-table" data-astro-cid-by4zwojz><tbody data-astro-cid-by4zwojz><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Tap BOOT</th><td data-astro-cid-by4zwojz>Cycle to next effect</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Hold 1 s</th><td data-astro-cid-by4zwojz>Capture still + save to SD + print via Bluetooth</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Hold 3 s</th><td data-astro-cid-by4zwojz>Enter video standby</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Dial 1 (GPIO 33)</th><td data-astro-cid-by4zwojz>Select parameter: threshold / dot size / levels</td></tr><tr data-astro-cid-by4zwojz><th scope="row" data-astro-cid-by4zwojz>Dial 2 (GPIO 2)</th><td data-astro-cid-by4zwojz>Adjust the selected parameter</td></tr></tbody></table>
-<h3 class="mono bc-sub" data-astro-cid-by4zwojz>Serial console</h3><pre class="bc-code" data-astro-cid-by4zwojz><code data-astro-cid-by4zwojz>effect N    ; select effect by number
+      } catch (e) {}
+    </script>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1 Bit Camera | Revanth Tanneeru</title>
+    <meta
+      name="description"
+      content="An ESP32 camera that captures in 1-bit black and white and prints postcards on a 57 mm thermal printer."
+    />
+    <link rel="canonical" href="https://revanth-tanneru.github.io/work/1bit-camera/" />
+    <meta property="og:title" content="1 Bit Camera | Revanth Tanneeru" />
+    <meta
+      property="og:description"
+      content="An ESP32 camera that captures in 1-bit black and white and prints postcards on a 57 mm thermal printer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://revanth-tanneru.github.io/work/1bit-camera/" />
+    <meta property="og:image" content="https://revanth-tanneru.github.io/img/1bit-camera/thumbnail.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e1b30'/%3E%3Ctext x='50' y='72' font-family='Arial Black' font-size='64' text-anchor='middle' fill='%232b5cff'%3ER%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/css/site.css?v=20261019b" />
+    <link rel="stylesheet" href="/css/playground.css?v=20261019b" />
+    <link rel="stylesheet" href="/css/project.css?v=20261019b" />
+    <style>
+      .bc-tech {
+        padding-block: clamp(3rem, 8vh, 5rem) 1rem;
+      }
+      .bc-label {
+        margin: 0 0 0.8rem;
+        color: var(--acc);
+        font-size: 0.78rem;
+      }
+      .bc-h {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+      .bc-lede {
+        margin: 0 0 1.6rem;
+        max-width: 62ch;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+      .bc-lede code {
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        background: var(--paper-2);
+        padding: 0.05em 0.35em;
+        border-radius: 4px;
+      }
+      .bc-pipe {
+        list-style: none;
+        margin: 0 0 2.6rem;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        align-items: center;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .bc-pipe li {
+        border: var(--border);
+        background: var(--card);
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+      }
+      .bc-pipe li:not(:last-child):not(:nth-last-child(2)):after {
+        content: "→";
+        margin-left: 0.6rem;
+        color: var(--acc);
+      }
+      .bc-pipe li {
+        position: relative;
+      }
+      .bc-pipe .bc-pipe__alt {
+        border-style: dashed;
+        background: none;
+        color: var(--ink-soft);
+      }
+      .bc-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(1.5rem, 4vw, 3rem);
+        margin-bottom: 2.4rem;
+      }
+      .bc-sub {
+        margin: 0 0 0.8rem;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--acc);
+        font-weight: 400;
+      }
+      .bc-table {
+        width: 100%;
+        border-collapse: collapse;
+        border-top: var(--border);
+        margin-bottom: 1.8rem;
+        font-size: 0.92rem;
+      }
+      .bc-table th {
+        text-align: left;
+        font-weight: 700;
+        white-space: nowrap;
+        padding: 0.6rem 1rem 0.6rem 0;
+        vertical-align: top;
+      }
+      .bc-table td {
+        padding: 0.6rem 0;
+        color: var(--ink-soft);
+        line-height: 1.45;
+      }
+      .bc-table tr {
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+      }
+      .bc-code {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 8px;
+        padding: 1rem 1.1rem;
+        overflow-x: auto;
+        font-size: 0.78rem;
+        line-height: 1.6;
+      }
+      .bc-code code {
+        font-family: var(--font-mono);
+      }
+      .bc-note {
+        margin: 0 0 0.8rem;
+        color: var(--ink-soft);
+      }
+      .bc-fx {
+        list-style: none;
+        margin: 0 0 2.6rem;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 0.6rem;
+      }
+      .bc-fx li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.7rem;
+        align-items: baseline;
+        border: var(--border);
+        background: var(--card);
+        padding: 0.7rem 0.85rem;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .bc-fx__n {
+        grid-row: span 2;
+        color: var(--acc);
+        font-size: 0.8rem;
+      }
+      .bc-fx b {
+        font-size: 0.98rem;
+      }
+      .bc-fx li span:last-child {
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      .bc-grid > div {
+        min-width: 0;
+      }
+      .bc-table td {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 820px) {
+        .bc-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bc-table th {
+          white-space: normal;
+        }
+      }
+    </style>
+    <style>
+      .deck__grid--prints {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 820px;
+        margin-inline: auto;
+      }
+      .deck__grid--prints img {
+        image-rendering: pixelated;
+      }
+      @media (max-width: 520px) {
+        .deck__grid--prints {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body class="pj pj-onebit">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="opener" id="opener" role="dialog" aria-modal="true" aria-label="Intro">
+      <div class="opener__stage">
+        <span class="opener__mark" aria-hidden="true">R<em>T</em></span>
+        <p class="display opener__name">Revanth Tanneeru</p>
+        <p class="mono opener__sub">design · research · maths</p>
+        <span class="opener__meter"><span data-opener-bar></span></span>
+      </div>
+      <button class="opener__skip mono" type="button" data-opener-skip>skip ↵</button>
+    </div>
+    <header class="site-head">
+      <div class="wrap site-head__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark">R<em>T</em></span>
+          <span class="mono brand__sub">design · research · maths</span>
+        </a>
+        <button class="theme-toggle mono" type="button" data-theme-toggle aria-label="Switch to light mode">
+          <svg
+            class="theme-toggle__sun"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"
+            /></svg
+          ><svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg
+          ><span class="theme-toggle__txt">Light</span>
+        </button>
+        <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span
+          ><span class="nav-toggle__txt">Menu</span>
+        </button>
+        <nav class="nav" id="primary-nav" aria-label="Primary">
+          <a href="/" class="nav__link"> <span class="mono nav__num">01</span> Home </a
+          ><a href="/work/" class="nav__link"> <span class="mono nav__num">02</span> Work </a
+          ><a href="/about/" class="nav__link"> <span class="mono nav__num">03</span> About </a
+          ><a href="/playground/" class="nav__link"> <span class="mono nav__num">04</span> Playground </a
+          ><a href="/contact/" class="nav__link"> <span class="mono nav__num">05</span> Contact </a>
+        </nav>
+      </div>
+      <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+    <main id="main">
+      <article>
+        <header class="proj-hero">
+          <div class="wrap proj-hero__inner">
+            <div class="proj-hero__copy">
+              <a href="/work/" class="mono back reveal">&#8592; all work</a>
+              <p class="mono kick reveal" style="color: var(--acc)">
+                Hardware, Firmware &amp; Print &#183; 2026
+              </p>
+              <h1 class="display proj-title reveal">1 Bit Camera</h1>
+              <p class="proj-blurb reveal">
+                A palm-sized ESP32 camera that sees only in black and white, dithers each frame through a bank
+                of 1-bit effects, and prints it as a postcard on a 57 mm thermal printer.
+              </p>
+              <dl class="proj-meta reveal">
+                <div>
+                  <dt class="mono">Role</dt>
+                  <dd>Design &amp; Engineering</dd>
+                </div>
+                <div>
+                  <dt class="mono">Year</dt>
+                  <dd>2026</dd>
+                </div>
+                <div>
+                  <dt class="mono">Focus</dt>
+                  <dd>Embedded &#183; 1-bit imaging &#183; Thermal print</dd>
+                </div>
+                <div>
+                  <dt class="mono">Output</dt>
+                  <dd>57 mm thermal postcards</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </header>
+        <div class="wrap proj-hero-img reveal clip">
+          <div class="card tape" data-parallax="0.05">
+            <img
+              src="/img/1bit-camera/thumbnail.jpg"
+              alt="1 Bit Camera: torn-paper collage of the ESP32 camera board, breadboard and jumper wires between 1-bit dithered photos"
+              width="1400"
+              height="781"
+            />
+          </div>
+        </div>
+        <section class="section wrap proj-intro">
+          <p class="big reveal">
+            Every pixel of every picture this camera takes is either 1 or 0, which suits thermal (receipt)
+            paper. An ESP32-S3 board reads an OV5640 sensor, corrects the contrast of each frame, crushes it
+            down to pure black and white and runs it through a bank of 1-bit effects (Floyd–Steinberg, Bayer,
+            halftone, pixel and more) before sending it over Bluetooth to a 57&nbsp;mm thermal printer. I
+            designed the hardware and enclosure, wrote the firmware, tuned the dithering pipeline and built a
+            browser simulator so you can try it out before the printer even warms up.
+          </p>
+        </section>
+        <section class="wrap embed reveal reveal--zoom">
+          <p class="mono embed__label" style="color: var(--acc)">
+            [ interactive: point your camera, upload a photo, or pick a sample ]
+          </p>
+          <iframe
+            class="embed__frame"
+            src="/1bit-camera-sim.html"
+            title="1 Bit Camera: live simulator"
+            loading="lazy"
+            allow="camera"
+          ></iframe>
+        </section>
+        <section class="deck" data-pview>
+          <p class="mono deck__hint reveal">
+            [ 9 prints &#183; click any image to enlarge ]
+          </p>
+          <div class="deck__group">
+            <header class="deck__head reveal">
+              <h2 class="mono deck__label">Prints</h2>
+            </header>
+            <div class="deck__grid deck__grid--prints">
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/hero-selfie.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 1: Floyd–Steinberg"
+                >
+                  <img
+                    src="/img/1bit-camera/hero-selfie.png"
+                    alt="1 Bit Camera print: Floyd–Steinberg effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">01 / 09 · Floyd–Steinberg</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-halftone-01.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 2: Halftone"
+                >
+                  <img
+                    src="/img/1bit-camera/print-halftone-01.png"
+                    alt="1 Bit Camera print: Halftone effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">02 / 09 · Halftone</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-bayer-8.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 3: Bayer 8×8"
+                >
+                  <img
+                    src="/img/1bit-camera/print-bayer-8.png"
+                    alt="1 Bit Camera print: Bayer 8×8 effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">03 / 09 · Bayer 8×8</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-halftone-05.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 4: Halftone"
+                >
+                  <img
+                    src="/img/1bit-camera/print-halftone-05.png"
+                    alt="1 Bit Camera print: Halftone effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">04 / 09 · Halftone</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-atkinson.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 5: Atkinson"
+                >
+                  <img
+                    src="/img/1bit-camera/print-atkinson.png"
+                    alt="1 Bit Camera print: Atkinson effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">05 / 09 · Atkinson</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-line-halftone.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 6: Line halftone"
+                >
+                  <img
+                    src="/img/1bit-camera/print-line-halftone.png"
+                    alt="1 Bit Camera print: Line halftone effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">06 / 09 · Line halftone</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-crosshatch.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 7: Crosshatch"
+                >
+                  <img
+                    src="/img/1bit-camera/print-crosshatch.png"
+                    alt="1 Bit Camera print: Crosshatch effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">07 / 09 · Crosshatch</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-comic.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 8: Comic"
+                >
+                  <img
+                    src="/img/1bit-camera/print-comic.png"
+                    alt="1 Bit Camera print: Comic effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">08 / 09 · Comic</figcaption>
+              </figure>
+              <figure
+                class="pview__page reveal"
+                data-src="/img/1bit-camera/print-ascii.png"
+              >
+                <button
+                  class="pview__btn"
+                  type="button"
+                  aria-label="Enlarge print 9: ASCII art"
+                >
+                  <img
+                    src="/img/1bit-camera/print-ascii.png"
+                    alt="1 Bit Camera print: ASCII art effect"
+                    width="384"
+                    height="288"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="mono">09 / 09 · ASCII art</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <div
+          class="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          hidden
+        >
+          <button
+            class="lightbox__close mono"
+            type="button"
+            aria-label="Close viewer"
+          >
+            close &#10005;
+          </button>
+          <button
+            class="lightbox__nav lightbox__nav--prev"
+            type="button"
+            aria-label="Previous page"
+          >
+            &#8249;
+          </button>
+          <img class="lightbox__img" alt="" />
+          <button
+            class="lightbox__nav lightbox__nav--next"
+            type="button"
+            aria-label="Next page"
+          >
+            &#8250;
+          </button>
+          <span class="lightbox__count mono"></span>
+        </div>
+        <script type="module">
+          const a = document.querySelector("[data-pview]"),
+            e = a?.parentElement?.querySelector(".lightbox") ?? document.querySelector(".lightbox");
+          if (e && a) {
+            e.parentElement !== document.body && document.body.appendChild(e);
+            const o = [...a.querySelectorAll("[data-src]")],
+              l = e.querySelector(".lightbox__img"),
+              i = e.querySelector(".lightbox__count");
+            let n = 0,
+              d = null;
+            const r = (t) => {
+                n = (t + o.length) % o.length;
+                const c = o[n].dataset.src || "";
+                ((l.src = c),
+                  (l.alt = `Page ${n + 1} of ${o.length}`),
+                  (i.textContent = `${String(n + 1).padStart(2, "0")} / ${String(o.length).padStart(2, "0")}`));
+              },
+              h = (t, c) => {
+                ((d = c ?? null),
+                  r(t),
+                  (e.hidden = !1),
+                  (document.body.style.overflow = "hidden"),
+                  e.querySelector(".lightbox__close")?.focus());
+              },
+              s = () => {
+                ((e.hidden = !0), (document.body.style.overflow = ""), d?.focus(), (d = null));
+              };
+            (o.forEach((t, c) => {
+              const u = t.querySelector("button");
+              (u ?? t).addEventListener("click", () => h(c, u ?? t));
+            }),
+              e.querySelector(".lightbox__close").addEventListener("click", s),
+              e.querySelector(".lightbox__nav--prev").addEventListener("click", () => r(n - 1)),
+              e.querySelector(".lightbox__nav--next").addEventListener("click", () => r(n + 1)),
+              e.addEventListener("click", (t) => {
+                t.target === e && s();
+              }),
+              addEventListener("keydown", (t) => {
+                e.hidden ||
+                  (t.key === "Escape"
+                    ? s()
+                    : t.key === "ArrowLeft"
+                      ? r(n - 1)
+                      : t.key === "ArrowRight" && r(n + 1));
+              }));
+          }
+        </script>
+        <section class="wrap bc-tech">
+          <p class="mono bc-label">[ how it works ]</p>
+          <h2 class="display bc-h">Point. Click. Print.</h2>
+          <p class="bc-lede">
+            Capture a photo, apply one of 18 one-bit dither effects and print it over Bluetooth. No computer
+            needed. Built with ESP-IDF and its <code>esp_camera</code>,
+            <code>esp_spp</code> (Bluetooth SPP) and
+            <code>fatfs</code> (SD card) components.
+          </p>
+          <ol class="mono bc-pipe" aria-label="Image pipeline">
+            <li>camera</li>
+            <li>greyscale</li>
+            <li>resize</li>
+            <li>effect</li>
+            <li>pack</li>
+            <li>Bluetooth SPP</li>
+            <li>thermal printer</li>
+            <li class="bc-pipe__alt">+ SD card backup</li>
+          </ol>
+          <div class="bc-grid">
+            <div>
+              <h3 class="mono bc-sub">Hardware</h3>
+              <table class="bc-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Board</th>
+                    <td>Ai-Thinker ESP32-CAM (OV5640, 4 MB PSRAM)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Camera</th>
+                    <td>
+                      OV5640 5 MP, VGA (640×480), greyscale (also works with OV2640)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Display</th>
+                    <td>SSD1306 128×64 OLED, I2C (SDA=GPIO13, SCL=GPIO14)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Printer</th>
+                    <td>57 mm thermal, ESC/POS over Bluetooth SPP, 384 dots wide</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Button</th>
+                    <td>
+                      GPIO 0 (BOOT): tap = cycle effect, hold 1 s = capture, hold 3 s = video
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dial 1</th>
+                    <td>GPIO 33 (ADC1): mode (threshold / size / levels)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dial 2</th>
+                    <td>GPIO 2 (ADC2): value adjustment</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SD card</th>
+                    <td>SPI on GPIO 13–15, 2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3 class="mono bc-sub">Controls</h3>
+              <table class="bc-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Tap BOOT</th>
+                    <td>Cycle to next effect</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hold 1 s</th>
+                    <td>Capture still + save to SD + print via Bluetooth</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hold 3 s</th>
+                    <td>Enter video standby</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dial 1 (GPIO 33)</th>
+                    <td>Select parameter: threshold / dot size / levels</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dial 2 (GPIO 2)</th>
+                    <td>Adjust the selected parameter</td>
+                  </tr>
+                </tbody>
+              </table>
+              <h3 class="mono bc-sub">Serial console</h3>
+              <pre
+                class="bc-code"
+              ><code>effect N    ; select effect by number
 dot N       ; dot/block size (2–16)
 thresh N    ; threshold/gamma (0–255)
 levels N    ; levels for comic/blocks (2–6)
@@ -81,28 +704,203 @@ preproc     ; toggle pre-processing
 video [2-60]; set frame count + capture flipbook
 video       ; capture &amp; print flipbook
 go          ; capture and process
-help        ; show this menu</code></pre></div>
-</div>
-<h3 class="mono bc-sub" data-astro-cid-by4zwojz>18 effects · tap the BOOT button to cycle</h3>
-<ol class="bc-fx" data-astro-cid-by4zwojz><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>00</span><b data-astro-cid-by4zwojz>Floyd–Steinberg</b><span data-astro-cid-by4zwojz>Error diffusion dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>01</span><b data-astro-cid-by4zwojz>Atkinson</b><span data-astro-cid-by4zwojz>Error diffusion dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>02</span><b data-astro-cid-by4zwojz>Jarvis</b><span data-astro-cid-by4zwojz>Error diffusion dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>03</span><b data-astro-cid-by4zwojz>Stucki</b><span data-astro-cid-by4zwojz>Error diffusion dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>04</span><b data-astro-cid-by4zwojz>Bayer 2×2</b><span data-astro-cid-by4zwojz>Ordered dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>05</span><b data-astro-cid-by4zwojz>Bayer 4×4</b><span data-astro-cid-by4zwojz>Ordered dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>06</span><b data-astro-cid-by4zwojz>Bayer 8×8</b><span data-astro-cid-by4zwojz>Ordered dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>07</span><b data-astro-cid-by4zwojz>Random</b><span data-astro-cid-by4zwojz>Random threshold</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>08</span><b data-astro-cid-by4zwojz>Threshold</b><span data-astro-cid-by4zwojz>Fixed threshold</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>09</span><b data-astro-cid-by4zwojz>Halftone</b><span data-astro-cid-by4zwojz>Clustered dot</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>10</span><b data-astro-cid-by4zwojz>Line halftone</b><span data-astro-cid-by4zwojz>Line screen</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>11</span><b data-astro-cid-by4zwojz>Crosshatch</b><span data-astro-cid-by4zwojz>Dual-angle lines</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>12</span><b data-astro-cid-by4zwojz>Pixelate</b><span data-astro-cid-by4zwojz>Downsample + dither</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>13</span><b data-astro-cid-by4zwojz>ASCII art</b><span data-astro-cid-by4zwojz>Character map</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>14</span><b data-astro-cid-by4zwojz>Binary art</b><span data-astro-cid-by4zwojz>01 character map</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>15</span><b data-astro-cid-by4zwojz>Comic</b><span data-astro-cid-by4zwojz>Posterise + Ben-Day dots</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>16</span><b data-astro-cid-by4zwojz>Silhouette</b><span data-astro-cid-by4zwojz>Hard threshold</span></li><li data-astro-cid-by4zwojz><span class="mono bc-fx__n" data-astro-cid-by4zwojz>17</span><b data-astro-cid-by4zwojz>Blocks</b><span data-astro-cid-by4zwojz>Tiled brightness</span></li></ol>
-<div class="bc-grid" data-astro-cid-by4zwojz>
-<div data-astro-cid-by4zwojz><h3 class="mono bc-sub" data-astro-cid-by4zwojz>Build the firmware (ESP-IDF)</h3><pre class="bc-code" data-astro-cid-by4zwojz><code data-astro-cid-by4zwojz>idf.py set-target esp32
+help        ; show this menu</code></pre>
+            </div>
+          </div>
+          <h3 class="mono bc-sub">18 effects · tap the BOOT button to cycle</h3>
+          <ol class="bc-fx">
+            <li>
+              <span class="mono bc-fx__n">00</span
+              ><b>Floyd–Steinberg</b
+              ><span>Error diffusion dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">01</span
+              ><b>Atkinson</b
+              ><span>Error diffusion dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">02</span
+              ><b>Jarvis</b
+              ><span>Error diffusion dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">03</span
+              ><b>Stucki</b
+              ><span>Error diffusion dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">04</span
+              ><b>Bayer 2×2</b><span>Ordered dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">05</span
+              ><b>Bayer 4×4</b><span>Ordered dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">06</span
+              ><b>Bayer 8×8</b><span>Ordered dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">07</span
+              ><b>Random</b><span>Random threshold</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">08</span
+              ><b>Threshold</b><span>Fixed threshold</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">09</span
+              ><b>Halftone</b><span>Clustered dot</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">10</span
+              ><b>Line halftone</b><span>Line screen</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">11</span
+              ><b>Crosshatch</b><span>Dual-angle lines</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">12</span
+              ><b>Pixelate</b><span>Downsample + dither</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">13</span
+              ><b>ASCII art</b><span>Character map</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">14</span
+              ><b>Binary art</b><span>01 character map</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">15</span><b>Comic</b
+              ><span>Posterise + Ben-Day dots</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">16</span
+              ><b>Silhouette</b><span>Hard threshold</span>
+            </li>
+            <li>
+              <span class="mono bc-fx__n">17</span
+              ><b>Blocks</b><span>Tiled brightness</span>
+            </li>
+          </ol>
+          <div class="bc-grid">
+            <div>
+              <h3 class="mono bc-sub">Build the firmware (ESP-IDF)</h3>
+              <pre
+                class="bc-code"
+              ><code>idf.py set-target esp32
 idf.py menuconfig       # check PSRAM, BT SPP, camera config
 idf.py build
-idf.py flash monitor</code></pre></div>
-<div data-astro-cid-by4zwojz><h3 class="mono bc-sub" data-astro-cid-by4zwojz>Test the effects without hardware</h3><p class="bc-note" data-astro-cid-by4zwojz>A host-side harness runs the same pipeline on macOS or Linux.</p><pre class="bc-code" data-astro-cid-by4zwojz><code data-astro-cid-by4zwojz>cc -O2 -lm -o test/test_effects test/test_effects.c main/effects.c -Imain
+idf.py flash monitor</code></pre>
+            </div>
+            <div>
+              <h3 class="mono bc-sub">Test the effects without hardware</h3>
+              <p class="bc-note">
+                A host-side harness runs the same pipeline on macOS or Linux.
+              </p>
+              <pre
+                class="bc-code"
+              ><code>cc -O2 -lm -o test/test_effects test/test_effects.c main/effects.c -Imain
 cd test &amp;&amp; ./test_effects              # built-in test card
 ./test_effects photo.jpg halftone      # your image, specific effect
-./test_effects --all                   # generate all effects from test card</code></pre></div>
-</div>
-</section>
-<div class="wrap proj-links" data-astro-cid-by4zwojz>
-<a class="btn" href="https://github.com/Revanth-Tanneru/1bit-camera" target="_blank" rel="noopener" data-astro-cid-by4zwojz>Firmware on GitHub &#8594;</a> </div>
-<nav class="wrap proj-next" data-astro-cid-by4zwojz>
-<span class="mono" data-astro-cid-by4zwojz>Next project</span>
-<a href="/playground/" class="display proj-next__link" data-astro-cid-by4zwojz>Playground &#8594;</a> </nav> </article>
-</main> <footer class="site-foot"> <div class="marquee marquee--rev" aria-hidden="true"> <div class="marquee__track">  <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>  <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>  </div> </div> <div class="wrap site-foot__inner"> <div> <p class="display" style="font-size:clamp(1.6rem,4vw,2.6rem);margin:0">
-Revanth Tanneeru
-</p> <p class="mono" style="color:var(--ink-soft);margin:0.4rem 0 0">
-Made by hand. Powered by curiosity.
-</p> </div> <div class="site-foot__links"> <a class="link-u" href="mailto:tanneeru.revanth7777@gmail.com">Email</a> <a class="link-u" href="https://www.linkedin.com/in/revanth-tanneeru/" target="_blank" rel="noopener">LinkedIn</a> <a class="link-u" href="https://instagram.com/notprettydesigncompany" target="_blank" rel="noopener">Instagram</a> </div> </div> <p class="wrap mono site-foot__copy">© 2026. All work my own, unless credited.</p> </footer> <script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CA7dX4AT.js?v=20261019b"></script>  </body> </html>  <script type="module">const a=document.querySelector("[data-spread-view]"),e=document.getElementById("lightbox");e&&e.parentElement!==document.body&&document.body.appendChild(e);if(a&&e){const n=[...a.querySelectorAll("[data-src]")],i=e.querySelector(".lightbox__img"),u=e.querySelector(".lightbox__count");let o=0,c=null;const l=t=>{o=(t+n.length)%n.length;const r=n[o].dataset.src||"";i.src=r,i.alt=`Page ${o+1} of ${n.length}`,u.textContent=`${String(o+1).padStart(2,"0")} / ${String(n.length).padStart(2,"0")}`},g=(t,r)=>{c=r??null,l(t),e.hidden=!1,document.body.style.overflow="hidden",e.querySelector(".lightbox__close")?.focus()},d=()=>{e.hidden=!0,document.body.style.overflow="",c?.focus(),c=null};n.forEach((t,r)=>{const s=t.querySelector("button");(s??t).addEventListener("click",()=>g(r,s??t))}),e.querySelector(".lightbox__close").addEventListener("click",d),e.querySelector(".lightbox__nav--prev").addEventListener("click",()=>l(o-1)),e.querySelector(".lightbox__nav--next").addEventListener("click",()=>l(o+1)),e.addEventListener("click",t=>{t.target===e&&d()}),addEventListener("keydown",t=>{e.hidden||(t.key==="Escape"?d():t.key==="ArrowLeft"?l(o-1):t.key==="ArrowRight"&&l(o+1))})}</script>
+./test_effects --all                   # generate all effects from test card</code></pre>
+            </div>
+          </div>
+        </section>
+        <div class="wrap proj-links">
+          <a
+            class="btn"
+            href="https://github.com/Revanth-Tanneru/1bit-camera"
+            target="_blank"
+            rel="noopener"
+            >Firmware on GitHub &#8594;</a
+          >
+        </div>
+        <nav class="wrap proj-next">
+          <span class="mono">Next project</span>
+          <a href="/playground/" class="display proj-next__link"
+            >Playground &#8594;</a
+          >
+        </nav>
+      </article>
+    </main>
+    <footer class="site-foot">
+      <div class="marquee marquee--rev" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Let’s make something</span> <span>Design</span> <span>Maths</span> <span>Print</span>
+          <span>Motion</span> <span>Education</span> <span>Let’s make something</span> <span>Design</span>
+          <span>Maths</span> <span>Print</span> <span>Motion</span> <span>Education</span>
+        </div>
+      </div>
+      <div class="wrap site-foot__inner">
+        <div>
+          <p class="display" style="font-size: clamp(1.6rem, 4vw, 2.6rem); margin: 0">Revanth Tanneeru</p>
+          <p class="mono" style="color: var(--ink-soft); margin: 0.4rem 0 0">
+            Made by hand. Powered by curiosity.
+          </p>
+        </div>
+        <div class="site-foot__links">
+          <a class="link-u" href="mailto:tanneeru.revanth7777@gmail.com">Email</a>
+          <a
+            class="link-u"
+            href="https://www.linkedin.com/in/revanth-tanneeru/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="link-u" href="https://instagram.com/notprettydesigncompany" target="_blank" rel="noopener"
+            >Instagram</a
+          >
+        </div>
+      </div>
+      <p class="wrap mono site-foot__copy">© 2026. All work my own, unless credited.</p>
+    </footer>
+    <script type="module" src="/js/site.js?v=20261019b"></script>
+  </body>
+</html>
+<script type="module">
+  const a = document.querySelector("[data-spread-view]"),
+    e = document.getElementById("lightbox");
+  e && e.parentElement !== document.body && document.body.appendChild(e);
+  if (a && e) {
+    const n = [...a.querySelectorAll("[data-src]")],
+      i = e.querySelector(".lightbox__img"),
+      u = e.querySelector(".lightbox__count");
+    let o = 0,
+      c = null;
+    const l = (t) => {
+        o = (t + n.length) % n.length;
+        const r = n[o].dataset.src || "";
+        ((i.src = r),
+          (i.alt = `Page ${o + 1} of ${n.length}`),
+          (u.textContent = `${String(o + 1).padStart(2, "0")} / ${String(n.length).padStart(2, "0")}`));
+      },
+      g = (t, r) => {
+        ((c = r ?? null),
+          l(t),
+          (e.hidden = !1),
+          (document.body.style.overflow = "hidden"),
+          e.querySelector(".lightbox__close")?.focus());
+      },
+      d = () => {
+        ((e.hidden = !0), (document.body.style.overflow = ""), c?.focus(), (c = null));
+      };
+    (n.forEach((t, r) => {
+      const s = t.querySelector("button");
+      (s ?? t).addEventListener("click", () => g(r, s ?? t));
+    }),
+      e.querySelector(".lightbox__close").addEventListener("click", d),
+      e.querySelector(".lightbox__nav--prev").addEventListener("click", () => l(o - 1)),
+      e.querySelector(".lightbox__nav--next").addEventListener("click", () => l(o + 1)),
+      e.addEventListener("click", (t) => {
+        t.target === e && d();
+      }),
+      addEventListener("keydown", (t) => {
+        e.hidden ||
+          (t.key === "Escape" ? d() : t.key === "ArrowLeft" ? l(o - 1) : t.key === "ArrowRight" && l(o + 1));
+      }));
+  }
+</script>
